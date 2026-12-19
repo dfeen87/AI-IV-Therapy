@@ -1,6 +1,8 @@
 # Validation and Testing
 
-**AI-Optimized Intravenous Therapy Control System — v5.1.0 baseline + unreleased correctness regressions**
+**AI-Optimized Intravenous Therapy Control System — v5.2.0 release scope**
+
+The v5.1.0 baseline and measured results retain their original scope. For the separate offline research evidence included in v5.2.0, see the [identifiability qualification](research/identifiability/QUALIFICATION.md) and [shadow qualification](research/shadow/STAGE5.md).
 **Status:** Simulation-only research reference  
 **Language:** C++17  
 

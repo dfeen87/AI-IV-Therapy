@@ -7,10 +7,11 @@ All releases are **pre-clinical research only** unless explicitly stated otherwi
 
 ---
 
-## [Unreleased] — Simulation Correctness and Qualification Baseline
+## [5.2.0] — Simulation Correctness and Offline Identifiability Research
 
-**Status:** Corrective work for simulation-only research; no version tag, release,
-clinical claim, or identifiability-aware controller implementation.
+**Scope:** Simulation-only research. The identifiability engine and shadow
+observer are offline and have no command authority. This release does not
+establish clinical safety, efficacy, live timing isolation, or deployment readiness.
 
 ### Fixed
 
@@ -35,6 +36,21 @@ clinical claim, or identifiability-aware controller implementation.
 - Reconcile current validation/architecture, CI test scope, local REST binding,
   build commands, and MIT licensing references without claiming clinical
   safety, timing, comprehensive formal validation, or rolling 24-hour accounting.
+
+### Added
+
+- [PR #27](https://github.com/dfeen87/AI-IV-Therapy/pull/27): standalone synthetic
+  identifiability specifications, an independent Python reference, and a bounded
+  exact C++17 verification engine. Results are conditional on the stated model
+  sets and evidence; incomplete or unsupported cases remain unknown.
+- [PR #28](https://github.com/dfeen87/AI-IV-Therapy/pull/28): isolated offline
+  shadow research with immutable snapshots, independent replay, a disagreement
+  ledger, and bounded noninterference and fault-isolation qualification. The
+  observer records evidence without modifying or authorizing controller
+  commands. Baseline fluid-volume traces remain non-comparable with the
+  synthetic amount model.
+- [PR #26](https://github.com/dfeen87/AI-IV-Therapy/pull/26) provides the
+  simulation-correctness baseline described above and its regression coverage.
 
 ### Qualification boundary
 

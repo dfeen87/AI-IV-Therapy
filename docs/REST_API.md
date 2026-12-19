@@ -49,7 +49,7 @@ Returns available endpoints and service information.
 ```json
 {
   "service": "AI-IV Therapy REST API",
-  "version": "5.1.0",
+  "version": "5.2.0",
   "endpoints": [
     "/api/status",
     "/api/telemetry",
@@ -72,7 +72,7 @@ Returns current system status and health.
 {
   "status": "running",
   "timestamp": "2026-02-14T02:56:04.123Z",
-  "api_version": "5.1.0",
+  "api_version": "5.2.0",
   "system": "AI-IV Therapy Control System"
 }
 ```
