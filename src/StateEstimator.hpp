@@ -26,6 +26,8 @@ private:
 
 public:
     PatientState estimate(const Telemetry& m, const PatientProfile& profile, double current_infusion_rate);
+    // Forecast from the last five strictly time-ordered observations.
+    // The horizon is in minutes; invalid time bases yield std::nullopt.
     std::optional<PatientState> predict_forward(int minutes_ahead);
     const std::deque<PatientState>& get_history() const;
 };

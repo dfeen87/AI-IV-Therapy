@@ -3,6 +3,7 @@
 
 #include "StateEstimator.hpp"
 #include "Utils.hpp"
+#include "config_defaults.hpp"
 #include <cmath>
 #include <algorithm>
 
@@ -220,18 +221,37 @@ std::optional<PatientState> StateEstimator::predict_forward(int minutes_ahead) {
     PatientState predicted = history.back();
 
     size_t history_idx = history.size() - 5;
-    constexpr double intervals = 4.0; // Five samples contain four intervals.
-    double hydration_trend = (history.back().hydration_pct -
-                             history[history_idx].hydration_pct) / intervals;
-    double energy_trend = (history.back().energy_T -
-                          history[history_idx].energy_T) / intervals;
+    // Use the actual monotonic observation interval, in minutes. Reject
+    // duplicate, out-of-order, or unrepresentable timestamps rather than
+    // manufacturing a forecast from an undefined time base.
+    for (size_t i = history_idx + 1; i < telemetry_history.size(); ++i) {
+        if (telemetry_history[i].timestamp <= telemetry_history[i - 1].timestamp) {
+            return std::nullopt;
+        }
+    }
+    // Convert epochs before subtracting to avoid overflowing a signed clock
+    // duration for extreme input timestamps.
+    using Minutes = std::chrono::duration<long double, std::ratio<60>>;
+    const double elapsed_minutes = static_cast<double>(
+        Minutes(telemetry_history.back().timestamp.time_since_epoch()).count() -
+        Minutes(telemetry_history[history_idx].timestamp.time_since_epoch()).count());
+    if (!std::isfinite(elapsed_minutes) || elapsed_minutes <= 0.0) {
+        return std::nullopt;
+    }
+    const double hydration_trend = (history.back().hydration_pct -
+                                    history[history_idx].hydration_pct) / elapsed_minutes;
+    const double energy_trend = (history.back().energy_T -
+                                 history[history_idx].energy_T) / elapsed_minutes;
+    if (!std::isfinite(hydration_trend) || !std::isfinite(energy_trend)) {
+        return std::nullopt;
+    }
 
     predicted.hydration_pct += hydration_trend * minutes_ahead;
     predicted.energy_T += energy_trend * minutes_ahead;
     predicted.hydration_pct = Utils::clamp(predicted.hydration_pct, 0.0, 100.0);
     predicted.energy_T = Utils::clamp(predicted.energy_T, 0.0, 1.0);
 
-    predicted.uncertainty = std::min(1.0, predicted.uncertainty + 0.05 * minutes_ahead);
+    predicted.uncertainty = std::min(1.0, predicted.uncertainty + config::UNCERTAINTY_GROWTH_PER_MIN * minutes_ahead);
 
     return predicted;
 }

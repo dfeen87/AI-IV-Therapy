@@ -55,6 +55,10 @@ private:
     std::atomic<bool> running;
     double current_infusion_rate;
     const std::chrono::milliseconds control_period{200};  // 5 Hz
+    // Use the logical simulation clock rather than scheduler jitter for the
+    // synthetic measurements and explicit accounting interval.
+    std::chrono::milliseconds simulated_elapsed{0};
+    const std::chrono::steady_clock::time_point simulation_origin = std::chrono::steady_clock::now();
 
     ai_iv::domains::metabojoint::MetaboJointVault vault;
     bool steric_cage_was_breached = false;
@@ -222,14 +226,25 @@ public:
                         std::string("{\"heart_rate_bpm\":") +
                             std::to_string(state.heart_rate_bpm) + "}");
                 }
-                if (has_warning_flag(command.warning_flags, "EMERGENCY_MIN_RATE")) {
-                    logger.log_alert(
-                        AlertSeverity::Critical,
-                        "SafetyMonitor",
-                        "EMERGENCY_MIN_RATE",
-                        "Emergency minimum infusion rate enforced",
-                        std::string("{\"hydration_pct\":") +
-                            std::to_string(state.hydration_pct) + "}");
+                if (has_warning_flag(command.warning_flags, "VOLUME_BUDGET_LIMITED")) {
+                    logger.log_alert(AlertSeverity::Warn, "SafetyMonitor",
+                        "VOLUME_BUDGET_LIMITED", "Simulated command limited by remaining accounting budget");
+                }
+                if (has_warning_flag(command.warning_flags, "VOLUME_BUDGET_EXHAUSTED")) {
+                    logger.log_alert(AlertSeverity::Critical, "SafetyMonitor",
+                        "VOLUME_BUDGET_EXHAUSTED", "Simulated accounting budget exhausted; no positive command");
+                }
+                if (has_warning_flag(command.warning_flags, "RATE_CHANGE_PREEMPTED")) {
+                    logger.log_alert(AlertSeverity::Warn, "SafetyMonitor",
+                        "RATE_CHANGE_PREEMPTED", "Hard simulation ceiling conflicts with lower slew bound");
+                }
+                if (has_warning_flag(command.warning_flags, "NOMINAL_MIN_RATE_UNAVAILABLE")) {
+                    logger.log_alert(AlertSeverity::Warn, "SafetyMonitor",
+                        "NOMINAL_MIN_RATE_UNAVAILABLE", "Nominal simulation target exceeds permitted ceiling");
+                }
+                if (has_warning_flag(command.warning_flags, "INVALID_SIMULATION_INPUT")) {
+                    logger.log_alert(AlertSeverity::Critical, "SafetyMonitor",
+                        "INVALID_SIMULATION_INPUT", "Simulation output withheld due to invalid input or accounting");
                 }
             }
             
@@ -239,8 +254,7 @@ public:
             // 8. Update safety monitor
             safety.update_volume(command.infusion_ml_per_min, cycle_duration_min);
             
-            // 9. Send command to infusion pump (placeholder)
-            // send_to_pump(command.infusion_ml_per_min);
+            // 9. Simulation only. No infusion pump interface is implemented.
             
             // 10. Timing
             next_tick += control_period;
@@ -268,11 +282,11 @@ private:
 
     Telemetry acquire_telemetry() {
         // SIMULATION: Replace with actual sensor interface
-        static double sim_time = 0.0;
-        sim_time += control_period.count() / 1000.0;
-        
+        simulated_elapsed += control_period;
+        const double sim_time = std::chrono::duration<double>(simulated_elapsed).count();
+
         Telemetry m;
-        m.timestamp = std::chrono::steady_clock::now();
+        m.timestamp = simulation_origin + simulated_elapsed;
         
         // Simulate gradual dehydration and recovery pattern
         m.hydration_pct = 65.0 + 15.0 * std::sin(sim_time * 0.05);
@@ -316,7 +330,7 @@ private:
             if (!cmd.warning_flags.empty()) {
                 std::cout << "⚠️  WARNINGS: " << cmd.warning_flags << "\n";
             }
-            std::cout << "24h Volume: " << std::setprecision(0) 
+            std::cout << "Accounting Volume: " << std::setprecision(0) 
                      << safety.get_cumulative_volume() << " ml\n";
             std::cout << std::flush;
         }

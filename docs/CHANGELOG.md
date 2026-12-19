@@ -7,6 +7,39 @@ All releases are **pre-clinical research only** unless explicitly stated otherwi
 
 ---
 
+## [Unreleased] — Simulation Correctness and Qualification Baseline
+
+**Status:** Corrective work for simulation-only research; no version tag, release,
+clinical claim, or identifiability-aware controller implementation.
+
+### Fixed
+
+- Compute prediction slopes over the actual elapsed monotonic minutes of five
+  strictly ordered observations; reject duplicate/reversed time bases. The
+  default demo advances a logical clock at the simulated control interval.
+- Return and consume a two-sided modeled command interval. Enforce symmetric
+  per-cycle slew where feasible and explicitly preempt its lower bound if a hard
+  ceiling conflicts. A nominal minimum no longer overrides a ceiling.
+- Preserve the existing approach throttle and enforce remaining cumulative
+  budget over each explicit interval; report partial/exhausted budgets.
+  Record actual simulated volume, including overshoots, rather than erasing it.
+  Invalid accounting remains unqualified until an explicit epoch reset.
+- Add deterministic regression cases for the above, profile limits,
+  invalid input, and controller integration.
+- Reconcile current validation/architecture, CI test scope, local REST binding,
+  build commands, and MIT licensing references without claiming clinical
+  safety, timing, comprehensive formal validation, or rolling 24-hour accounting.
+
+### Qualification boundary
+
+The current model uses heuristic single-state estimation and configured
+simulation constraints. Structural non-identifiability, hidden-state model
+sets, nonlinear drug dynamics and certified enclosures are separate research
+obligations. No physical actuation is implemented. Historical release entries
+below remain historical records; their claims are not new verification evidence.
+
+---
+
 ## [5.1.0] — Version Synchronization & Release Update
 
 **Status:** Pre-Clinical Research (Non-Clinical Use)

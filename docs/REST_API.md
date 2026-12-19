@@ -2,12 +2,12 @@
 
 ## Overview
 
-The AI-IV Therapy Control System includes an optional REST API for global network access to system telemetry, patient state, control decisions, and alerts. This API provides read-only observability into the running system without affecting control logic.
+The AI-IV Therapy Control System includes an optional REST API for local access to simulated telemetry, state estimates, control decisions, and alerts. This API provides read-only observability into the running system without affecting control logic.
 
 ## Design Principles
 
-- **Non-blocking**: Runs in a separate thread, does not affect control loop timing
-- **Read-only**: GET endpoints only for safety (no control modifications via API)
+- **Separate server thread**: Timing impact has not been qualified; shared data uses mutexes
+- **Read-only**: GET endpoints only; this is not a medical safety or security guarantee
 - **Thread-safe**: All data access is protected with mutexes
 - **Lightweight**: Standard POSIX sockets, no external dependencies
 - **JSON responses**: Modern, machine-readable format
@@ -16,26 +16,27 @@ The AI-IV Therapy Control System includes an optional REST API for global networ
 
 ### Standard Build (without REST API)
 ```bash
-g++ -std=c++17 -pthread src/adaptive_iv_therapy_control_system.cpp -o ai_iv
+make all
 ```
 
 ### Build with REST API Enabled
 ```bash
 g++ -std=c++17 -pthread -DENABLE_REST_API \
     src/adaptive_iv_therapy_control_system.cpp \
-    src/rest_api_server.cpp \
+    src/rest_api_server.cpp src/SystemLogger.cpp src/SafetyMonitor.cpp \
+    src/StateEstimator.cpp src/AdaptiveController.cpp src/precision_spine/PrecisionSpine.cpp \
     -o ai_iv
 ```
 
 ## Running the Server
 
-When built with REST API support, the server automatically starts on port **8080** and binds to **0.0.0.0** (all network interfaces), providing global network access.
+When built with REST API support, the server automatically starts on port **8080** and the current executable binds to **127.0.0.1** (loopback). No authentication or TLS is implemented.
 
 ```bash
 ./ai_iv
 ```
 
-The API will be accessible at `http://<your-ip>:8080/api/`
+The API will be accessible at `http://127.0.0.1:8080/api/`
 
 ## API Endpoints
 
@@ -48,7 +49,7 @@ Returns available endpoints and service information.
 ```json
 {
   "service": "AI-IV Therapy REST API",
-  "version": "1.0.0",
+  "version": "5.1.0",
   "endpoints": [
     "/api/status",
     "/api/telemetry",
@@ -71,7 +72,7 @@ Returns current system status and health.
 {
   "status": "running",
   "timestamp": "2026-02-14T02:56:04.123Z",
-  "api_version": "1.0.0",
+  "api_version": "5.1.0",
   "system": "AI-IV Therapy Control System"
 }
 ```
@@ -210,35 +211,10 @@ All errors return appropriate HTTP status codes with JSON error messages:
 
 ## Security Considerations
 
-⚠️ **Important Security Notes:**
-
-1. **No Authentication**: The current implementation does not include authentication. Do not expose this API to untrusted networks.
-
-2. **Read-Only**: The API is intentionally read-only (GET only) to prevent unauthorized control modifications.
-
-3. **Firewall Configuration**: In production environments, configure firewalls to restrict access:
-   ```bash
-   # Example: Allow only from specific IP
-   iptables -A INPUT -p tcp --dport 8080 -s 192.168.1.0/24 -j ACCEPT
-   iptables -A INPUT -p tcp --dport 8080 -j DROP
-   ```
-
-4. **HTTPS**: For production use, deploy behind a reverse proxy with HTTPS:
-   ```nginx
-   server {
-       listen 443 ssl;
-       server_name ai-iv.example.com;
-       
-       ssl_certificate /path/to/cert.pem;
-       ssl_certificate_key /path/to/key.pem;
-       
-       location /api/ {
-           proxy_pass http://localhost:8080/api/;
-       }
-   }
-   ```
-
-5. **Network Isolation**: Consider running on a dedicated medical device network isolated from public internet.
+**Research-only local interface:** no authentication, TLS, or security
+qualification is provided. The executable binds to loopback. GET-only endpoints
+do not establish data confidentiality or complete security. Do not expose this
+service to untrusted networks or use it to monitor or control patients.
 
 ## Example Usage
 
@@ -319,10 +295,9 @@ input {
 
 ## Performance
 
-- **Response Time**: < 1ms for most endpoints
-- **Memory Overhead**: ~1MB for history buffers
-- **Thread Impact**: Minimal (separate thread, non-blocking)
-- **Control Loop**: Zero impact on deterministic control timing
+The API uses a separate server thread and history buffers. Response latency,
+memory overhead, synchronization impact and real-time deadlines have not been
+qualified by the current CI build checks.
 
 ## Future Enhancements
 

@@ -32,9 +32,9 @@ These principles guide all architectural decisions.
 
 The system is composed of five primary subsystems:
 
-[ Sensors ]
+[ Simulated Sensors ]
 ↓
-[ State Estimator ]
+[ State Estimator / Precision Spine ]
 ↓
 [ Predictive Model ]
 ↓
@@ -42,10 +42,10 @@ The system is composed of five primary subsystems:
 ↓
 [ Safety Monitor ]
 ↓
-[ Infusion Actuator ]
+[ Simulation Output and Accounting — no hardware actuation ]
 
 
-Each subsystem is logically isolated and may be independently validated.
+The modules have separate source interfaces and can be tested independently; complete system isolation and clinical validation are not established.
 
 ---
 
@@ -54,7 +54,7 @@ Each subsystem is logically isolated and may be independently validated.
 ### Role
 The sensor layer represents the ingestion boundary for physiological data.
 
-### Inputs (Simulated in v0.1.x)
+### Inputs (synthetic demo)
 - Hydration percentage
 - Heart rate
 - Oxygen saturation (SpO₂)
@@ -99,13 +99,13 @@ Projects short-horizon physiological trajectories.
 
 ### Characteristics
 - Rolling-window trend analysis
-- Near-term prediction (minutes, not hours)
-- Conservative extrapolation
-- Explicit uncertainty tolerance
+- Minute-based horizon computed from the elapsed time between strictly ordered observations
+- Clamped selected proxy extrapolation; invalid time bases yield no forecast
+- Heuristic uncertainty growth, not a calibrated or certified uncertainty enclosure
 
 ### Key Insight
 Prediction is used to **shape control behavior**, not to maximize performance.
-This prevents aggressive actions driven by speculative futures.
+A forecast can affect simulated demand, but prediction accuracy and clinical consequences are not qualified.
 
 ---
 
@@ -125,8 +125,8 @@ Computes the desired infusion rate based on estimated and predicted state.
 ### Control Philosophy
 The controller is:
 - **Risk-amplifying**, not risk-seeking
-- Smooth and rate-limited
-- Biased toward physiological stability
+- Rate-change constrained where compatible with hard ceilings
+- Designed to examine synthetic proxy dynamics, not certified physiological stability
 - Explicitly bounded
 
 The default build uses a deterministic rule-based control law.  When compiled
@@ -145,27 +145,23 @@ Acts as an independent enforcement layer that may override control output.
 - Maximum infusion rate
 - Rate-of-change limits
 - Cardiac reserve protection
-- Volume accumulation limits
-- Emergency fallback behavior
+- Remaining explicitly managed cumulative-volume budget over each proposed interval
+- Explicit conflict flags and simulated abstention; no minimum-rate exception to hard ceilings
 
 ### Architectural Rule
-> The safety layer cannot be bypassed by the controller.
+> The default C++ controller calls the monitor and consumes its selected simulated command. Other integrations and configurations have not been qualified.
 
 This separation is intentional and non-negotiable.
 
 ---
 
-## Infusion Actuation Interface
+## Simulation Output Boundary
 
-### Role
-Represents the final command interface to an infusion device.
-
-### Characteristics
-- Accepts only validated, bounded rates
-- Operates in real time
-- Assumes actuator compliance is imperfect
-
-Hardware integration is outside the scope of current releases.
+The executable records software commands and updates synthetic accounting. It
+has no implemented physical pump interface, measured-delivery feedback, or
+real-time actuation guarantee. Zero output on an invalid input or exhausted
+budget denotes an abstention within the simulation; it is not a clinical
+emergency policy. See [validation scope](VALIDATION.md).
 
 ---
 

@@ -6,6 +6,8 @@
 #include "config_defaults.hpp"
 #include <sstream>
 #include <iomanip>
+#include <algorithm>
+#include <cmath>
 
 namespace ivsys {
 
@@ -70,7 +72,7 @@ ControlOutput AdaptiveController::decide(const PatientState& state, SafetyMonito
     double desired_rate = calculate_base_rate(state);
 
     // Step 2: Predictive control
-    auto predicted = estimator.predict_forward(10);
+    auto predicted = estimator.predict_forward(config::PREDICTION_HORIZON_MIN);
     if (predicted.has_value() && predicted->hydration_pct < config::PREDICTIVE_HYDRATION_THRESHOLD) {
         desired_rate *= config::PREDICTIVE_BOOST_MULTIPLIER;
         predictive_boost = true;
@@ -80,21 +82,21 @@ ControlOutput AdaptiveController::decide(const PatientState& state, SafetyMonito
     desired_rate = apply_coherence_modulation(desired_rate, state);
     desired_rate = apply_cardiac_limiting(desired_rate, state);
 
-    // Step 4: Clamp to physiological bounds
-    desired_rate = Utils::clamp(desired_rate, 0.1, profile.max_safe_infusion_rate);
-
-    // Step 5: Safety evaluation
-    auto safety_check = safety.evaluate(desired_rate, state, dt_minutes);
-
-    bool safety_limited = false;
-    if (desired_rate > safety_check.max_allowed_rate) {
-        desired_rate = safety_check.max_allowed_rate;
-        safety_limited = true;
+    // Step 4: A nominal simulation target, not a mandatory minimum.
+    // The independent monitor enforces the actual interval and hard caps.
+    if (std::isfinite(desired_rate)) {
+        desired_rate = std::max(config::MIN_INFUSION_RATE_ML_MIN, desired_rate);
     }
 
-    // Step 6: Final output
+    // Step 5: Use the approved result (both lower and upper limits).
+    const auto safety_check = safety.evaluate(desired_rate, state, dt_minutes);
+    const bool safety_limited = !safety_check.passed;
+    desired_rate = safety_check.approved_rate;
+
+    // Step 6: Final simulation output. Confidence is a heuristic only.
     output.infusion_ml_per_min = desired_rate;
-    output.confidence = 1.0 - state.uncertainty;
+    output.confidence = safety_check.input_valid && std::isfinite(state.uncertainty)
+        ? std::clamp(1.0 - state.uncertainty, 0.0, 1.0) : 0.0;
     output.rationale = generate_rationale(state, desired_rate, safety_limited, predictive_boost);
     output.safety_override = !safety_check.passed;
     output.warning_flags = safety_check.warnings;

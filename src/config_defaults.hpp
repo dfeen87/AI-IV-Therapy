@@ -68,6 +68,7 @@ constexpr double UNCERTAINTY_GROWTH_PER_MIN = 0.05;
 // -----------------------------
 // Volume Safety
 // -----------------------------
+// Synthetic cumulative-volume budget per explicitly managed accounting epoch.
 constexpr double DAILY_VOLUME_PER_KG_ML = 35.0;
 
 // -----------------------------
@@ -82,6 +83,8 @@ constexpr double VOLUME_LIMIT_RATE_CAP     = 0.3;
 constexpr double LOW_CARDIAC_RATE_CAP      = 0.5;
 constexpr double HIGH_RISK_RATE_CAP        = 0.6;
 constexpr double TACHYCARDIA_RATE_CAP      = 0.4;
+// Legacy research constants retained for source compatibility; no longer
+// used to override a hard ceiling. The nominal minimum is only a preference.
 constexpr double EMERGENCY_MIN_RATE        = 0.1;
 constexpr double EMERGENCY_HYDRATION_THRESHOLD = 50.0;
 

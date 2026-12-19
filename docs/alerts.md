@@ -19,8 +19,24 @@ ALERT {"timestamp":<epoch_ms>,"severity":"<DEBUG|INFO|WARN|ERROR|CRITICAL>","sou
 ```
 ALERT {"timestamp":1731283025123,"severity":"WARN","source":"Telemetry","code":"SENSOR_QUALITY_LOW","message":"Telemetry signal quality below threshold","context":{"signal_quality":0.55,"threshold":0.6}}
 ALERT {"timestamp":1731283025350,"severity":"WARN","source":"SafetyMonitor","code":"LOW_CARDIAC_RESERVE","message":"Cardiac reserve below minimum threshold","context":{"cardiac_reserve":0.18}}
-ALERT {"timestamp":1731283025601,"severity":"CRITICAL","source":"SafetyMonitor","code":"EMERGENCY_MIN_RATE","message":"Emergency minimum infusion rate enforced","context":{"hydration_pct":42.1}}
+ALERT {"timestamp":1731283025601,"severity":"CRITICAL","source":"SafetyMonitor","code":"VOLUME_BUDGET_EXHAUSTED","message":"Simulated accounting budget exhausted; no positive command"}
 ```
+
+## Modeled constraint flags
+
+| Code | Meaning within the simulation |
+|---|---|
+| `VOLUME_LIMIT_APPROACH` | Existing approach-throttle threshold crossed by projected demand. |
+| `VOLUME_BUDGET_LIMITED` | Remaining accounting budget imposes an additional ceiling. |
+| `VOLUME_BUDGET_EXHAUSTED` | No positive rate permitted by the remaining accounting budget. |
+| `RATE_CHANGE_LIMITED` | Demand is outside the feasible symmetric slew interval. |
+| `RATE_CHANGE_PREEMPTED` | The lower slew bound conflicts with a hard ceiling and is preempted. |
+| `NOMINAL_MIN_RATE_UNAVAILABLE` | A ceiling lies below the nominal synthetic target. |
+| `INVALID_SIMULATION_INPUT` | A malformed input or invalid accounting state withholds a positive output. |
+
+The historical `EMERGENCY_MIN_RATE` code is retained in old logs but no longer
+emitted by the corrected core: nominal targets cannot raise hard ceilings.
+These flags are software observations, not clinical alarms or treatment decisions.
 
 ## Filtering
 ```
