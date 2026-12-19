@@ -16,18 +16,10 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Run independent reference and exact engine
-        run: make -C research/identifiability evidence CXX=g++
+      - name: Run reference, exact engine and strict committed-evidence replay
+        run: make -C research/identifiability test CXX=g++
       - name: Sanitizer replay
         run: make -C research/identifiability sanitize CXX=g++
-      - name: Check committed evidence if present (initial recovery bootstrap)
-        working-directory: research/identifiability
-        run: |
-          if [ -f reference_evidence.json ] && [ -f engine_evidence.json ]; then
-            make test CXX=g++
-          else
-            echo 'Bootstrap only: committed evidence still required before qualification.'
-          fi
       - name: Emit observed evidence for review
         working-directory: research/identifiability
         run: |

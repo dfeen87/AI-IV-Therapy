@@ -25,10 +25,10 @@ From this directory, with Python 3, Make and a C++17 compiler:
     make sanitize
     make test
 
-The evidence target executes both independent implementations and compares their exact outputs. The test target additionally checks committed reference evidence (explicit floating-point tolerance) and exact engine evidence once hosted replay has supplied those snapshots. Sanitizers are complementary to, not a substitute for, mathematical qualification. No extra packages are required.
+The evidence target executes both independent implementations and compares their exact outputs. The test target additionally checks committed reference evidence (explicit floating-point tolerance) and exact engine evidence from hosted replay. Sanitizers are complementary to, not a substitute for, mathematical qualification. No extra packages are required.
 
 ## Qualification and integration boundary
 
-This source was recovered after the local development executor disconnected; it is not claimed byte-identical to the earlier locally exercised implementation. Hosted research CI must independently qualify these recovered sources. Preserve the parent corrective PR's unrelated optional neural-estimator failure and do not infer complete repository qualification from the dedicated research workflow.
+This source was recovered after the local development executor disconnected; it is not claimed byte-identical to the earlier locally exercised implementation. The recovered source passed the first hosted research replay (run 2); its observed evidence is now committed and strict replay is mandatory. See [QUALIFICATION.md](QUALIFICATION.md). Preserve the parent corrective PR's unrelated optional neural-estimator failure and do not infer complete repository qualification from the dedicated research workflow.
 
 Phase 3 is intentionally out of scope. Any future shadow adapter must receive immutable copies, record disagreements and uncertainty, and prove that existing commands are unchanged whether the observer succeeds, fails, times out, or is unavailable. No shadow-to-command authority path or automatic probing. No merge, tag, version bump, release, or deployment is requested by these research phases.

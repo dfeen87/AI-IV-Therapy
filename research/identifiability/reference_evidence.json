@@ -1,0 +1,320 @@
+{
+  "detector": {
+    "calibrated_threshold": 14.8778923336,
+    "calibration_seed": 17071,
+    "calibration_trials": 20000,
+    "nominal_fpr": 0.01,
+    "observation_times": [
+      2,
+      4,
+      8,
+      12,
+      18
+    ],
+    "protocol": "Known linear null; independent 5% Gaussian relative observations; squared standardized residuals; independent empirical 99th-percentile calibration and held-out trials",
+    "qualification": "Independent detector reconstruction, not exact reproduction of undisclosed protocol; no clinical or safe-probing inference.",
+    "scenarios": {
+      "10": {
+        "alternative_seed": 17101,
+        "alternative_trials": 2000,
+        "empirical_fpr": 0.01,
+        "empirical_power": 0.1195,
+        "false_positives": 20,
+        "fpr_wilson95": [
+          0.0064827679,
+          0.0153959385
+        ],
+        "max_sampled_relative_separation": 0.0582017137,
+        "missed_detections": 1761,
+        "null_seed": 17100,
+        "null_trials": 2000,
+        "power_wilson95": [
+          0.1060082089,
+          0.134450664
+        ],
+        "true_detections": 239
+      },
+      "30": {
+        "alternative_seed": 17103,
+        "alternative_trials": 2000,
+        "empirical_fpr": 0.008,
+        "empirical_power": 0.9975,
+        "false_positives": 16,
+        "fpr_wilson95": [
+          0.0049302969,
+          0.0129560777
+        ],
+        "max_sampled_relative_separation": 0.2454917581,
+        "missed_detections": 5,
+        "null_seed": 17102,
+        "null_trials": 2000,
+        "power_wilson95": [
+          0.9941608467,
+          0.9989316913
+        ],
+        "true_detections": 1995
+      }
+    }
+  },
+  "domain": "isolated synthetic amount/time fixtures; no real treatment, command or patient data",
+  "exact": {
+    "candidate_envelope": [
+      "25",
+      "75"
+    ],
+    "continuous_family_k21": [
+      "1/2",
+      "3/2"
+    ],
+    "local_jacobian_equality_at_origin": true,
+    "marginal_restoring_collapse": "16",
+    "no_common_constant_drive": true,
+    "no_finite_equilibrium_at_or_above_capacity": true,
+    "nonlinear_hidden_ratio_at_fixture": "12",
+    "prior_gain_ratio": "11/7",
+    "prior_restricted_k21": [
+      "7/10",
+      "11/10"
+    ],
+    "restricted_candidate_envelope": [
+      "168/5",
+      "264/5"
+    ],
+    "saturation_equilibrium_fixtures": {
+      "10": {
+        "equilibrium": [
+          "180/17",
+          "300/17"
+        ],
+        "hidden_ratio_to_A": "60/17",
+        "marginal_restoring": "289/600"
+      },
+      "30": {
+        "equilibrium": [
+          "420/11",
+          "900/11"
+        ],
+        "hidden_ratio_to_A": "60/11",
+        "marginal_restoring": "121/600"
+      },
+      "50": {
+        "equilibrium": [
+          "100",
+          "300"
+        ],
+        "hidden_ratio_to_A": "12",
+        "marginal_restoring": "1/24"
+      }
+    },
+    "signature_by_model": {
+      "A": [
+        "1",
+        "5/2",
+        "1"
+      ],
+      "B": [
+        "1",
+        "5/2",
+        "1"
+      ],
+      "C": [
+        "7/10",
+        "11/5",
+        "119/200"
+      ],
+      "M": [
+        "1",
+        "5/2",
+        "1"
+      ]
+    },
+    "structural_gain_ratio": "3"
+  },
+  "numerical": {
+    "bolus_hidden_peaks": {
+      "A": 15.7490131236,
+      "B": 47.2470393709,
+      "M": 31.4980262473
+    },
+    "bolus_max_abs_closed_form_error": 1.9204549e-10,
+    "bolus_max_abs_mass_residual": 4.5474735e-13,
+    "bolus_peak_time": 0.9241962407,
+    "foil_sparse_relative_errors": [
+      0.001069673,
+      0.0026717577,
+      0.0032868943,
+      0.0347178194
+    ],
+    "method": "classical RK4; analytic linear reference; step halving; finite-sample checks",
+    "nonlinear_trajectories": {
+      "10": {
+        "max_mass_balance_residual": 4.8316906e-13,
+        "sampled_states": {
+          "2": [
+            7.5036577428,
+            7.9051852812
+          ],
+          "4": [
+            9.2323624747,
+            13.1398064725
+          ],
+          "6": [
+            9.9605237207,
+            15.5384530594
+          ],
+          "8": [
+            10.2933086101,
+            16.6523041707
+          ],
+          "12": [
+            10.5221166057,
+            17.4234471865
+          ],
+          "18": [
+            10.5811465205,
+            17.6230683723
+          ],
+          "24": [
+            10.5874738809,
+            17.6444817935
+          ],
+          "48": [
+            10.5882351927,
+            17.6470584802
+          ]
+        },
+        "step_halving_max_abs_error": 4.6608317e-10
+      },
+      "30": {
+        "max_mass_balance_residual": 1.1368684e-12,
+        "sampled_states": {
+          "2": [
+            22.605440454,
+            24.6478377573
+          ],
+          "4": [
+            28.455035538,
+            44.2100156496
+          ],
+          "6": [
+            31.6606260307,
+            56.21379378
+          ],
+          "8": [
+            33.6824609456,
+            64.0121427342
+          ],
+          "12": [
+            35.9469977506,
+            72.90483404
+          ],
+          "18": [
+            37.3616786255,
+            78.5327232823
+          ],
+          "24": [
+            37.8743063063,
+            80.5844288009
+          ],
+          "48": [
+            38.1754816812,
+            81.7927372832
+          ]
+        },
+        "step_halving_max_abs_error": 1.5565327e-9
+      },
+      "50": {
+        "max_mass_balance_residual": 1.5177648e-8,
+        "sampled_states": {
+          "2": [
+            37.8152041293,
+            42.4415846774
+          ],
+          "4": [
+            48.5316091417,
+            80.7297204276
+          ],
+          "6": [
+            55.5098813076,
+            108.7759770114
+          ],
+          "8": [
+            60.8152291278,
+            130.7491119999
+          ],
+          "12": [
+            68.6492704062,
+            163.8283048247
+          ],
+          "18": [
+            76.5931040012,
+            197.894240024
+          ],
+          "24": [
+            82.0292667258,
+            221.4204745098
+          ],
+          "48": [
+            92.9562835948,
+            269.0818058811
+          ],
+          "800": [
+            99.9999999999,
+            299.9999999997
+          ]
+        },
+        "step_halving_max_abs_error": 7.6033757e-9
+      },
+      "70": {
+        "max_mass_balance_residual": 3.6379788e-12,
+        "sampled_states": {
+          "2": [
+            53.1146522262,
+            61.0908733362
+          ],
+          "4": [
+            69.270665454,
+            121.453154243
+          ],
+          "6": [
+            81.024390761,
+            170.5886436984
+          ],
+          "8": [
+            90.9261505659,
+            213.0554361112
+          ],
+          "12": [
+            107.6682134771,
+            285.9864559382
+          ],
+          "18": [
+            128.5045799312,
+            377.8274676726
+          ],
+          "24": [
+            146.4048538773,
+            457.2482381065
+          ],
+          "48": [
+            203.8970762814,
+            713.851820702
+          ]
+        },
+        "step_halving_max_abs_error": 4.1127279e-9
+      }
+    },
+    "slow_eigenvalue": -0.0339479816,
+    "slow_time_constant": 29.4568322948,
+    "slow_time_constant_ratio": 14.7284161474,
+    "waveform_horizon": 24,
+    "waveform_max_equivalent_plasma_gap": 2.8421709e-14,
+    "waveform_max_foil_abs_gap": 9.5982128739,
+    "waveform_max_foil_relative_gap": 0.284493561,
+    "waveform_max_mass_balance_residual": 5.0363269e-11,
+    "waveform_sample_count": 481,
+    "waveform_step_halving_max_abs_error": 9.5316253e-9
+  },
+  "schema_version": 1,
+  "source_sha256": "c8df53717fca7748ca410ceb9573548816c2ed11ae770c74e64c15e8bcbcb60d"
+}
