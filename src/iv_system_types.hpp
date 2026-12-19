@@ -40,6 +40,40 @@ struct Telemetry {
     bool vault_cage_breached = false;
 };
 
+// Numerical input contract for the synthetic model only: no clinical ranges.
+// Validate BEFORE clamping or deriving scores. Vault fields are derived outputs.
+inline bool valid_simulation_telemetry(const Telemetry& m) {
+    const auto bounded = [](double x, double hi) {
+        return std::isfinite(x) && x >= 0.0 && x <= hi;
+    };
+    const auto nonnegative = [](double x) { return std::isfinite(x) && x >= 0.0; };
+    return bounded(m.hydration_pct, 100.0) && nonnegative(m.heart_rate_bpm) &&
+           std::isfinite(m.temp_celsius) && bounded(m.blood_loss_idx, 1.0) &&
+           bounded(m.fatigue_idx, 1.0) && bounded(m.anxiety_idx, 1.0) &&
+           bounded(m.signal_quality, 1.0) && bounded(m.spo2_pct, 100.0) &&
+           nonnegative(m.lactate_mmol) && nonnegative(m.cardiac_output_L_min);
+}
+
+enum class EnergyProxySource { Unavailable, RuleBased, NeuralRestricted };
+
+inline const char* energy_proxy_source_name(EnergyProxySource source) {
+    switch (source) {
+        case EnergyProxySource::RuleBased: return "rule_based";
+        case EnergyProxySource::NeuralRestricted: return "neural_restricted";
+        default: return "unavailable";
+    }
+}
+
+// Match the five-feature training distribution's declared support. In
+// particular, the reference includes a blood-loss term that the network
+// cannot observe. This predicate is not a physiological qualification.
+inline bool neural_proxy_in_domain(const Telemetry& m) {
+    return valid_simulation_telemetry(m) && m.blood_loss_idx == 0.0 &&
+           m.hydration_pct >= 30.0 && m.heart_rate_bpm >= 40.0 &&
+           m.heart_rate_bpm <= 160.0 && m.spo2_pct >= 80.0 &&
+           m.lactate_mmol <= 12.0;
+}
+
 struct EnergyTransferParams {
     // Metabolic power generation (Watts)
     double P_baseline;         // Baseline cellular respiration (~100W)
@@ -94,7 +128,11 @@ struct PatientState {
     double flow_efficiency = 0.0;    // G(v) - Gaussian term
 
     // Prediction uncertainty
-    double uncertainty = 0.0;        // confidence in state estimate (0-1)
+    double uncertainty = 0.0;        // confidence heuristic (0-1)
+    // False until source observations and numerical inputs are explicitly
+    // qualified. Transforms must not change false to true.
+    bool input_valid = false;
+    EnergyProxySource energy_proxy_source = EnergyProxySource::Unavailable;
 };
 
 struct ControlOutput {

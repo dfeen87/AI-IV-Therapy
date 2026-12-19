@@ -47,6 +47,9 @@ public:
     // Load model from a frugally-deep JSON file.
     // Throws std::runtime_error if the file cannot be found or is invalid.
     void load(const std::string& model_path) {
+        // A failed reload must never leave a stale "loaded" flag.
+        loaded_ = false;
+        model_.reset();
         model_.emplace(fdeep::load_model(model_path,
             /*verify=*/true,
             fdeep::dev_null_logger));
@@ -55,6 +58,8 @@ public:
 
     bool is_loaded() const { return loaded_; }
 
+    // Restricted synthetic surrogate of the rule at blood_loss_idx == 0.
+    // The StateEstimator checks raw validity and training support first.
     // Predict energy proxy E_T ∈ [0,1] from normalised telemetry inputs.
     // Inputs must already be normalised:
     //   hydration_norm  = hydration_pct  / 100.0

@@ -23,16 +23,27 @@ SafetyMonitor::SafetyCheck SafetyMonitor::evaluate(double requested_rate, const 
     // This is a synthetic command admissibility check, not clinical advice.
     // A malformed request, state, profile, or accounting interval has no
     // qualified positive output. The zero output is simulation abstention.
-    if (!accounting_valid || !std::isfinite(cumulative_volume_ml) ||
+    if (!state.input_valid || !accounting_valid || !std::isfinite(cumulative_volume_ml) ||
         !std::isfinite(max_volume_24h_ml) || max_volume_24h_ml <= 0.0 ||
         !std::isfinite(profile.max_safe_infusion_rate) || profile.max_safe_infusion_rate < 0.0 ||
-        !std::isfinite(profile.baseline_hr_bpm) ||
+        !std::isfinite(profile.baseline_hr_bpm) || profile.baseline_hr_bpm < 0.0 ||
         !std::isfinite(requested_rate) || requested_rate < 0.0 ||
         !std::isfinite(dt_minutes) || dt_minutes <= 0.0 ||
         !std::isfinite(state.hydration_pct) || !std::isfinite(state.heart_rate_bpm) ||
         !std::isfinite(state.cardiac_reserve) || !std::isfinite(state.risk_score) ||
         !std::isfinite(state.energy_T) || !std::isfinite(state.metabolic_load) ||
-        !std::isfinite(state.coherence_sigma) || !std::isfinite(state.uncertainty)) {
+        !std::isfinite(state.coherence_sigma) || !std::isfinite(state.uncertainty) ||
+        !std::isfinite(state.energy_T_absolute) || !std::isfinite(state.estimated_flow_velocity_cm_s) ||
+        !std::isfinite(state.flow_efficiency) ||
+        state.hydration_pct < 0.0 || state.hydration_pct > 100.0 || state.heart_rate_bpm < 0.0 ||
+        state.energy_T < 0.0 || state.energy_T > 1.0 ||
+        state.cardiac_reserve < 0.0 || state.cardiac_reserve > 1.0 ||
+        state.risk_score < 0.0 || state.risk_score > 1.0 ||
+        state.metabolic_load < 0.0 || state.metabolic_load > 1.0 ||
+        state.coherence_sigma < 0.0 || state.coherence_sigma > 1.0 ||
+        state.uncertainty < 0.0 || state.uncertainty > 1.0 ||
+        state.energy_T_absolute < 0.0 || state.estimated_flow_velocity_cm_s < 0.0 ||
+        state.flow_efficiency < 0.0 || state.flow_efficiency > 1.0) {
         result.warnings = "INVALID_SIMULATION_INPUT";
         return result;
     }

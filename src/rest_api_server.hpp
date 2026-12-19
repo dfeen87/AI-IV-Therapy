@@ -72,6 +72,7 @@ private:
         double lactate_mmol;
         double cardiac_output_L_min;
         std::string timestamp;
+        bool input_valid = false;
     };
     
     struct StateSnapshot {
@@ -80,6 +81,8 @@ private:
         double metabolic_load;
         double cardiac_reserve;
         double risk_score;
+        bool input_valid = false;
+        EnergyProxySource energy_proxy_source = EnergyProxySource::Unavailable;
     };
     
     struct ControlSnapshot {

@@ -88,7 +88,8 @@ AI-IV implements an **adaptive, closed-loop IV control framework** that:
 ### 2. Predictive Control
 
 - Forward state prediction from a five-observation window using elapsed monotonic minutes
-- Rejection of duplicate or non-increasing timestamps; no predictive boost when a forecast is unavailable
+- Rejection of duplicate or non-increasing timestamps and mixed proxy-source forecast windows; no predictive boost when a forecast is unavailable
+- Raw synthetic telemetry is validated before any numerical clamping; invalid inputs remain unqualified, clear prediction history and cannot authorize a positive simulation output
 - Clamped extrapolation of selected proxy variables, not certified physiological trajectories
 
 ---
@@ -110,11 +111,11 @@ AI-IV implements an **adaptive, closed-loop IV control framework** that:
 - Cardiovascular protection via reserve-aware feedback
 - Per-cycle slew constraints, with explicitly reported hard-ceiling conflicts (no general stability or monotonicity claim)
 - **Neural energy estimator** — 241-parameter feedforward network trained with TensorFlow/Keras,
-  loaded at runtime via `frugally-deep` (enabled with `-DENABLE_NEURAL_ESTIMATOR`)
+  loaded at runtime via `frugally-deep` (enabled with `-DENABLE_NEURAL_ESTIMATOR`), restricted to the declared five-feature training support and blood-loss index zero
 
 > **About the "AI" in this project:** the default build uses a deterministic rule-based
 > nonlinear controller. Building with `-DENABLE_NEURAL_ESTIMATOR` swaps in a real trained
-> neural network distilled from the rule-based energy proxy, not trained or validated on patient outcomes. Larger ML enhancements (deep RL
+> neural network distilled from a restricted synthetic rule-based energy proxy, not trained or validated on patient outcomes. Valid inputs outside that support use the full reference rule; malformed inputs are unqualified. The selected proxy source is recorded. Larger ML enhancements (deep RL
 > controller, CNN sensor fusion) are planned future work — see white paper Section 10.2.
 
 ---

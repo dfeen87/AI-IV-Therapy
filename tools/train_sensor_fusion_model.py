@@ -6,8 +6,9 @@
 Train and export the AI-IV sensor fusion neural network.
 
 This script trains a small feedforward neural network that learns to
-replicate the hand-crafted energy proxy formula (StateEstimator::
-calculate_energy_proxy) via knowledge distillation.  Once trained, the
+approximate the restricted hand-crafted synthetic energy proxy formula
+(StateEstimator::calculate_energy_proxy with blood_loss_idx == 0) using
+knowledge distillation; no clinical outcome data are used.  Once trained, the
 model is exported to two interchange formats:
 
   models/sensor_fusion_fdeep.json   — loaded at runtime by the C++ build
@@ -66,11 +67,10 @@ def reference_energy_proxy(
 ) -> float:
     """Exact copy of StateEstimator::calculate_energy_proxy (C++).
 
-    blood_loss_idx defaults to 0.0 because the neural network does not take
-    blood loss as an input feature — blood loss is already captured by the
-    composite risk score (R_critical) in a separate SafetyMonitor pathway and
-    should not be conflated with the energy proxy.  If blood loss is ever added
-    as an input feature the model must be retrained with a 6-feature input layer.
+    The five-feature surrogate is only trained with blood_loss_idx=0.
+    The full rule depends on this omitted variable even though it also enters
+    the separate risk score. The runtime uses the full rule outside the
+    declared training support or when the omitted variable is nonzero.
     """
     h = _sigmoid(hydration_pct, 60.0, 0.1)
     b = _exp_decay(blood_loss_idx, 3.0)
@@ -229,7 +229,8 @@ def build_model():
 
 def train(epochs: int = 100, batch_size: int = 256, seed: int = 42):
     import tensorflow as tf
-    tf.random.set_seed(seed)
+    tf.keras.utils.set_random_seed(seed)
+    tf.config.experimental.enable_op_determinism()
 
     print("Generating training data …")
     X, y = generate_dataset(seed=seed)
@@ -245,13 +246,20 @@ def train(epochs: int = 100, batch_size: int = 256, seed: int = 42):
         validation_split=0.2,
         verbose=0,
     )
-    # Target MAE threshold — must match test_neural_estimator.cpp spot-check tolerance
+    # Separate validation and held-out samples; both must pass before exporting.
+    # The C++ runtime separately checks the exact formula on a fixed grid.
     MAE_TARGET = 0.05
-
-    val_loss, val_mae = model.evaluate(X[8000:], y[8000:], verbose=0)
-    print(f"  Val MAE: {val_mae:.5f}  (< {MAE_TARGET} target)")
-    if val_mae > MAE_TARGET:
-        print("  WARNING: val MAE exceeds target — consider more epochs or a larger model.")
+    _, val_mae = model.evaluate(X[8000:], y[8000:], verbose=0)
+    heldout_seed = 17071
+    X_test, y_test = generate_dataset(n_samples=2000, seed=heldout_seed)
+    prediction = model.predict(X_test, verbose=0)
+    if prediction.shape != y_test.shape or not np.isfinite(prediction).all():
+        raise RuntimeError("Held-out prediction shape or finiteness failed")
+    heldout_mae = float(np.mean(np.abs(prediction-y_test)))
+    print(f"  Val MAE: {val_mae:.5f}  (< {MAE_TARGET} target), n=2000")
+    print(f"  Held-out MAE: {heldout_mae:.5f}  (< {MAE_TARGET} target), n={len(y_test)}, seed={heldout_seed}")
+    if not math.isfinite(val_mae) or not val_mae < MAE_TARGET or not heldout_mae < MAE_TARGET:
+        raise RuntimeError("Synthetic reference MAE qualification failed; no export")
     return model
 
 
@@ -285,7 +293,8 @@ def export_all(model, out_dir: str = "models") -> None:
     tflite_out = interp.get_tensor(out_d[0]["index"])[0][0]
     diff = abs(keras_out - tflite_out)
     print(f"  TFLite self-check: keras={keras_out:.4f} tflite={tflite_out:.4f} diff={diff:.5f}")
-    assert diff < 1e-4, "TFLite output diverges from Keras"
+    if not np.isfinite(diff) or not diff < 1e-4:
+        raise RuntimeError("TFLite output diverges from Keras")
 
     # 3. frugally-deep JSON (loaded by C++ runtime via -DENABLE_NEURAL_ESTIMATOR)
     fdeep_path = os.path.join(out_dir, "sensor_fusion_fdeep.json")

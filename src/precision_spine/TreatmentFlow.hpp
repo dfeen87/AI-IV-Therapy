@@ -16,10 +16,10 @@ struct alignas(64) TreatmentFlow {
     bool is_valid;
     bool fallback_triggered;
 
-    TreatmentFlow() : desired_rate(0.0), confidence(0.0), is_valid(true), fallback_triggered(false) {}
+    TreatmentFlow() : desired_rate(0.0), confidence(0.0), is_valid(false), fallback_triggered(false) {}
 
     explicit TreatmentFlow(const PatientState& s)
-        : state(s), desired_rate(0.0), confidence(1.0 - s.uncertainty), is_valid(true), fallback_triggered(false) {}
+        : state(s), desired_rate(0.0), confidence(s.input_valid ? 1.0 - s.uncertainty : 0.0), is_valid(s.input_valid), fallback_triggered(false) {}
 };
 
 } // namespace precision_spine

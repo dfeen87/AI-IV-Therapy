@@ -46,8 +46,13 @@ controller selection, estimation, invalid weight and timestamp-based prediction.
 See [Validation and Testing](../VALIDATION_AND_TESTING.md) for the test inventory.
 A passing bounded test suite is not a universal proof.
 
-The optional neural estimator learns a synthetic rule-based proxy; its spot
-checks do not validate generalization to patients or treatment outcomes.
+The optional neural estimator learns the restricted synthetic reference with
+omitted blood-loss index zero. Training validation and independently seeded
+held-out MAE must each be below 0.05; the C++ tests separately compare exact
+reference fixtures and a 900-point synthetic grid. These checks do not
+validate physiological generalization or treatment outcomes. Invalid raw
+inputs are checked before clamping and tested across 40 malformed fixtures.
+See [follow-up qualification](PR26_FOLLOWUP_QUALIFICATION.md).
 The historical whitepaper's larger simulation and clinical design projections
 are not reproduced by the current demo or CI.
 
