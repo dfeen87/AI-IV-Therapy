@@ -520,3 +520,59 @@ runtime artifacts. Local evidence is not a claim of hosted qualification
 until the corresponding workflow finishes. The result remains finite,
 synthetic, offline observational noninterference, not live resource,
 deadline, clinical, or production safety qualification.
+
+## Stage 5 — Phase 3E: independent scientific qualification and reconciliation
+
+**Design record, December 19, 2026.** Start from the fully qualified
+Stage 4 head `e73051463d41ef04a5bad1d3b39e6e3f39ef6d38`; the stacked
+baseline remains PR #27 at `0ad992fe75bd98a259dc4a20ed1467759f03ad9a`.
+This is the final offline research qualification, not an expansion to
+live control or a release/deployment approval.
+
+### Independent final audit and acceptance
+
+- Independently verify the immutable evidence digests from Stages 1–4
+  and resolve every recorded source/evidence digest relative to its original
+  manifest root. Check shared dependencies agree and content matches.
+  Preserve prior sources, evidence and historical qualifications exactly.
+- Execute the complete existing ordinary and ASan/UBSan replay campaigns
+  and demand strict matching of prior committed evidence; independently
+  reconcile named rows, outcomes, denominators, integrity checks and
+  positive controls. Distinguish aggregate-only historical grid evidence
+  from individually recorded rows, previously executed tests from a new
+  experiment, and count summaries from proof. Do not sum overlapping
+  stage campaigns into a new claim of experimental scale.
+- Reconcile actual ordinary/sanitized runtime trace artifacts against every
+  Stage 4 paired comparison, its reference trace digest, byte count,
+  scenario, covered ticks, unchanged command/state/accounting outcomes,
+  volume exports and positive controls. Check the correct run and sample
+  denominators. A missing, mismatched, corrupt or contradictory record
+  must fail qualification; add deliberate independent record-mutation
+  controls to demonstrate this. Same-build exact equality remains
+  mandatory; cross-toolchain digest identity is not required.
+- Check the entire stacked diff relative to the pinned PR #27 baseline
+  against an explicit research-only path set; reject production changes,
+  new dependencies or modification of prior evidence/source files.
+  Hosted qualification must confirm history and diff scope on the exact
+  checked-out candidate, including the inherited baseline sources.
+- Establish a final claim-to-evidence and residual-obligation register:
+  declared identity is not authenticated provenance; mathematical
+  verification is limited to the qualified exact abstract domain; comparison
+  eligibility is not evaluation or authorization; volume records cannot
+  become amount claims; disagreements and errors are evidence, not
+  commands. The trace experiment establishes finite offline observational
+  noninterference, not arbitrary real-time or physical safety. Filesystem
+  durability, hostile process/resource isolation, complete application
+  and neural trace qualification, external mapping, authentication,
+  clinical validation and deployment remain outside scope.
+- Publish a separate deterministic Stage 5 audit record and strict hosted
+  replay, retain actual runtime artifacts separately, reconcile the
+  research README and PR description, and verify both research and
+  repository-wide CI on the final exact head. Historical stage guides and
+  earlier evidence remain intact. No new production behavior, controller
+  integration, clinical experiment, merge, tag or release.
+
+The acceptance criterion is an auditable chain of independently checked
+observations and bounded claims, not a declaration that every possible
+fault or model is qualified. Stage 5 must not make an unqualified
+deployment-readiness or autonomous therapeutic-control claim.
