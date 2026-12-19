@@ -1,0 +1,1280 @@
+{
+  "actual_engine_named": [
+    {
+      "case": "structural obstruction",
+      "eligibility": {
+        "reason": "MATCHED_DECLARED_CONTRACT",
+        "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+        "status": "COMPARABLE"
+      },
+      "engine": {
+        "conditional_on_external_kernel": false,
+        "gate": "RED",
+        "hidden_enclosure": [
+          "25",
+          "75"
+        ],
+        "k21_interval": [
+          "1/2",
+          "3/2"
+        ],
+        "proven_no_common_constant_drive": true,
+        "reason": "structural_no_common_constant_drive",
+        "scope": "exact_linear_family",
+        "structural_gain_ratio": "3",
+        "witness_ids": [
+          "linear_family_lower_endpoint",
+          "linear_family_upper_endpoint"
+        ]
+      },
+      "evaluation": "EVALUATED",
+      "failure": null,
+      "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+      "worker_identity_verified": true
+    },
+    {
+      "case": "enclosed with equality",
+      "eligibility": {
+        "reason": "MATCHED_DECLARED_CONTRACT",
+        "snapshot_sha256": "92ab5564959af7c791ee960ba947b61198e183f150a0ada5b95076964d860cd9",
+        "status": "COMPARABLE"
+      },
+      "engine": {
+        "conditional_on_external_kernel": false,
+        "gate": "GREEN",
+        "hidden_enclosure": [
+          "25",
+          "75"
+        ],
+        "k21_interval": [
+          "1/2",
+          "3/2"
+        ],
+        "proven_no_common_constant_drive": false,
+        "reason": "enclosed",
+        "scope": "exact_linear_family",
+        "structural_gain_ratio": "3",
+        "witness_ids": []
+      },
+      "evaluation": "EVALUATED",
+      "failure": null,
+      "request_sha256": "63afa080e4b1f4b2c2ecf93634a492a2047d5790f309e6530c5dc58c6276f005",
+      "worker_identity_verified": true
+    },
+    {
+      "case": "candidate lower witness",
+      "eligibility": {
+        "reason": "MATCHED_DECLARED_CONTRACT",
+        "snapshot_sha256": "511518a6d0f465f8cfd4001d2aaf368bc2ffabca8f71b2e1d2b606d349f5f7af",
+        "status": "COMPARABLE"
+      },
+      "engine": {
+        "conditional_on_external_kernel": false,
+        "gate": "RED",
+        "hidden_enclosure": [
+          "5",
+          "15"
+        ],
+        "k21_interval": [
+          "1/2",
+          "3/2"
+        ],
+        "proven_no_common_constant_drive": false,
+        "reason": "candidate_counterexample",
+        "scope": "exact_linear_family",
+        "structural_gain_ratio": "3",
+        "witness_ids": [
+          "linear_family_lower_endpoint"
+        ]
+      },
+      "evaluation": "EVALUATED",
+      "failure": null,
+      "request_sha256": "7e3566341b269575a6a4b45b05006f938b5e3325c57ee42a580530bced89d3b0",
+      "worker_identity_verified": true
+    },
+    {
+      "case": "candidate upper witness",
+      "eligibility": {
+        "reason": "MATCHED_DECLARED_CONTRACT",
+        "snapshot_sha256": "08a1a34bebc95b65058d3cd9eafd364d784248a29a535fa8ecaf415bea50f8d9",
+        "status": "COMPARABLE"
+      },
+      "engine": {
+        "conditional_on_external_kernel": false,
+        "gate": "RED",
+        "hidden_enclosure": [
+          "50",
+          "150"
+        ],
+        "k21_interval": [
+          "1/2",
+          "3/2"
+        ],
+        "proven_no_common_constant_drive": false,
+        "reason": "candidate_counterexample",
+        "scope": "exact_linear_family",
+        "structural_gain_ratio": "3",
+        "witness_ids": [
+          "linear_family_upper_endpoint"
+        ]
+      },
+      "evaluation": "EVALUATED",
+      "failure": null,
+      "request_sha256": "aa5aeb028a412df0032256621d74d65c53979d28824887b98e0b6f260d2ddf8a",
+      "worker_identity_verified": true
+    },
+    {
+      "case": "candidate lower witness with wider feasible target",
+      "eligibility": {
+        "reason": "MATCHED_DECLARED_CONTRACT",
+        "snapshot_sha256": "fb1ff452504c072d21cdd98b9c4ee4b110cf8899f7e000a86448571ffd7a7416",
+        "status": "COMPARABLE"
+      },
+      "engine": {
+        "conditional_on_external_kernel": false,
+        "gate": "RED",
+        "hidden_enclosure": [
+          "25",
+          "75"
+        ],
+        "k21_interval": [
+          "1/2",
+          "3/2"
+        ],
+        "proven_no_common_constant_drive": false,
+        "reason": "candidate_counterexample",
+        "scope": "exact_linear_family",
+        "structural_gain_ratio": "3",
+        "witness_ids": [
+          "linear_family_lower_endpoint"
+        ]
+      },
+      "evaluation": "EVALUATED",
+      "failure": null,
+      "request_sha256": "58dfb5e0b6af367fedc901c007f51e930e56cf0022844b8d8f0e3daa14aa0ab1",
+      "worker_identity_verified": true
+    },
+    {
+      "case": "zero drive zero target",
+      "eligibility": {
+        "reason": "MATCHED_DECLARED_CONTRACT",
+        "snapshot_sha256": "88f549b412ca43a1e10004c85964d2819ba5d095e82a51254e5dec4b362b6296",
+        "status": "COMPARABLE"
+      },
+      "engine": {
+        "conditional_on_external_kernel": false,
+        "gate": "GREEN",
+        "hidden_enclosure": [
+          "0",
+          "0"
+        ],
+        "k21_interval": [
+          "1/2",
+          "3/2"
+        ],
+        "proven_no_common_constant_drive": false,
+        "reason": "enclosed",
+        "scope": "exact_linear_family",
+        "structural_gain_ratio": "3",
+        "witness_ids": []
+      },
+      "evaluation": "EVALUATED",
+      "failure": null,
+      "request_sha256": "c468755f405094f9bb52afc5716ec7f1f3caeea1fbd6a1ef7f179a1791909843",
+      "worker_identity_verified": true
+    },
+    {
+      "case": "independent restricted prior",
+      "eligibility": {
+        "reason": "MATCHED_DECLARED_CONTRACT",
+        "snapshot_sha256": "db5a6a9aa782f773cde490c697295552c078feb7d054e5de005365c1230f3a58",
+        "status": "COMPARABLE"
+      },
+      "engine": {
+        "conditional_on_external_kernel": false,
+        "gate": "GREEN",
+        "hidden_enclosure": [
+          "35",
+          "55"
+        ],
+        "k21_interval": [
+          "7/10",
+          "11/10"
+        ],
+        "proven_no_common_constant_drive": false,
+        "reason": "enclosed",
+        "scope": "exact_linear_family",
+        "structural_gain_ratio": "11/7",
+        "witness_ids": []
+      },
+      "evaluation": "EVALUATED",
+      "failure": null,
+      "request_sha256": "a0865f23b636b40cbc457460fbcdf3fc33cddc45297c4009ea3e69f0100be3a5",
+      "worker_identity_verified": true
+    },
+    {
+      "case": "prior meets feasible endpoint",
+      "eligibility": {
+        "reason": "MATCHED_DECLARED_CONTRACT",
+        "snapshot_sha256": "335a4ff6bb64829571cb0bdb1fa3d8763385e75b0e4818134c30c2b866937fb9",
+        "status": "COMPARABLE"
+      },
+      "engine": {
+        "conditional_on_external_kernel": false,
+        "gate": "GREEN",
+        "hidden_enclosure": [
+          "25",
+          "25"
+        ],
+        "k21_interval": [
+          "1/2",
+          "1/2"
+        ],
+        "proven_no_common_constant_drive": false,
+        "reason": "enclosed",
+        "scope": "exact_linear_family",
+        "structural_gain_ratio": "1",
+        "witness_ids": []
+      },
+      "evaluation": "EVALUATED",
+      "failure": null,
+      "request_sha256": "f6cb76bceea3cb0caf16157f5f4b0e9e852f0af3bd6d39ab5e881553f0230198",
+      "worker_identity_verified": true
+    },
+    {
+      "case": "prior zero endpoint",
+      "eligibility": {
+        "reason": "MATCHED_DECLARED_CONTRACT",
+        "snapshot_sha256": "291859d2d6bca10aaee770fa68bb8ecc4d91ee6283308dedb81d51b3bee45202",
+        "status": "COMPARABLE"
+      },
+      "engine": {
+        "conditional_on_external_kernel": false,
+        "gate": "GREEN",
+        "hidden_enclosure": [
+          "75",
+          "75"
+        ],
+        "k21_interval": [
+          "3/2",
+          "3/2"
+        ],
+        "proven_no_common_constant_drive": false,
+        "reason": "enclosed",
+        "scope": "exact_linear_family",
+        "structural_gain_ratio": "1",
+        "witness_ids": []
+      },
+      "evaluation": "EVALUATED",
+      "failure": null,
+      "request_sha256": "c66d1f71a6e724f96f2a8b0f27422c33e0ccd723ac43d66857512d0813fba88f",
+      "worker_identity_verified": true
+    },
+    {
+      "case": "structural equality is feasible despite candidate failure",
+      "eligibility": {
+        "reason": "MATCHED_DECLARED_CONTRACT",
+        "snapshot_sha256": "6854ab2874980744aefd3378f2dde73f80461fcba393a7ee128e95fb49fe752d",
+        "status": "COMPARABLE"
+      },
+      "engine": {
+        "conditional_on_external_kernel": false,
+        "gate": "RED",
+        "hidden_enclosure": [
+          "5",
+          "15"
+        ],
+        "k21_interval": [
+          "1/2",
+          "3/2"
+        ],
+        "proven_no_common_constant_drive": false,
+        "reason": "candidate_counterexample",
+        "scope": "exact_linear_family",
+        "structural_gain_ratio": "3",
+        "witness_ids": [
+          "linear_family_lower_endpoint"
+        ]
+      },
+      "evaluation": "EVALUATED",
+      "failure": null,
+      "request_sha256": "4782dd0e2193f603bc268d17139c8298840a1a4898701e1003a2b160bfbb2abc",
+      "worker_identity_verified": true
+    },
+    {
+      "case": "arithmetic overflow at hidden endpoint",
+      "eligibility": {
+        "reason": "MATCHED_DECLARED_CONTRACT",
+        "snapshot_sha256": "8d03db5ca0917fbc8bc31d8a8878eb6b080de1b0d7c234522e0a3ce3e73181f6",
+        "status": "COMPARABLE"
+      },
+      "engine": {
+        "conditional_on_external_kernel": false,
+        "gate": "UNKNOWN",
+        "hidden_enclosure": null,
+        "k21_interval": null,
+        "proven_no_common_constant_drive": false,
+        "reason": "arithmetic_domain_exceeded",
+        "scope": "exact_linear_family",
+        "structural_gain_ratio": null,
+        "witness_ids": []
+      },
+      "evaluation": "EVALUATED",
+      "failure": null,
+      "request_sha256": "ac9f4af11f81aa4299c784aabb203fb76fe76683f55683771a07945bae275bcb",
+      "worker_identity_verified": true
+    },
+    {
+      "case": "bounded denominator edge",
+      "eligibility": {
+        "reason": "MATCHED_DECLARED_CONTRACT",
+        "snapshot_sha256": "e8cac9978d09360dfabf15e0f2589309dae8f4b6f8bd1eaa68dbc8f25586be8b",
+        "status": "COMPARABLE"
+      },
+      "engine": {
+        "conditional_on_external_kernel": false,
+        "gate": "UNKNOWN",
+        "hidden_enclosure": null,
+        "k21_interval": null,
+        "proven_no_common_constant_drive": false,
+        "reason": "arithmetic_domain_exceeded",
+        "scope": "exact_linear_family",
+        "structural_gain_ratio": null,
+        "witness_ids": []
+      },
+      "evaluation": "EVALUATED",
+      "failure": null,
+      "request_sha256": "a0ed640da56039109fb93c4a3f6088b070d21e6d110f2a750fda4dd0415d9cc6",
+      "worker_identity_verified": true
+    },
+    {
+      "case": "arithmetic overflow inside signature",
+      "eligibility": {
+        "reason": "MATCHED_DECLARED_CONTRACT",
+        "snapshot_sha256": "f1494d9957398e5d00c2c43701ed5f16d34adf2c85ddb4a70a178a1e0405ff2d",
+        "status": "COMPARABLE"
+      },
+      "engine": {
+        "conditional_on_external_kernel": false,
+        "gate": "UNKNOWN",
+        "hidden_enclosure": null,
+        "k21_interval": null,
+        "proven_no_common_constant_drive": false,
+        "reason": "arithmetic_domain_exceeded",
+        "scope": "exact_linear_family",
+        "structural_gain_ratio": null,
+        "witness_ids": []
+      },
+      "evaluation": "EVALUATED",
+      "failure": null,
+      "request_sha256": "0b706ba2cf5c41b23836a2d46c0652fb03ad53601627ef82ce4b9433703bbcd2",
+      "worker_identity_verified": true
+    }
+  ],
+  "actual_engine_named_count": 13,
+  "actual_engine_named_outcome_counts": [
+    {
+      "gate": "GREEN",
+      "observed": 5,
+      "reason": "enclosed"
+    },
+    {
+      "gate": "RED",
+      "observed": 4,
+      "reason": "candidate_counterexample"
+    },
+    {
+      "gate": "RED",
+      "observed": 1,
+      "reason": "structural_no_common_constant_drive"
+    },
+    {
+      "gate": "UNKNOWN",
+      "observed": 3,
+      "reason": "arithmetic_domain_exceeded"
+    }
+  ],
+  "direct_worker": {
+    "cases": [
+      {
+        "case": "bad protocol",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "short snapshot identity",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "uppercase request identity",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "nonhex snapshot identity",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "negative rational",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "unreduced rational",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "zero denominator",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "out of range numerator",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "out of range denominator",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "superlong rational",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "decimal rational",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "multi slash",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "leading zero",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "unknown prior flag",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "none with prior data",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "bounded with missing endpoints",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "missing field",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "extra field",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "missing final LF",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "extra LF",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "oversized frame",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "embedded NUL",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "CRLF",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "non-ASCII",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "empty",
+        "exit_code": 2,
+        "stderr_bytes": 30,
+        "stdout_bytes": 0
+      },
+      {
+        "case": "invalid signature through direct wire",
+        "exit_code": 0,
+        "gate": "UNKNOWN",
+        "reason": "invalid_query"
+      },
+      {
+        "case": "inverted target through direct wire",
+        "exit_code": 0,
+        "gate": "UNKNOWN",
+        "reason": "invalid_query"
+      }
+    ],
+    "observed_cases": 27,
+    "valid_response_sha256": "7e0c5593a59a39f9aac49bcd9297af1576cbc8c2ebaf3eeb01109e9a4487c613"
+  },
+  "fault_injection": {
+    "blocked_cases": [
+      {
+        "case": "volume not comparable",
+        "eligibility": {
+          "reason": "VOLUME_AMOUNT_MAPPING_UNQUALIFIED",
+          "snapshot_sha256": "133a96dc33771a5b6ba618cc71010e38ab58fb1cb26bda4ec707bea0d482a15d",
+          "status": "NOT_COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "NOT_EVALUATED",
+        "failure": null,
+        "request_sha256": null,
+        "worker_identity_verified": false,
+        "worker_launched": false
+      },
+      {
+        "case": "wrong snapshot anchor",
+        "eligibility": {
+          "reason": "DIGEST_MISMATCH",
+          "snapshot_sha256": null,
+          "status": "UNKNOWN"
+        },
+        "engine": null,
+        "evaluation": "NOT_EVALUATED",
+        "failure": null,
+        "request_sha256": null,
+        "worker_identity_verified": false,
+        "worker_launched": false
+      },
+      {
+        "case": "malformed snapshot",
+        "eligibility": {
+          "reason": "INVALID_JSON",
+          "snapshot_sha256": null,
+          "status": "UNKNOWN"
+        },
+        "engine": null,
+        "evaluation": "NOT_EVALUATED",
+        "failure": null,
+        "request_sha256": null,
+        "worker_identity_verified": false,
+        "worker_launched": false
+      },
+      {
+        "case": "missing request",
+        "eligibility": {
+          "reason": "MISSING_REQUEST",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "UNKNOWN"
+        },
+        "engine": null,
+        "evaluation": "NOT_EVALUATED",
+        "failure": null,
+        "request_sha256": null,
+        "worker_identity_verified": false,
+        "worker_launched": false
+      },
+      {
+        "case": "wrong request digest",
+        "eligibility": {
+          "reason": "SNAPSHOT_MISMATCH",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "UNKNOWN"
+        },
+        "engine": null,
+        "evaluation": "NOT_EVALUATED",
+        "failure": null,
+        "request_sha256": null,
+        "worker_identity_verified": false,
+        "worker_launched": false
+      },
+      {
+        "case": "different valid proposition",
+        "eligibility": {
+          "reason": "CONTEXT_MISMATCH",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "NOT_COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "NOT_EVALUATED",
+        "failure": null,
+        "request_sha256": null,
+        "worker_identity_verified": false,
+        "worker_launched": false
+      },
+      {
+        "case": "invalid observation",
+        "eligibility": {
+          "reason": "INVALID_OBSERVATION",
+          "snapshot_sha256": "dfab3a69a814e5929208a6824dd1e2d32ff4a4b1c4c1a8de2b67b3dffd8b3a9e",
+          "status": "UNKNOWN"
+        },
+        "engine": null,
+        "evaluation": "NOT_EVALUATED",
+        "failure": null,
+        "request_sha256": null,
+        "worker_identity_verified": false,
+        "worker_launched": false
+      },
+      {
+        "case": "unsupported catalog",
+        "eligibility": {
+          "reason": "UNSUPPORTED_SCOPE",
+          "snapshot_sha256": null,
+          "status": "UNKNOWN"
+        },
+        "engine": null,
+        "evaluation": "NOT_EVALUATED",
+        "failure": null,
+        "request_sha256": null,
+        "worker_identity_verified": false,
+        "worker_launched": false
+      },
+      {
+        "case": "unsupported kernel",
+        "eligibility": {
+          "reason": "UNSUPPORTED_SCOPE",
+          "snapshot_sha256": null,
+          "status": "UNKNOWN"
+        },
+        "engine": null,
+        "evaluation": "NOT_EVALUATED",
+        "failure": null,
+        "request_sha256": null,
+        "worker_identity_verified": false,
+        "worker_launched": false
+      }
+    ],
+    "blocked_count": 9,
+    "failure_cases": [
+      {
+        "case": "marker positive control",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "NONZERO_EXIT",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "missing worker anchor",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_WORKER_ANCHOR",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": false
+      },
+      {
+        "case": "malformed worker anchor",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_WORKER_ANCHOR",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": false
+      },
+      {
+        "case": "wrong worker digest",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "WORKER_DIGEST_MISMATCH",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": false
+      },
+      {
+        "case": "missing executable",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "WORKER_UNAVAILABLE",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": false
+      },
+      {
+        "case": "not executable",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "WORKER_UNAVAILABLE",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": false
+      },
+      {
+        "case": "nonregular worker",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "WORKER_UNAVAILABLE",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": false
+      },
+      {
+        "case": "worker byte cap",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "WORKER_TOO_LARGE",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": false
+      },
+      {
+        "case": "invalid timeout 0",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_TIMEOUT",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": false
+      },
+      {
+        "case": "invalid timeout 1",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_TIMEOUT",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": false
+      },
+      {
+        "case": "invalid timeout 2",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_TIMEOUT",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": false
+      },
+      {
+        "case": "invalid timeout 3",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_TIMEOUT",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": false
+      },
+      {
+        "case": "invalid timeout 4",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_TIMEOUT",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": false
+      },
+      {
+        "case": "invalid timeout 5",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_TIMEOUT",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": false
+      },
+      {
+        "case": "exec format failure",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "LAUNCH_FAILED",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "exit nonzero",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "NONZERO_EXIT",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "signal exit",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "SIGNAL_EXIT",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "stdout cap",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "STDOUT_LIMIT",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "stderr cap",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "STDERR_LIMIT",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "unexpected diagnostics",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "UNEXPECTED_STDERR",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "nonzero with otherwise valid reply",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "NONZERO_EXIT",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "empty reply",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "invalid ascii",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "deadline",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "TIMEOUT",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "stale snapshot reply",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "REPLY_IDENTITY_MISMATCH",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "stale request reply",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "REPLY_IDENTITY_MISMATCH",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "wrong reply version",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "unsupported amber route",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "foreign scope",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "bad interval",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "noncanonical fraction",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "inconsistent ratio",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "inconsistent structural flag",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "external-kernel flag",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "wrong count",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "duplicate witness",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "invalid witness",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "wrong gate",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "incoherent unknown",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "coherent but incorrect endpoints",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "trailing field",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      },
+      {
+        "case": "missing final LF",
+        "eligibility": {
+          "reason": "MATCHED_DECLARED_CONTRACT",
+          "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+          "status": "COMPARABLE"
+        },
+        "engine": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "request_sha256": "f2aabbece3c6085445fc49c98ead3742fb633058e9feaf1061967c07fbe67507",
+        "worker_identity_verified": true
+      }
+    ],
+    "failure_count": 42,
+    "immutability_checks": 5,
+    "timeout_child_reaped": true
+  },
+  "independent_exact_grid": {
+    "observed_cases": 324,
+    "observed_rows_sha256": "16a38aa65590a63556b370e5e3b110811d2352f21dfec2ad73e773a6267d2cd4",
+    "outcome_counts": [
+      {
+        "gate": "GREEN",
+        "observed": 156,
+        "reason": "enclosed"
+      },
+      {
+        "gate": "RED",
+        "observed": 144,
+        "reason": "candidate_counterexample"
+      },
+      {
+        "gate": "RED",
+        "observed": 24,
+        "reason": "structural_no_common_constant_drive"
+      }
+    ]
+  },
+  "schema": "ai-iv.shadow.stage2.observed.v1",
+  "source_sha256": {
+    "identifiability/exact_rational.hpp": "fec1c8b3503cbe828c63acc4d2bd16672b9f7f382730dace6a1121fac73e3023",
+    "identifiability/verification_engine.cpp": "1a4d658f92c27dc9837295dc3a713cf1a40106724e7c147d244e25df530ed399",
+    "identifiability/verification_engine.hpp": "5da72fa7bdabd3aa2c901c77be49c5f4705493c14701975fcc2074fcd1b52f98",
+    "shadow/contract.py": "8f34f7118a17563a00755670b4346834f24469b21419f9cca2c0ae4c51adc858",
+    "shadow/replay.py": "47d1e86df82493d67f7e48b9f878abdb0c55896c485afa4f0ab4acb5a394da8c",
+    "shadow/replay_worker.cpp": "045e0011c407833576e1ffefd8ab4e40d29612fa1dbf5716e054aab42840efe1",
+    "shadow/stage1_evidence.json": "2be931e8c44a094c66a864ac7fbc312d42ca57ad82cc81110ee5715c7dcbabad",
+    "shadow/test_contract.py": "cb0467657145cd6cf88ce0fe221bd553b8d3102c5101b62d6b32a1a67c4a73f5",
+    "shadow/test_replay.py": "02d62185784811c7f3ce0cccf015b3c323f1cf06f9669ad18619a9141dd3c914"
+  }
+}

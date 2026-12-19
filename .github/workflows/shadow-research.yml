@@ -1,0 +1,191 @@
+name: Shadow research qualification
+
+on:
+  push:
+    paths:
+      - 'SHADOW.md'
+      - 'research/shadow/**'
+      - 'research/identifiability/**'
+      - 'src/**'
+      - '.github/workflows/shadow-research.yml'
+  pull_request:
+    paths:
+      - 'SHADOW.md'
+      - 'research/shadow/**'
+      - 'research/identifiability/**'
+      - 'src/**'
+      - '.github/workflows/shadow-research.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Execute Stage 1 and strictly replay committed observed evidence
+        working-directory: research/shadow
+        run: |
+          python3 -B test_contract.py > stage1_evidence.generated.json
+          cmp stage1_evidence.json stage1_evidence.generated.json
+          python3 - <<'PY'
+          import json
+          with open("stage1_evidence.generated.json") as f:
+              e = json.load(f)
+          print("STAGE1_SUMMARY=" + json.dumps({k: e[k] for k in (
+              "source_sha256", "fixture_sha256", "named_cases",
+              "immutability_checks", "case_status_counts",
+              "single_byte_mutation_positions", "mutation_checks",
+              "mutation_results")}, sort_keys=True))
+          print("Strict committed Stage 1 evidence replay passed")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-stage1-evidence
+          path: research/shadow/stage1_evidence.generated.json
+
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify pinned base ancestry, research-only diff and preserved prior artifacts
+        working-directory: research/shadow
+        run: python3 -B qualify.py --git-scope > stage5_scope.generated.json
+      - name: Compile actual worker and baseline harness; strictly replay Stages 1–4
+        run: make -C research/shadow test CXX=g++
+      - name: Repeat actual worker and baseline campaigns with ASan and UBSan
+        run: make -C research/shadow sanitize CXX=g++
+      - name: Emit observed Stage 2 summary
+        working-directory: research/shadow
+        run: |
+          python3 - <<'PY'
+          import json
+          from hashlib import sha256
+          with open("stage2_evidence.generated.json", "rb") as f:
+              raw=f.read()
+          e=json.loads(raw)
+          fault=e["fault_injection"]
+          print("STAGE2_SUMMARY="+json.dumps({
+              "stage2_evidence_sha256":sha256(raw).hexdigest(),
+              "source_sha256":e["source_sha256"],
+              "actual_engine_named_count":e["actual_engine_named_count"],
+              "actual_engine_named_outcome_counts":e["actual_engine_named_outcome_counts"],
+              "independent_exact_grid":e["independent_exact_grid"],
+              "direct_worker_cases":e["direct_worker"]["observed_cases"],
+              "blocked_count":fault["blocked_count"],
+              "failure_count":fault["failure_count"],
+              "immutability_checks":fault["immutability_checks"],
+              "timeout_child_reaped":fault["timeout_child_reaped"],
+          },sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-stage2-evidence
+          path: |
+            research/shadow/stage2_evidence.generated.json
+            research/shadow/stage2_evidence.sanitized.json
+
+      - name: Emit observed Stage 3 summary
+        working-directory: research/shadow
+        run: |
+          python3 - <<'PY'
+          import json
+          from hashlib import sha256
+          with open("stage3_evidence.generated.json","rb") as f:
+              raw=f.read()
+          e=json.loads(raw)
+          capture=e["capture"]
+          storage=e["storage"]
+          print("STAGE3_SUMMARY="+json.dumps({
+              "stage3_evidence_sha256":sha256(raw).hexdigest(),
+              "source_sha256":e["source_sha256"],
+              "capture":{k:v for k,v in capture.items() if k!="cases"},
+              "storage":{k:v for k,v in storage.items() if k!="cases"},
+          },sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-stage3-evidence
+          path: |
+            research/shadow/stage3_evidence.generated.json
+            research/shadow/stage3_evidence.sanitized.json
+
+
+      - name: Emit observed Stage 4 summary and same-build trace digests
+        working-directory: research/shadow
+        run: |
+          python3 - <<'PY'
+          import json
+          from hashlib import sha256
+          from pathlib import Path
+          raw=Path("stage4_evidence.generated.json").read_bytes()
+          e=json.loads(raw)
+          runtime=json.loads(Path("stage4_runtime.generated.json").read_text())
+          san=json.loads(Path("stage4_runtime.sanitized.json").read_text())
+          for profile in (runtime,san):
+              assert len(profile["pair_hashes"])==e["paired_trace_comparisons"]
+              assert all(p["off_sha256"]==p["on_sha256"] and
+                         p["off_bytes"]==p["on_bytes"] for p in profile["pair_hashes"])
+          print("STAGE4_SUMMARY="+json.dumps({
+              "stage4_evidence_sha256":sha256(raw).hexdigest(),
+              "baseline_off_executions":e["baseline_off_executions"],
+              "total_baseline_executions":e["total_baseline_executions"],
+              "baseline_ticks_executed":e["baseline_ticks_executed"],
+              "paired_trace_comparisons":e["paired_trace_comparisons"],
+              "paired_ticks_compared":e["paired_ticks_compared"],
+              "all_pairs_identical":all(p["equal_bytes"] and p["equal_sha256"] and
+                  all(p[k]==0 for k in p if k.endswith("differences")) for p in e["pairs"]),
+              "volume_exports":e["volume_exports"],
+              "volume_no_launch_marker_positive_control":e["volume_no_launch_marker_positive_control"],
+              "fault_trial_count":e["fault_trial_count"],
+              "positive_control":e["positive_control"],
+              "corruption_detection":e["corruption_detection"],
+              "coverage":e["coverage"],
+              "ordinary_trace_digests":runtime["trace_digests"],
+              "sanitized_trace_digests":san["trace_digests"],
+          },sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-stage4-evidence
+          path: |
+            research/shadow/stage4_evidence.generated.json
+            research/shadow/stage4_evidence.sanitized.json
+            research/shadow/stage4_runtime.generated.json
+            research/shadow/stage4_runtime.sanitized.json
+
+      - name: Independently reconcile Stage 1–4 records and actual replay artifacts
+        run: make -C research/shadow audit
+      - name: Emit observed Stage 5 reconciliation summary
+        working-directory: research/shadow
+        run: |
+          python3 - <<'PY'
+          import json
+          from hashlib import sha256
+          from pathlib import Path
+          raw = Path("stage5_evidence.generated.json").read_bytes()
+          e = json.loads(raw)
+          scope = json.loads(Path("stage5_scope.generated.json").read_bytes())
+          print("STAGE5_SUMMARY=" + json.dumps({
+              "stage5_evidence_sha256": sha256(raw).hexdigest(),
+              "prior_evidence_sha256": e["prior_evidence_sha256"],
+              "strict_replay_profiles": e["strict_replay_profiles"],
+              "source_digest_links": e["source_reconciliation"]["verified_digest_links"],
+              "distinct_files_verified": e["source_reconciliation"]["distinct_files_verified"],
+              "stage_reconciliation": e["stage_reconciliation"],
+              "runtime_artifact_checks": e["runtime_artifact_checks"],
+              "rejected_audit_mutations": len(e["mutation_controls"]),
+              "scope": scope,
+          }, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-stage5-qualification
+          path: |
+            research/shadow/stage5_evidence.generated.json
+            research/shadow/stage5_scope.generated.json
