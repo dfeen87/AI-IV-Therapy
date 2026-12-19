@@ -1,12 +1,39 @@
-# Offline shadow research — Stage 1
+# Offline shadow research
 
 Read the living [architecture and stage record](../../SHADOW.md) first.
 This is standalone **synthetic research**, not a clinical interface or
-a real-time observer. No model engine invocation, controller modification,
-logging ledger, external access, hardware connection, or active experiment
-is implemented.
+a real-time observer. The offline observer may independently evaluate bounded
+synthetic amount claims and capture comparisons/failures; it cannot modify or
+authorize commands. Actual volume traces remain non-comparable with the amount
+model. No production integration, hardware connection, patient data, active
+physical experiment or deployment is implemented.
 
-## Wire contract
+## Current research architecture and qualification
+
+| Stage | Research implementation and evidence guide |
+| --- | --- |
+| 1 | Immutable snapshots and eligibility (historical wire specification below) |
+| 2 | [Independent mathematical replay](STAGE2.md) |
+| 3 | [Disagreement and failure ledger](STAGE3.md) |
+| 4 | [Actual baseline-core offline trace and fault campaign](STAGE4.md) |
+| 5 | [Final independent scientific reconciliation and residual obligations](STAGE5.md) |
+
+Rebuild and replay the actual ordinary and sanitized campaigns, then
+independently reconcile the records, from the repository root:
+
+    make -C research/shadow qualify
+
+Hosted qualification also checks the entire stacked diff and pinned history.
+Consult the Stage 5 guide for precise claims, denominators and limitations.
+None of this establishes live timing/resource isolation or clinical safety.
+
+## Stage 1 historical wire contract
+
+The remaining text records the standalone Stage 1 boundary at the time of
+its qualification. Its restrictions on what Stage 1 alone establishes remain
+valid; the later stages add offline replay, storage and qualification without
+changing the Stage 1 source or evidence.
+
 
 `Snapshot(raw, expected_sha256)` requires immutable, bounded canonical JSON
 bytes and an expected SHA-256 independently supplied by the caller.

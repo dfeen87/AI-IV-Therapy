@@ -576,3 +576,34 @@ The acceptance criterion is an auditable chain of independently checked
 observations and bounded claims, not a declaration that every possible
 fault or model is qualified. Stage 5 must not make an unqualified
 deployment-readiness or autonomous therapeutic-control claim.
+
+### Stage 5 implementation checkpoint
+
+[`STAGE5.md`](research/shadow/STAGE5.md) is the final claim-to-evidence
+matrix and residual-obligation register. [`qualify.py`](research/shadow/qualify.py)
+independently reconciles all four pinned evidence files and the newly
+replayed ordinary/sanitized artifacts without importing the shadow
+implementation. Forty-six source/evidence hash links cover 30 distinct
+files; each recorded digest matches the current source or immutable
+evidence, with shared dependencies consistent. Seven profile/evidence
+comparisons match (Stage 1 ordinary, Stages 2–4 ordinary and sanitized).
+All 25 actual pair records in each profile match reference trace digest,
+size, scenario and pair identity; current binary identities also match.
+Thirteen intentionally mutated audit inputs are specifically rejected.
+Counts are reconstructed where rows exist; aggregate-only historic evidence
+is identified explicitly and not represented as raw observations.
+
+The local final auditor's frozen
+[`stage5_evidence.json`](research/shadow/stage5_evidence.json) SHA-256 is
+`8c9a89fd44452a01e4d15bf508198866630451275fa713bb6cd3812cbb71fc3a`.
+The Stage 5 hosted gate also checks the pinned Git scope and requires
+the entire candidate diff to contain only the named research paths.
+Hosted workflow status and exact head must be observed separately;
+no CI success is inferred from the local checkpoint.
+
+Stage 5 preserves all Stage 1–4 evidence, implementation sources, and
+historical qualifications. The final scope remains bounded exact synthetic
+evaluation and offline observational noninterference. It does not
+qualify clinical use, real-time resource isolation, general autonomous
+control, physical mapping, or production deployment. The PR remains
+subject to author review; no merge, tag or release is authorized.

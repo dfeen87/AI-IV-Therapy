@@ -51,6 +51,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify pinned base ancestry, research-only diff and preserved prior artifacts
+        working-directory: research/shadow
+        run: python3 -B qualify.py --git-scope > stage5_scope.generated.json
       - name: Compile actual worker and baseline harness; strictly replay Stages 1–4
         run: make -C research/shadow test CXX=g++
       - name: Repeat actual worker and baseline campaigns with ASan and UBSan
@@ -153,3 +158,34 @@ jobs:
             research/shadow/stage4_evidence.sanitized.json
             research/shadow/stage4_runtime.generated.json
             research/shadow/stage4_runtime.sanitized.json
+
+      - name: Independently reconcile Stage 1–4 records and actual replay artifacts
+        run: make -C research/shadow audit
+      - name: Emit observed Stage 5 reconciliation summary
+        working-directory: research/shadow
+        run: |
+          python3 - <<'PY'
+          import json
+          from hashlib import sha256
+          from pathlib import Path
+          raw = Path("stage5_evidence.generated.json").read_bytes()
+          e = json.loads(raw)
+          scope = json.loads(Path("stage5_scope.generated.json").read_bytes())
+          print("STAGE5_SUMMARY=" + json.dumps({
+              "stage5_evidence_sha256": sha256(raw).hexdigest(),
+              "prior_evidence_sha256": e["prior_evidence_sha256"],
+              "strict_replay_profiles": e["strict_replay_profiles"],
+              "source_digest_links": e["source_reconciliation"]["verified_digest_links"],
+              "distinct_files_verified": e["source_reconciliation"]["distinct_files_verified"],
+              "stage_reconciliation": e["stage_reconciliation"],
+              "runtime_artifact_checks": e["runtime_artifact_checks"],
+              "rejected_audit_mutations": len(e["mutation_controls"]),
+              "scope": scope,
+          }, sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-stage5-qualification
+          path: |
+            research/shadow/stage5_evidence.generated.json
+            research/shadow/stage5_scope.generated.json

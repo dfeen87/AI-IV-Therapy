@@ -12,7 +12,7 @@ SAN := -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer
 ifeq ($(shell uname -s),Linux)
 SAN += -fno-pie -no-pie
 endif
-.PHONY: test sanitize clean
+.PHONY: test sanitize audit qualify clean
 replay_worker: $(SOURCES) $(HEADERS)
 	$(CXX) $(WARN) -O2 $(SOURCES) -o $@
 replay_worker_sanitized: $(SOURCES) $(HEADERS)
@@ -37,5 +37,11 @@ sanitize: replay_worker_sanitized baseline_trace_sanitized
 	cmp stage3_evidence.json stage3_evidence.sanitized.json
 	$(PYTHON) -B test_noninterference.py --baseline ./baseline_trace_sanitized --worker ./replay_worker_sanitized --runtime-out stage4_runtime.sanitized.json > stage4_evidence.sanitized.json
 	cmp stage4_evidence.json stage4_evidence.sanitized.json
+# audit consumes the outputs of the preceding actual ordinary/sanitized runs.
+audit:
+	$(PYTHON) -B qualify.py > stage5_evidence.generated.json
+	cmp stage5_evidence.json stage5_evidence.generated.json
+qualify: test sanitize
+	$(MAKE) audit
 clean:
 	rm -f replay_worker replay_worker_sanitized baseline_trace baseline_trace_sanitized *.generated.json stage2_evidence.sanitized.json stage3_evidence.sanitized.json stage4_evidence.sanitized.json stage4_runtime.sanitized.json
