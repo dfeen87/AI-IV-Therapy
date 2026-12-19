@@ -263,3 +263,95 @@ Stage 1 evidence is replayed without modification. Dedicated hosted checks
 must reproduce both ordinary and sanitized evidence. This is bounded
 offline verification, not full runtime noninterference, a clinical result,
 or a deployment qualification.
+
+## Stage 3 — Phase 3C: independent disagreement and failure evidence ledger
+
+**Design record, December 19, 2026.** Stage 2 qualified at
+`4ad5068f5de7781a568918b56aa0802889d6b785`: hosted
+[research push 5](https://github.com/dfeen87/AI-IV-Therapy/actions/runs/50511059342),
+[research PR 6](https://github.com/dfeen87/AI-IV-Therapy/actions/runs/50511063041),
+[CI push 124](https://github.com/dfeen87/AI-IV-Therapy/actions/runs/50511059322)
+and [CI PR 125](https://github.com/dfeen87/AI-IV-Therapy/actions/runs/50511063096)
+all passed. Preserve Stage 1/2 implementations and evidence.
+
+### What qualifies as disagreement
+
+A disagreement requires two known truth values about the *identical* declared
+synthetic proposition (the candidate's all-admissible-models hidden equilibrium
+target enclosure). An independently supplied synthetic reference assertion must
+be canonical, anchored by its own expected SHA-256, identify its declared
+producer commit/run and bind the exact verified snapshot and request digests.
+It may assert SATISFIED, VIOLATED or UNKNOWN. An evaluated exact-linear GREEN
+asserts SATISFIED; RED (either candidate counterexample or structural
+impossibility) asserts VIOLATED. A structural impossibility also rules out the
+supplied candidate in that scope. Equality or conflict of these known truth
+values is AGREEMENT or DISAGREEMENT. This compares propositions, not the
+similarity of commands or witnesses. The synthetic reference assertion is
+caller-declared, not an executed baseline trajectory or authenticated proof.
+
+Stage 1 NOT_COMPARABLE remains NOT_COMPARABLE (including every volume/amount
+mapping). Ineligible UNKNOWN, mathematical UNKNOWN, missing/unanchored/invalid/
+mismatched reference assertions and reference UNKNOWN remain INCONCLUSIVE.
+Stage 2 execution FAILED is REPLAY_FAILED, never a fabricated engine result.
+Preserve eligibility, actual evaluation status, precise causes, scope,
+assumptions, exact evidence and witness IDs on separate axes. Never count
+uncertainty or failure as disagreement or agreement. No AMBER route is
+qualified here; no automatic probe, recommendation, command change or
+clinical interpretation.
+
+### Immutable evidence and storage boundary
+
+- Add an offline Python stdlib capture API which itself calls unchanged Stage 2
+  replay on immutable bytes. Accept no caller-supplied mathematical verdict
+  as a substitute for the actual worker result. Reference assertions are a
+  separate input and never alter replay. Preserve verified snapshot bytes
+  via canonical structured record plus digest (including the opaque original
+  volume command), matched request, valid anchored reference assertion, worker
+  identity and actual result. For malformed/unanchored/oversized inputs, retain
+  only bounded digest/length/anchor metadata where possible, not arbitrary raw
+  invalid payloads or executable paths. No sensitive/real patient data.
+  An immutable canonical capture exists before any disk write so evidence
+  can be retained if storage fails.
+- Versioned canonical JSON Lines, sequence and predecessor SHA-256, entry
+  hash over the entire canonical envelope excluding its own hash. Bounded
+  entries, total bytes and line length. Require a separately retained expected
+  ledger head (count and tail hash) even when appending; a new empty ledger
+  has explicit genesis. Verify canonical framing, schema, sequence, chain,
+  context digests and classification consistency; reject corruption, rollback,
+  stale heads and malformed/oversized data. Reopening verifies the existing
+  prefix; no silent truncation, repair or overwrite. A chain without a trusted
+  external head cannot prevent full history rewrite or prove authenticity.
+  Invalid raw payloads recorded only by digest cannot be replayed verbatim.
+- POSIX trusted local directory, nonblocking exclusive cooperating-writer
+  lock, bounded atomic replacement preserving verified prior bytes, temporary
+  file fsync, rename and directory fsync. A failure before rename does not
+  replace the prior ledger; failure after replacement but before durability
+  confirmation is explicitly COMMIT_UNCERTAIN with candidate head for
+  reconciliation against the independently held old/expected new head.
+  No automatic retry or assertion of durable commit on ambiguity. No claim
+  of hostile-directory safety, remote-filesystem semantics, authenticated
+  provenance, real-time noninterference or power-loss proof.
+- API returns only immutable evidence or storage receipts/errors. No controller
+  import, executor feedback, shared state or authority path, no modification
+  to a running simulation, actual apparatus or command. Sequence gives
+  append order, not external time or exactly-once event delivery. Stage 4 owns
+  actual baseline trace equivalence and larger fault/resource qualification.
+
+### Qualification plan
+
+Observe actual Stage 2 replay of independent synthetic assertions: agreement
+and disagreement in both directions; RED structural and candidate witnesses;
+UNKNOWN, invalid input, mismatched snapshot/request, unsupported scopes,
+unanchored reference, volume not comparable, process failure. Check all
+classification rules against an independently enumerated truth-value table.
+Ensure captured original command, exact intervals, identities and provenance
+are intact and immutable; no unvalidated raw bytes stored. Verify deterministic
+canonical chain hashes with a separate test oracle, reopen/append, stale
+head rejection, tampering, truncation, reorder, recomputed unanchored rewrite,
+bounded file/entry limits and competing writer lock. Inject pre-replace and
+post-replace fsync/rename failures and verify old/candidate head semantics.
+Produce strict machine-readable observed evidence with hashes and actual
+denominators; replay with ordinary and sanitized actual workers, preserve
+all qualified Stage 1/2 evidence, and require hosted research and baseline CI.
+No new dependencies, architecture changes to controller, merge, tag, release
+or deployment without author approval.
