@@ -99,3 +99,39 @@ Append each stage's design, scope and acceptance criteria to this living
 record in a separate design commit **before** its implementation. Preserve
 earlier design records and distinguish proposed, implemented and qualified
 work. No merge, tag, release or deployment without author approval.
+
+### Stage 1 implementation checkpoint
+
+The standalone v1 boundary is implemented in
+[`research/shadow/contract.py`](research/shadow/contract.py). Its
+[wire contract and replay guide](research/shadow/README.md) describe the
+immutable byte representation, bounded parser, exact comparison and
+declared-source assumptions. Stage 1 contains no actual volume trace exporter,
+engine invocation, disagreement ledger, or simulator/state integration.
+Snapshot command payloads are synthetic wire fixtures, not observations from
+executed controller traces. The independently supplied digest must be anchored
+by the caller; the digest alone authenticates neither the source nor its
+assumptions. The C++ engine must still independently validate arithmetic and
+evaluate claims in Stage 2.
+
+Observed local qualification (Python 3.14.6, macOS, two exact replays):
+
+| Evidence | Observed |
+| --- | ---: |
+| Named individually asserted cases | 147 |
+| Comparable declared fixtures | 9 |
+| Not comparable | 6 |
+| Unknown | 132 |
+| Explicit immutability and detached-view checks | 8 |
+| Single-byte bit-flip positions in the finite fixture | 654 |
+| Mutation evaluations across both anchor modes | 1,308 |
+| Mutations incorrectly eligible | 0 |
+
+Evidence is captured in
+[`stage1_evidence.json`](research/shadow/stage1_evidence.json)
+(SHA-256 `2be931e8c44a094c66a864ac7fbc312d42ca57ad82cc81110ee5715c7dcbabad`).
+The dedicated workflow runs the tests and compares the complete observed
+JSON with the committed record. Hosted qualification must be observed
+separately. This is bounded software-contract evidence only; it does not
+establish full parser correctness, physical consistency, model evaluation,
+or runtime noninterference.

@@ -1,0 +1,43 @@
+name: Shadow research qualification
+
+on:
+  push:
+    paths:
+      - 'SHADOW.md'
+      - 'research/shadow/**'
+      - '.github/workflows/shadow-research.yml'
+  pull_request:
+    paths:
+      - 'SHADOW.md'
+      - 'research/shadow/**'
+      - '.github/workflows/shadow-research.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  snapshot-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Execute Stage 1 and strictly replay committed observed evidence
+        working-directory: research/shadow
+        run: |
+          python3 -B test_contract.py > stage1_evidence.generated.json
+          cmp stage1_evidence.json stage1_evidence.generated.json
+          python3 - <<'PY'
+          import json
+          with open("stage1_evidence.generated.json") as f:
+              e = json.load(f)
+          print("STAGE1_SUMMARY=" + json.dumps({k: e[k] for k in (
+              "source_sha256", "fixture_sha256", "named_cases",
+              "immutability_checks", "case_status_counts",
+              "single_byte_mutation_positions", "mutation_checks",
+              "mutation_results")}, sort_keys=True))
+          print("Strict committed Stage 1 evidence replay passed")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-stage1-evidence
+          path: research/shadow/stage1_evidence.generated.json

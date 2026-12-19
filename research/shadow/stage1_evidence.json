@@ -1,0 +1,1105 @@
+{
+  "case_reason_counts": [
+    {
+      "observed": 9,
+      "reason": "MATCHED_DECLARED_CONTRACT",
+      "status": "COMPARABLE"
+    },
+    {
+      "observed": 4,
+      "reason": "CONTEXT_MISMATCH",
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "observed": 2,
+      "reason": "VOLUME_AMOUNT_MAPPING_UNQUALIFIED",
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "observed": 4,
+      "reason": "DIGEST_MISMATCH",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 4,
+      "reason": "DUPLICATE_KEY",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 2,
+      "reason": "INPUT_TOO_LARGE",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 1,
+      "reason": "INPUT_TYPE",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 1,
+      "reason": "INVALID_ANCHOR",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 6,
+      "reason": "INVALID_COMMAND",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 22,
+      "reason": "INVALID_JSON",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 4,
+      "reason": "INVALID_OBSERVATION",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 2,
+      "reason": "INVALID_PRIOR",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 15,
+      "reason": "INVALID_RATIONAL",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 9,
+      "reason": "INVALID_SIGNATURE",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 7,
+      "reason": "INVALID_SOURCE",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 11,
+      "reason": "INVALID_STRUCTURE",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 1,
+      "reason": "MISSING_ANCHOR",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 9,
+      "reason": "MISSING_PROVENANCE",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 1,
+      "reason": "MISSING_REQUEST",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 6,
+      "reason": "NONCANONICAL",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 4,
+      "reason": "SNAPSHOT_MISMATCH",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 6,
+      "reason": "TOO_COMPLEX",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 1,
+      "reason": "UNSUPPORTED_SCHEMA",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 4,
+      "reason": "UNSUPPORTED_SCOPE",
+      "status": "UNKNOWN"
+    },
+    {
+      "observed": 12,
+      "reason": "UNSUPPORTED_SEMANTICS",
+      "status": "UNKNOWN"
+    }
+  ],
+  "case_status_counts": {
+    "COMPARABLE": 9,
+    "NOT_COMPARABLE": 6,
+    "UNKNOWN": 132
+  },
+  "cases": [
+    {
+      "case": "exact matched declared fixture",
+      "reason": "MATCHED_DECLARED_CONTRACT",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "COMPARABLE"
+    },
+    {
+      "case": "request absent",
+      "reason": "MISSING_REQUEST",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "different run with stale anchor",
+      "reason": "DIGEST_MISMATCH",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "different run with fresh anchor but stale request",
+      "reason": "SNAPSHOT_MISMATCH",
+      "snapshot_sha256": "f0754645920ada63f60aca10609e379a30157961c9bf00d2d8b50d80e62efeec",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "different tick with stale anchor",
+      "reason": "DIGEST_MISMATCH",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "different tick with fresh anchor but stale request",
+      "reason": "SNAPSHOT_MISMATCH",
+      "snapshot_sha256": "d0ec1bfc8d56ea6184c1a905b68ccee4b0e97123c5e0f5a087e8adfeeff012a5",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "different source commit with stale anchor",
+      "reason": "DIGEST_MISMATCH",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "different source commit with fresh anchor but stale request",
+      "reason": "SNAPSHOT_MISMATCH",
+      "snapshot_sha256": "45c260a9fce12988bc46554d0a2eeb4f2b769e2c9dbeb46c705d53d1c7fba341",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "missing anchor",
+      "reason": "MISSING_ANCHOR",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "uppercase anchor",
+      "reason": "INVALID_ANCHOR",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "wrong anchor",
+      "reason": "DIGEST_MISMATCH",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "mutable bytearray",
+      "reason": "INPUT_TYPE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "volume valid with no request",
+      "reason": "VOLUME_AMOUNT_MAPPING_UNQUALIFIED",
+      "snapshot_sha256": "133a96dc33771a5b6ba618cc71010e38ab58fb1cb26bda4ec707bea0d482a15d",
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "case": "volume valid with synthetic request",
+      "reason": "VOLUME_AMOUNT_MAPPING_UNQUALIFIED",
+      "snapshot_sha256": "133a96dc33771a5b6ba618cc71010e38ab58fb1cb26bda4ec707bea0d482a15d",
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "case": "snapshot empty",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request empty",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot too large",
+      "reason": "INPUT_TOO_LARGE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request too large",
+      "reason": "INPUT_TOO_LARGE",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot size boundary",
+      "reason": "NONCANONICAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request size boundary",
+      "reason": "NONCANONICAL",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot invalid utf8",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request invalid utf8",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot syntax",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request syntax",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot top-level array",
+      "reason": "INVALID_STRUCTURE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request top-level array",
+      "reason": "INVALID_STRUCTURE",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot extra whitespace",
+      "reason": "NONCANONICAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request extra whitespace",
+      "reason": "NONCANONICAL",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot missing terminal lf",
+      "reason": "NONCANONICAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request missing terminal lf",
+      "reason": "NONCANONICAL",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot duplicate key",
+      "reason": "DUPLICATE_KEY",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request duplicate key",
+      "reason": "DUPLICATE_KEY",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot nested duplicate",
+      "reason": "DUPLICATE_KEY",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request nested duplicate",
+      "reason": "DUPLICATE_KEY",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot float",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request float",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot exponent number",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request exponent number",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot nan",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request nan",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot positive infinity",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request positive infinity",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot negative infinity",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request negative infinity",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot long integer",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request long integer",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot unpaired unicode surrogate",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request unpaired unicode surrogate",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot unpaired surrogate key",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request unpaired surrogate key",
+      "reason": "INVALID_JSON",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot depth boundary exceeded",
+      "reason": "TOO_COMPLEX",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request depth boundary exceeded",
+      "reason": "TOO_COMPLEX",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot parser recursion",
+      "reason": "TOO_COMPLEX",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request parser recursion",
+      "reason": "TOO_COMPLEX",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot node cap",
+      "reason": "TOO_COMPLEX",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request node cap",
+      "reason": "TOO_COMPLEX",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot schema version",
+      "reason": "UNSUPPORTED_SCHEMA",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot source kind",
+      "reason": "INVALID_SOURCE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot invalid commit",
+      "reason": "INVALID_SOURCE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot invalid run",
+      "reason": "INVALID_SOURCE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot negative tick",
+      "reason": "INVALID_SOURCE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot boolean tick",
+      "reason": "INVALID_SOURCE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot tick cap",
+      "reason": "INVALID_SOURCE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot null observation flag",
+      "reason": "INVALID_OBSERVATION",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot string observation flag",
+      "reason": "INVALID_OBSERVATION",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot fixture command injection",
+      "reason": "INVALID_COMMAND",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot physical unit",
+      "reason": "UNSUPPORTED_SEMANTICS",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request physical unit",
+      "reason": "UNSUPPORTED_SEMANTICS",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot volume flow unit",
+      "reason": "UNSUPPORTED_SEMANTICS",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request volume flow unit",
+      "reason": "UNSUPPORTED_SEMANTICS",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot different quantity",
+      "reason": "UNSUPPORTED_SEMANTICS",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request different quantity",
+      "reason": "UNSUPPORTED_SEMANTICS",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot transient horizon",
+      "reason": "UNSUPPORTED_SEMANTICS",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request transient horizon",
+      "reason": "UNSUPPORTED_SEMANTICS",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot point quantifier",
+      "reason": "UNSUPPORTED_SEMANTICS",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request point quantifier",
+      "reason": "UNSUPPORTED_SEMANTICS",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot invalid target order",
+      "reason": "INVALID_STRUCTURE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request invalid target order",
+      "reason": "INVALID_STRUCTURE",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot missing signature provenance",
+      "reason": "MISSING_PROVENANCE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request missing signature provenance",
+      "reason": "MISSING_PROVENANCE",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot claim of observed physiology",
+      "reason": "MISSING_PROVENANCE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request claim of observed physiology",
+      "reason": "MISSING_PROVENANCE",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot invalid signature zero b",
+      "reason": "INVALID_SIGNATURE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request invalid signature zero b",
+      "reason": "INVALID_SIGNATURE",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot invalid zero determinant",
+      "reason": "INVALID_SIGNATURE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request invalid zero determinant",
+      "reason": "INVALID_SIGNATURE",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot degenerate signature",
+      "reason": "INVALID_SIGNATURE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request degenerate signature",
+      "reason": "INVALID_SIGNATURE",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot negative a",
+      "reason": "INVALID_SIGNATURE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request negative a",
+      "reason": "INVALID_SIGNATURE",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot prior flag without prior",
+      "reason": "MISSING_PROVENANCE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request prior flag without prior",
+      "reason": "MISSING_PROVENANCE",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot catalogue scope",
+      "reason": "UNSUPPORTED_SCOPE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request catalogue scope",
+      "reason": "UNSUPPORTED_SCOPE",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot conditional kernel scope",
+      "reason": "UNSUPPORTED_SCOPE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request conditional kernel scope",
+      "reason": "UNSUPPORTED_SCOPE",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "missing observation flag",
+      "reason": "INVALID_STRUCTURE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "missing source",
+      "reason": "INVALID_STRUCTURE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "missing source tick",
+      "reason": "INVALID_SOURCE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "missing claim target",
+      "reason": "INVALID_STRUCTURE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "missing signature origin",
+      "reason": "MISSING_PROVENANCE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "missing prior origin",
+      "reason": "MISSING_PROVENANCE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "missing signature determinant",
+      "reason": "INVALID_SIGNATURE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "snapshot unknown action",
+      "reason": "INVALID_STRUCTURE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "request unknown action",
+      "reason": "INVALID_STRUCTURE",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "scope completeness flag",
+      "reason": "INVALID_STRUCTURE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "scope external kernel flag",
+      "reason": "INVALID_STRUCTURE",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid observation SYNTHETIC_AMOUNT_FIXTURE",
+      "reason": "INVALID_OBSERVATION",
+      "snapshot_sha256": "dfab3a69a814e5929208a6824dd1e2d32ff4a4b1c4c1a8de2b67b3dffd8b3a9e",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid observation VOLUME_SIMULATOR",
+      "reason": "INVALID_OBSERVATION",
+      "snapshot_sha256": "577d275afddc634c19fb3a690e71bf5385fda7dc3f4ec6d1e2e55e0324ef47c8",
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "volume relabeled claim",
+      "reason": "UNSUPPORTED_SEMANTICS",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "volume relabeled scope",
+      "reason": "UNSUPPORTED_SEMANTICS",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "volume missing command",
+      "reason": "INVALID_COMMAND",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "volume float command encoded as int",
+      "reason": "INVALID_COMMAND",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "volume NaN command",
+      "reason": "INVALID_COMMAND",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "volume false override as int",
+      "reason": "INVALID_COMMAND",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "volume oversized rationale",
+      "reason": "INVALID_COMMAND",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid rational 00",
+      "reason": "INVALID_RATIONAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid rational 01",
+      "reason": "INVALID_RATIONAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid rational 02",
+      "reason": "INVALID_RATIONAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid rational 03",
+      "reason": "INVALID_RATIONAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid rational 04",
+      "reason": "INVALID_RATIONAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid rational 05",
+      "reason": "INVALID_RATIONAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid rational 06",
+      "reason": "INVALID_RATIONAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid rational 07",
+      "reason": "INVALID_RATIONAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid rational 08",
+      "reason": "INVALID_RATIONAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid rational 09",
+      "reason": "INVALID_RATIONAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid rational 10",
+      "reason": "INVALID_RATIONAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid rational 11",
+      "reason": "INVALID_RATIONAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid rational 12",
+      "reason": "INVALID_RATIONAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid rational 13",
+      "reason": "INVALID_RATIONAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "invalid rational 14",
+      "reason": "INVALID_RATIONAL",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "valid rational 0",
+      "reason": "MATCHED_DECLARED_CONTRACT",
+      "snapshot_sha256": "fa0bdf9196c7fa91ddbb49fa0e8012bd75ed09b69251f16ed29f2ded10f8c36a",
+      "status": "COMPARABLE"
+    },
+    {
+      "case": "valid rational 1000000000",
+      "reason": "MATCHED_DECLARED_CONTRACT",
+      "snapshot_sha256": "2045864097286d837cf80408f6aaae35eddd8cfcd742df1e23068e611219ee13",
+      "status": "COMPARABLE"
+    },
+    {
+      "case": "valid rational 1/1000000000",
+      "reason": "MATCHED_DECLARED_CONTRACT",
+      "snapshot_sha256": "dcc71ddf57690488bbd245e520aa3a7ce628981bd5b44d1b3bba9d34a7233434",
+      "status": "COMPARABLE"
+    },
+    {
+      "case": "valid rational 999999999/1000000000",
+      "reason": "MATCHED_DECLARED_CONTRACT",
+      "snapshot_sha256": "3329219f300a664b7afd612bd207d1f339b695b128cdffee05eac47c72ca2b70",
+      "status": "COMPARABLE"
+    },
+    {
+      "case": "restricted family",
+      "reason": "MATCHED_DECLARED_CONTRACT",
+      "snapshot_sha256": "db5a6a9aa782f773cde490c697295552c078feb7d054e5de005365c1230f3a58",
+      "status": "COMPARABLE"
+    },
+    {
+      "case": "prior touches boundary",
+      "reason": "MATCHED_DECLARED_CONTRACT",
+      "snapshot_sha256": "2ab7b2a827e7043510f705d2192c241fd6d8f9febf344bce7759a98b69a956cb",
+      "status": "COMPARABLE"
+    },
+    {
+      "case": "prior zero boundary",
+      "reason": "MATCHED_DECLARED_CONTRACT",
+      "snapshot_sha256": "63ae057a674d38358848e5ea6caff31319827224ff280b14938721b130644c17",
+      "status": "COMPARABLE"
+    },
+    {
+      "case": "prior overlap",
+      "reason": "MATCHED_DECLARED_CONTRACT",
+      "snapshot_sha256": "65fd63fcc038710713ddedbd29ba1897c6849289116e7135a4ef1b80a4ba857c",
+      "status": "COMPARABLE"
+    },
+    {
+      "case": "empty prior intersection",
+      "reason": "INVALID_PRIOR",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "inverted prior",
+      "reason": "INVALID_PRIOR",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "prior supplied without independent provenance",
+      "reason": "MISSING_PROVENANCE",
+      "snapshot_sha256": null,
+      "status": "UNKNOWN"
+    },
+    {
+      "case": "different drive",
+      "reason": "CONTEXT_MISMATCH",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "case": "different target",
+      "reason": "CONTEXT_MISMATCH",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "case": "different valid signature",
+      "reason": "CONTEXT_MISMATCH",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "case": "different independent prior",
+      "reason": "CONTEXT_MISMATCH",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "NOT_COMPARABLE"
+    },
+    {
+      "case": "request digest malformed",
+      "reason": "SNAPSHOT_MISMATCH",
+      "snapshot_sha256": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+      "status": "UNKNOWN"
+    }
+  ],
+  "fixture_sha256": {
+    "amount": "85d8663c7892d744abde160025e66e393139d8fbef4bb4fee6669883115fb5df",
+    "volume": "133a96dc33771a5b6ba618cc71010e38ab58fb1cb26bda4ec707bea0d482a15d"
+  },
+  "immutability_checks": 8,
+  "mutation_checks": 1308,
+  "mutation_results": [
+    {
+      "anchor_mode": "recomputed_anchor",
+      "observed": 163,
+      "reason": "INVALID_JSON",
+      "status": "UNKNOWN"
+    },
+    {
+      "anchor_mode": "recomputed_anchor",
+      "observed": 2,
+      "reason": "INVALID_RATIONAL",
+      "status": "UNKNOWN"
+    },
+    {
+      "anchor_mode": "recomputed_anchor",
+      "observed": 23,
+      "reason": "INVALID_SIGNATURE",
+      "status": "UNKNOWN"
+    },
+    {
+      "anchor_mode": "recomputed_anchor",
+      "observed": 54,
+      "reason": "INVALID_SOURCE",
+      "status": "UNKNOWN"
+    },
+    {
+      "anchor_mode": "recomputed_anchor",
+      "observed": 136,
+      "reason": "INVALID_STRUCTURE",
+      "status": "UNKNOWN"
+    },
+    {
+      "anchor_mode": "recomputed_anchor",
+      "observed": 52,
+      "reason": "MISSING_PROVENANCE",
+      "status": "UNKNOWN"
+    },
+    {
+      "anchor_mode": "recomputed_anchor",
+      "observed": 19,
+      "reason": "NONCANONICAL",
+      "status": "UNKNOWN"
+    },
+    {
+      "anchor_mode": "recomputed_anchor",
+      "observed": 55,
+      "reason": "SNAPSHOT_MISMATCH",
+      "status": "UNKNOWN"
+    },
+    {
+      "anchor_mode": "recomputed_anchor",
+      "observed": 30,
+      "reason": "UNSUPPORTED_SCHEMA",
+      "status": "UNKNOWN"
+    },
+    {
+      "anchor_mode": "recomputed_anchor",
+      "observed": 23,
+      "reason": "UNSUPPORTED_SCOPE",
+      "status": "UNKNOWN"
+    },
+    {
+      "anchor_mode": "recomputed_anchor",
+      "observed": 97,
+      "reason": "UNSUPPORTED_SEMANTICS",
+      "status": "UNKNOWN"
+    },
+    {
+      "anchor_mode": "trusted_anchor",
+      "observed": 654,
+      "reason": "DIGEST_MISMATCH",
+      "status": "UNKNOWN"
+    }
+  ],
+  "named_cases": 147,
+  "schema": "ai-iv.shadow.stage1.observed.v1",
+  "single_byte_mutation_positions": 654,
+  "source_sha256": {
+    "contract.py": "8f34f7118a17563a00755670b4346834f24469b21419f9cca2c0ae4c51adc858",
+    "test_contract.py": "cb0467657145cd6cf88ce0fe221bd553b8d3102c5101b62d6b32a1a67c4a73f5"
+  }
+}
