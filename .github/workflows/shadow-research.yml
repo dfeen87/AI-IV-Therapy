@@ -6,12 +6,14 @@ on:
       - 'SHADOW.md'
       - 'research/shadow/**'
       - 'research/identifiability/**'
+      - 'src/**'
       - '.github/workflows/shadow-research.yml'
   pull_request:
     paths:
       - 'SHADOW.md'
       - 'research/shadow/**'
       - 'research/identifiability/**'
+      - 'src/**'
       - '.github/workflows/shadow-research.yml'
 
 permissions:
@@ -49,9 +51,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Compile real worker and strictly replay Stages 1–3
+      - name: Compile actual worker and baseline harness; strictly replay Stages 1–4
         run: make -C research/shadow test CXX=g++
-      - name: Repeat actual replay campaign with ASan and UBSan
+      - name: Repeat actual worker and baseline campaigns with ASan and UBSan
         run: make -C research/shadow sanitize CXX=g++
       - name: Emit observed Stage 2 summary
         working-directory: research/shadow
@@ -107,3 +109,47 @@ jobs:
           path: |
             research/shadow/stage3_evidence.generated.json
             research/shadow/stage3_evidence.sanitized.json
+
+
+      - name: Emit observed Stage 4 summary and same-build trace digests
+        working-directory: research/shadow
+        run: |
+          python3 - <<'PY'
+          import json
+          from hashlib import sha256
+          from pathlib import Path
+          raw=Path("stage4_evidence.generated.json").read_bytes()
+          e=json.loads(raw)
+          runtime=json.loads(Path("stage4_runtime.generated.json").read_text())
+          san=json.loads(Path("stage4_runtime.sanitized.json").read_text())
+          for profile in (runtime,san):
+              assert len(profile["pair_hashes"])==e["paired_trace_comparisons"]
+              assert all(p["off_sha256"]==p["on_sha256"] and
+                         p["off_bytes"]==p["on_bytes"] for p in profile["pair_hashes"])
+          print("STAGE4_SUMMARY="+json.dumps({
+              "stage4_evidence_sha256":sha256(raw).hexdigest(),
+              "baseline_off_executions":e["baseline_off_executions"],
+              "total_baseline_executions":e["total_baseline_executions"],
+              "baseline_ticks_executed":e["baseline_ticks_executed"],
+              "paired_trace_comparisons":e["paired_trace_comparisons"],
+              "paired_ticks_compared":e["paired_ticks_compared"],
+              "all_pairs_identical":all(p["equal_bytes"] and p["equal_sha256"] and
+                  all(p[k]==0 for k in p if k.endswith("differences")) for p in e["pairs"]),
+              "volume_exports":e["volume_exports"],
+              "volume_no_launch_marker_positive_control":e["volume_no_launch_marker_positive_control"],
+              "fault_trial_count":e["fault_trial_count"],
+              "positive_control":e["positive_control"],
+              "corruption_detection":e["corruption_detection"],
+              "coverage":e["coverage"],
+              "ordinary_trace_digests":runtime["trace_digests"],
+              "sanitized_trace_digests":san["trace_digests"],
+          },sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-stage4-evidence
+          path: |
+            research/shadow/stage4_evidence.generated.json
+            research/shadow/stage4_evidence.sanitized.json
+            research/shadow/stage4_runtime.generated.json
+            research/shadow/stage4_runtime.sanitized.json

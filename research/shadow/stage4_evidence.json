@@ -1,0 +1,743 @@
+{
+  "baseline_off_executions": 3,
+  "baseline_ticks_executed": 1856,
+  "corruption_detection": [
+    {
+      "affected_axis": "command_differences",
+      "case": "command corruption",
+      "detected": true
+    },
+    {
+      "affected_axis": "state_history_differences",
+      "case": "history corruption",
+      "detected": true
+    },
+    {
+      "affected_axis": "accounting_differences",
+      "case": "accounting corruption",
+      "detected": true
+    },
+    {
+      "affected_axis": "state_history_differences",
+      "case": "forecast corruption",
+      "detected": true
+    }
+  ],
+  "coverage": {
+    "accounting": {
+      "explicit_resets": 3,
+      "forecast_present_ticks": 60,
+      "history_and_accounting_oracles_passed": true,
+      "invalid_estimates": 0,
+      "max_public_history": 50,
+      "ticks": 64,
+      "valid_estimates": 64,
+      "warning_counts": {
+        "INVALID_SIMULATION_INPUT": 4,
+        "NOMINAL_MIN_RATE_UNAVAILABLE": 47,
+        "RATE_CHANGE_LIMITED": 56,
+        "RATE_CHANGE_PREEMPTED": 3,
+        "VOLUME_BUDGET_EXHAUSTED": 47,
+        "VOLUME_BUDGET_LIMITED": 10,
+        "VOLUME_LIMIT_APPROACH": 54
+      },
+      "zero_command_ticks": 51
+    },
+    "malformed": {
+      "explicit_resets": 0,
+      "forecast_present_ticks": 30,
+      "history_and_accounting_oracles_passed": true,
+      "invalid_estimates": 5,
+      "max_public_history": 31,
+      "ticks": 64,
+      "valid_estimates": 59,
+      "warning_counts": {
+        "INVALID_SIMULATION_INPUT": 5,
+        "RATE_CHANGE_LIMITED": 10
+      },
+      "zero_command_ticks": 5
+    },
+    "nominal": {
+      "explicit_resets": 0,
+      "forecast_present_ticks": 60,
+      "history_and_accounting_oracles_passed": true,
+      "invalid_estimates": 0,
+      "max_public_history": 50,
+      "ticks": 64,
+      "valid_estimates": 64,
+      "warning_counts": {},
+      "zero_command_ticks": 0
+    }
+  },
+  "fault_trial_count": 21,
+  "fault_trials": [
+    {
+      "case": "actual synthetic structural disagreement",
+      "evidence": {
+        "classification_reason": "CONFLICTING_TRUTH_VALUES",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": "RED",
+        "engine_reason": "structural_no_common_constant_drive",
+        "evaluation": "EVALUATED",
+        "failure": null,
+        "outcome": "DISAGREEMENT"
+      },
+      "storage": "COMMITTED"
+    },
+    {
+      "case": "actual synthetic agreement",
+      "evidence": {
+        "classification_reason": "MATCHED_TRUTH_VALUES",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": "RED",
+        "engine_reason": "structural_no_common_constant_drive",
+        "evaluation": "EVALUATED",
+        "failure": null,
+        "outcome": "AGREEMENT"
+      },
+      "storage": "COMMITTED"
+    },
+    {
+      "case": "actual mathematical unknown",
+      "evidence": {
+        "classification_reason": "SHADOW_UNKNOWN",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": "UNKNOWN",
+        "engine_reason": "arithmetic_domain_exceeded",
+        "evaluation": "EVALUATED",
+        "failure": null,
+        "outcome": "INCONCLUSIVE"
+      },
+      "storage": "COMMITTED"
+    },
+    {
+      "case": "invalid observed trace anchor",
+      "evidence": {
+        "classification_reason": "SHADOW_INELIGIBLE",
+        "eligibility": "UNKNOWN",
+        "eligibility_reason": "DIGEST_MISMATCH",
+        "engine_gate": null,
+        "engine_reason": null,
+        "evaluation": "NOT_EVALUATED",
+        "failure": null,
+        "outcome": "INCONCLUSIVE"
+      },
+      "storage": "COMMITTED"
+    },
+    {
+      "case": "invalid observed telemetry",
+      "evidence": {
+        "classification_reason": "SHADOW_INELIGIBLE",
+        "eligibility": "UNKNOWN",
+        "eligibility_reason": "INVALID_OBSERVATION",
+        "engine_gate": null,
+        "engine_reason": null,
+        "evaluation": "NOT_EVALUATED",
+        "failure": null,
+        "outcome": "INCONCLUSIVE"
+      },
+      "storage": "COMMITTED"
+    },
+    {
+      "case": "unqualified reference anchor",
+      "evidence": {
+        "classification_reason": "REFERENCE_DIGEST_MISMATCH",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": "RED",
+        "engine_reason": "structural_no_common_constant_drive",
+        "evaluation": "EVALUATED",
+        "failure": null,
+        "outcome": "INCONCLUSIVE"
+      },
+      "storage": "COMMITTED"
+    },
+    {
+      "case": "worker unavailable",
+      "evidence": {
+        "classification_reason": "SHADOW_EXECUTION_FAILED",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": null,
+        "engine_reason": null,
+        "evaluation": "FAILED",
+        "failure": "WORKER_UNAVAILABLE",
+        "outcome": "REPLAY_FAILED"
+      },
+      "storage": "COMMITTED"
+    },
+    {
+      "case": "worker nonzero exit",
+      "evidence": {
+        "classification_reason": "SHADOW_EXECUTION_FAILED",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": null,
+        "engine_reason": null,
+        "evaluation": "FAILED",
+        "failure": "NONZERO_EXIT",
+        "outcome": "REPLAY_FAILED"
+      },
+      "storage": "COMMITTED"
+    },
+    {
+      "case": "worker signal",
+      "evidence": {
+        "classification_reason": "SHADOW_EXECUTION_FAILED",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": null,
+        "engine_reason": null,
+        "evaluation": "FAILED",
+        "failure": "SIGNAL_EXIT",
+        "outcome": "REPLAY_FAILED"
+      },
+      "storage": "COMMITTED"
+    },
+    {
+      "case": "worker deadline",
+      "evidence": {
+        "classification_reason": "SHADOW_EXECUTION_FAILED",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": null,
+        "engine_reason": null,
+        "evaluation": "FAILED",
+        "failure": "TIMEOUT",
+        "outcome": "REPLAY_FAILED"
+      },
+      "storage": "COMMITTED"
+    },
+    {
+      "case": "malformed reply",
+      "evidence": {
+        "classification_reason": "SHADOW_EXECUTION_FAILED",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": null,
+        "engine_reason": null,
+        "evaluation": "FAILED",
+        "failure": "INVALID_REPLY",
+        "outcome": "REPLAY_FAILED"
+      },
+      "storage": "COMMITTED"
+    },
+    {
+      "case": "stale reply",
+      "evidence": {
+        "classification_reason": "SHADOW_EXECUTION_FAILED",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": null,
+        "engine_reason": null,
+        "evaluation": "FAILED",
+        "failure": "REPLY_IDENTITY_MISMATCH",
+        "outcome": "REPLAY_FAILED"
+      },
+      "storage": "COMMITTED"
+    },
+    {
+      "case": "stdout cap",
+      "evidence": {
+        "classification_reason": "SHADOW_EXECUTION_FAILED",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": null,
+        "engine_reason": null,
+        "evaluation": "FAILED",
+        "failure": "STDOUT_LIMIT",
+        "outcome": "REPLAY_FAILED"
+      },
+      "storage": "COMMITTED"
+    },
+    {
+      "case": "stderr cap",
+      "evidence": {
+        "classification_reason": "SHADOW_EXECUTION_FAILED",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": null,
+        "engine_reason": null,
+        "evaluation": "FAILED",
+        "failure": "STDERR_LIMIT",
+        "outcome": "REPLAY_FAILED"
+      },
+      "storage": "COMMITTED"
+    },
+    {
+      "baseline_completed_before_worker_release": true,
+      "case": "held worker concurrent execution",
+      "evidence": {
+        "classification_reason": "SHADOW_EXECUTION_FAILED",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": null,
+        "engine_reason": null,
+        "evaluation": "FAILED",
+        "failure": "NONZERO_EXIT",
+        "outcome": "REPLAY_FAILED"
+      },
+      "storage": "COMMITTED"
+    },
+    {
+      "case": "stale ledger head",
+      "evidence": {
+        "classification_reason": "CONFLICTING_TRUTH_VALUES",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": "RED",
+        "engine_reason": "structural_no_common_constant_drive",
+        "evaluation": "EVALUATED",
+        "failure": null,
+        "outcome": "DISAGREEMENT"
+      },
+      "storage": "HEAD_MISMATCH"
+    },
+    {
+      "case": "corrupt ledger",
+      "evidence": {
+        "classification_reason": "CONFLICTING_TRUTH_VALUES",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": "RED",
+        "engine_reason": "structural_no_common_constant_drive",
+        "evaluation": "EVALUATED",
+        "failure": null,
+        "outcome": "DISAGREEMENT"
+      },
+      "storage": "CORRUPT_LEDGER"
+    },
+    {
+      "case": "ledger contention",
+      "evidence": {
+        "classification_reason": "CONFLICTING_TRUTH_VALUES",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": "RED",
+        "engine_reason": "structural_no_common_constant_drive",
+        "evaluation": "EVALUATED",
+        "failure": null,
+        "outcome": "DISAGREEMENT"
+      },
+      "storage": "LOCK_BUSY"
+    },
+    {
+      "case": "ledger record limit",
+      "evidence": {
+        "classification_reason": "CONFLICTING_TRUTH_VALUES",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": "RED",
+        "engine_reason": "structural_no_common_constant_drive",
+        "evaluation": "EVALUATED",
+        "failure": null,
+        "outcome": "DISAGREEMENT"
+      },
+      "storage": "LIMIT_EXCEEDED"
+    },
+    {
+      "case": "pre-replacement storage failure",
+      "evidence": {
+        "classification_reason": "CONFLICTING_TRUTH_VALUES",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": "RED",
+        "engine_reason": "structural_no_common_constant_drive",
+        "evaluation": "EVALUATED",
+        "failure": null,
+        "outcome": "DISAGREEMENT"
+      },
+      "storage": "STORAGE_FAILURE"
+    },
+    {
+      "case": "post-replacement uncertain durability",
+      "evidence": {
+        "classification_reason": "CONFLICTING_TRUTH_VALUES",
+        "eligibility": "COMPARABLE",
+        "eligibility_reason": "MATCHED_DECLARED_CONTRACT",
+        "engine_gate": "RED",
+        "engine_reason": "structural_no_common_constant_drive",
+        "evaluation": "EVALUATED",
+        "failure": null,
+        "outcome": "DISAGREEMENT"
+      },
+      "storage": "COMMIT_UNCERTAIN"
+    }
+  ],
+  "paired_ticks_compared": 1600,
+  "paired_trace_comparisons": 25,
+  "pairs": [
+    {
+      "accounting_differences": 0,
+      "case": "completed trace export and ledger",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "nominal",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "completed trace export and ledger",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "malformed",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "completed trace export and ledger",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "accounting",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "actual synthetic structural disagreement",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "nominal",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "actual synthetic agreement",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "malformed",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "actual mathematical unknown",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "accounting",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "invalid observed trace anchor",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "nominal",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "invalid observed telemetry",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "malformed",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "unqualified reference anchor",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "accounting",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "worker unavailable",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "nominal",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "worker nonzero exit",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "malformed",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "worker signal",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "accounting",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "worker deadline",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "nominal",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "malformed reply",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "malformed",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "stale reply",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "accounting",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "stdout cap",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "nominal",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "stderr cap",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "malformed",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "baseline completed while held worker pending",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "nominal",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "held worker after release",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "nominal",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "stale ledger head",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "nominal",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "corrupt ledger",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "malformed",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "ledger contention",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "accounting",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "ledger record limit",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "nominal",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "pre-replacement storage failure",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "malformed",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    },
+    {
+      "accounting_differences": 0,
+      "case": "post-replacement uncertain durability",
+      "command_differences": 0,
+      "equal_bytes": true,
+      "equal_sha256": true,
+      "raw_input_differences": 0,
+      "scenario": "accounting",
+      "state_history_differences": 0,
+      "ticks_compared": 64,
+      "whole_tick_differences": 0
+    }
+  ],
+  "positive_control": {
+    "actual_command_change_detected": true,
+    "actual_history_change_detected": true,
+    "actual_input_change_detected": true
+  },
+  "schema": "ai-iv.shadow.stage4.observed.v1",
+  "source_sha256": {
+    "research/shadow/baseline_trace.cpp": "e42c0dfe6df3060e9a583b00dacf5e51d7ee23e93af0100f962b94b4c575eb5c",
+    "research/shadow/contract.py": "8f34f7118a17563a00755670b4346834f24469b21419f9cca2c0ae4c51adc858",
+    "research/shadow/ledger.py": "b480d0a5731a38a216c16f30d3de4f3e80a28bfbe50622aba555ea6c52178d86",
+    "research/shadow/replay.py": "47d1e86df82493d67f7e48b9f878abdb0c55896c485afa4f0ab4acb5a394da8c",
+    "research/shadow/stage1_evidence.json": "2be931e8c44a094c66a864ac7fbc312d42ca57ad82cc81110ee5715c7dcbabad",
+    "research/shadow/stage2_evidence.json": "437fc92f4b450461562757af1960590085d20906d7b6a09dabd57102b4f43832",
+    "research/shadow/stage3_evidence.json": "c96a05eab62a93ff4d3bc5cd4a7490b2c5e9f720f6d3d5fb725b692ffac05008",
+    "research/shadow/test_contract.py": "cb0467657145cd6cf88ce0fe221bd553b8d3102c5101b62d6b32a1a67c4a73f5",
+    "research/shadow/test_ledger.py": "8a5a4467c96297d448a0de439dd2fb64234187d9f723ea59383b0bdc6172e266",
+    "research/shadow/test_noninterference.py": "dfca0442b1ca11fb9be50d82b900ddefe6d3eae71213cbf3682dba1a86a4dc29",
+    "research/shadow/test_replay.py": "02d62185784811c7f3ce0cccf015b3c323f1cf06f9669ad18619a9141dd3c914",
+    "src/AdaptiveController.cpp": "77962f81487c032d6e86e1c0354cac38f77236071ea2feb8029d64c09efc298f",
+    "src/AdaptiveController.hpp": "af75440154b90729423e020be2110580ecec3f464e9b006018b714149012d643",
+    "src/SafetyMonitor.cpp": "59c0c46ad020e1b7bcf904d510618f9b48c1b57a1513b7498d3a2940082202d0",
+    "src/SafetyMonitor.hpp": "b7d69f967639997a9600b2325014c7b9cbde93c014b45281f455da80ed20b4e5",
+    "src/StateEstimator.cpp": "6f0f728b271a7a7d248404d0e99481b4d32d9e5c090f18eb8efde353e11d8f99",
+    "src/StateEstimator.hpp": "0a84cd8f2b3babdf830b2219dcc1ee65c2bd661305bf5cf2e4d41ebbe5f53b4a",
+    "src/Utils.hpp": "45e22ee798ab2d25a0ba6a26d79ca1a8b245ec0ef5f00da12ffa48866f40b378",
+    "src/config_defaults.hpp": "2209f5bc6065def464e89b71a07c24e1dfaf9f54bcbfdf84a50bb43a3c57b2d7",
+    "src/domains/metabojoint_domain.hpp": "03b878ce1cd25f0b5811e9f31c344163d9c7f1a865d0c3067cb41dbfdbffd5c4",
+    "src/iv_system_types.hpp": "00899f96d53b7937f54d2cdb9a6b7b90d5faee02a0b5d5ad986ca5ebda2950a3",
+    "src/precision_spine/PrecisionSpine.cpp": "dfeb1e4b0045c65e5f018d8f6ff433cc190e3464399ce91551a95282a1619f82",
+    "src/precision_spine/PrecisionSpine.hpp": "5bb55dd8c1ce1ac125d1fe41e8ad6a27f602168340d2320df09b0aeb71f3a48b",
+    "src/precision_spine/TreatmentFlow.hpp": "80774a5dc0dac05f2b2e1440974dcb261f7dea62e2132b548f170cb918766857",
+    "src/simulation_engine.cpp": "e1bac5252be00f1998576eac77493a44ed4a7acbb1e0620b1503ea29e659a7d6",
+    "src/simulation_engine.hpp": "e441dd9deba1fe20659c95c940ab220f9ffcd74f83acc75a7981c144859eea7d"
+  },
+  "total_baseline_executions": 29,
+  "volume_exports": [
+    {
+      "commands_preserved": 64,
+      "observed_exports": 64,
+      "outcome_counts": {
+        "NOT_COMPARABLE": 64
+      },
+      "scenario": "nominal",
+      "verified_ledger_entries": 64,
+      "verified_no_worker_launch": 64
+    },
+    {
+      "commands_preserved": 64,
+      "observed_exports": 64,
+      "outcome_counts": {
+        "INCONCLUSIVE": 5,
+        "NOT_COMPARABLE": 59
+      },
+      "scenario": "malformed",
+      "verified_ledger_entries": 64,
+      "verified_no_worker_launch": 64
+    },
+    {
+      "commands_preserved": 64,
+      "observed_exports": 64,
+      "outcome_counts": {
+        "NOT_COMPARABLE": 64
+      },
+      "scenario": "accounting",
+      "verified_ledger_entries": 64,
+      "verified_no_worker_launch": 64
+    }
+  ],
+  "volume_no_launch_marker_positive_control": true
+}

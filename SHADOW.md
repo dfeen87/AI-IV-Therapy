@@ -487,3 +487,36 @@ Distinguish bounded offline observational noninterference from a proof of
 concurrent control-loop resource/time independence or a hostile sandbox.
 No changes to production controller, simulator, engine, or previous evidence,
 no new dependencies, merge, tag, release, patient data or deployment.
+
+### Stage 4 implementation checkpoint
+
+The separately compiled actual baseline-core harness and offline qualification
+campaign are in `research/shadow/baseline_trace.cpp` and
+`research/shadow/test_noninterference.py`. See
+[`STAGE4.md`](research/shadow/STAGE4.md) for the trace schema, experimental
+boundary, fault model and replay commands. All 15 linked/used core
+source/header blobs were checked against the preceding Stage 3 tree;
+no production source is changed.
+
+Local ordinary and ASan/UBSan campaigns produce identical frozen observed
+summaries: 29 independently executed finite baseline runs (1,856 ticks),
+25 exact byte/hash and field-wise trace comparisons (1,600 paired ticks),
+zero differing commands, histories/states, accounting or whole ticks;
+192 actual volume snapshots independently verified and reopened with all
+original command fields preserved, 187 NOT_COMPARABLE and five
+INCONCLUSIVE, all NOT_EVALUATED. The positive-control marker verifies no
+worker was launched on any volume export; the separate actual amount
+fixtures exercise disagreement, agreement and mathematical UNKNOWN.
+All 21 named observation/fault trials record their actual dispositions.
+A fresh baseline completed while an independently held worker remained
+pending. Changed exogenous fixture input altered actual command and history
+traces; four deliberate stored-copy corruptions were detected.
+
+Frozen observed evidence SHA-256:
+`8f99b8b150181b7911f4549a2b6e3ac66a1c0b754a16e138af2de04592dd7afd`.
+The dedicated workflow repeats all earlier stages and Stage 4, ordinary
+and sanitized, and retains per-build actual trace and binary hashes in its
+runtime artifacts. Local evidence is not a claim of hosted qualification
+until the corresponding workflow finishes. The result remains finite,
+synthetic, offline observational noninterference, not live resource,
+deadline, clinical, or production safety qualification.
