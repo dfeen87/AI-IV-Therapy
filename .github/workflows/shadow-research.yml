@@ -5,11 +5,13 @@ on:
     paths:
       - 'SHADOW.md'
       - 'research/shadow/**'
+      - 'research/identifiability/**'
       - '.github/workflows/shadow-research.yml'
   pull_request:
     paths:
       - 'SHADOW.md'
       - 'research/shadow/**'
+      - 'research/identifiability/**'
       - '.github/workflows/shadow-research.yml'
 
 permissions:
@@ -41,3 +43,42 @@ jobs:
         with:
           name: shadow-stage1-evidence
           path: research/shadow/stage1_evidence.generated.json
+
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile real worker and strictly replay Stage 1 and Stage 2
+        run: make -C research/shadow test CXX=g++
+      - name: Repeat actual replay campaign with ASan and UBSan
+        run: make -C research/shadow sanitize CXX=g++
+      - name: Emit observed Stage 2 summary
+        working-directory: research/shadow
+        run: |
+          python3 - <<'PY'
+          import json
+          from hashlib import sha256
+          with open("stage2_evidence.generated.json", "rb") as f:
+              raw=f.read()
+          e=json.loads(raw)
+          fault=e["fault_injection"]
+          print("STAGE2_SUMMARY="+json.dumps({
+              "stage2_evidence_sha256":sha256(raw).hexdigest(),
+              "source_sha256":e["source_sha256"],
+              "actual_engine_named_count":e["actual_engine_named_count"],
+              "actual_engine_named_outcome_counts":e["actual_engine_named_outcome_counts"],
+              "independent_exact_grid":e["independent_exact_grid"],
+              "direct_worker_cases":e["direct_worker"]["observed_cases"],
+              "blocked_count":fault["blocked_count"],
+              "failure_count":fault["failure_count"],
+              "immutability_checks":fault["immutability_checks"],
+              "timeout_child_reaped":fault["timeout_child_reaped"],
+          },sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-stage2-evidence
+          path: |
+            research/shadow/stage2_evidence.generated.json
+            research/shadow/stage2_evidence.sanitized.json

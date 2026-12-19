@@ -228,3 +228,38 @@ hosted Stage 1/Stage 2 checks and unchanged repository CI; distinguish
 finite qualified replay from Stage 4 trace equivalence and failure
 isolation experiments. No merge, tag, release or deployment without author
 approval.
+
+### Stage 2 implementation checkpoint
+
+The independent worker and supervisor are implemented in
+[`replay_worker.cpp`](research/shadow/replay_worker.cpp) and
+[`replay.py`](research/shadow/replay.py); see the
+[Stage 2 protocol and reproduction guide](research/shadow/STAGE2.md).
+They link only the inherited exact mathematical engine and keep Stage 1's
+eligibility code and evidence intact. No integration with a running
+controller, original volume trace exporter or persistent disagreement ledger.
+
+Observed local replay on macOS (Apple Clang 21, Python 3.14.6), using the
+ordinary and ASan/UBSan builds with exact evidence matching:
+
+| Evidence | Observed |
+| --- | ---: |
+| Individually asserted named actual engine cases | 13 |
+| Independent exact-oracle grid evaluations | 324 |
+| Grid GREEN / candidate RED / structural RED | 156 / 144 / 24 |
+| Named genuine engine arithmetic UNKNOWN | 3 |
+| Direct C++ protocol boundary cases | 27 |
+| Ineligible records with verified no worker launch | 9 |
+| Setup/protocol/execution failure cases (test-only workers) | 42 |
+| Explicit replay immutability checks | 5 |
+| Known-started timeout child killed and reaped | yes |
+
+The 324 observed grid records are hashed in deterministic order
+(`16a38aa65590a63556b370e5e3b110811d2352f21dfec2ad73e773a6267d2cd4`);
+each is first asserted against the independent Fraction oracle. The full
+committed [Stage 2 evidence](research/shadow/stage2_evidence.json)
+SHA-256 is `437fc92f4b450461562757af1960590085d20906d7b6a09dabd57102b4f43832`.
+Stage 1 evidence is replayed without modification. Dedicated hosted checks
+must reproduce both ordinary and sanitized evidence. This is bounded
+offline verification, not full runtime noninterference, a clinical result,
+or a deployment qualification.
