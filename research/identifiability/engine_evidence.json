@@ -1,0 +1,935 @@
+{
+  "checks_passed": 198,
+  "cases": [
+    {
+      "id": "linear_full_family",
+      "gate": "RED",
+      "reason": "structural_no_common_constant_drive",
+      "scope": "exact_linear_family",
+      "hidden_enclosure": [
+        "25",
+        "75"
+      ],
+      "k21_interval": [
+        "1/2",
+        "3/2"
+      ],
+      "structural_gain_ratio": "3",
+      "proven_no_common_constant_drive": true,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": [
+        "linear_family_lower_endpoint",
+        "linear_family_upper_endpoint"
+      ]
+    },
+    {
+      "id": "linear_restricted_prior",
+      "gate": "GREEN",
+      "reason": "enclosed",
+      "scope": "exact_linear_family",
+      "hidden_enclosure": [
+        "168/5",
+        "264/5"
+      ],
+      "k21_interval": [
+        "7/10",
+        "11/10"
+      ],
+      "structural_gain_ratio": "11/7",
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "linear_closed_boundary",
+      "gate": "GREEN",
+      "reason": "enclosed",
+      "scope": "exact_linear_family",
+      "hidden_enclosure": [
+        "20",
+        "60"
+      ],
+      "k21_interval": [
+        "1/2",
+        "3/2"
+      ],
+      "structural_gain_ratio": "3",
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "linear_candidate_only",
+      "gate": "RED",
+      "reason": "candidate_counterexample",
+      "scope": "exact_linear_family",
+      "hidden_enclosure": [
+        "10",
+        "30"
+      ],
+      "k21_interval": [
+        "1/2",
+        "3/2"
+      ],
+      "structural_gain_ratio": "3",
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": [
+        "linear_family_lower_endpoint"
+      ]
+    },
+    {
+      "id": "linear_zero",
+      "gate": "GREEN",
+      "reason": "enclosed",
+      "scope": "exact_linear_family",
+      "hidden_enclosure": [
+        "0",
+        "0"
+      ],
+      "k21_interval": [
+        "1/2",
+        "3/2"
+      ],
+      "structural_gain_ratio": "3",
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "linear_empty_prior",
+      "gate": "UNKNOWN",
+      "reason": "empty_model_set",
+      "scope": "exact_linear_family",
+      "hidden_enclosure": null,
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "linear_inverted_prior",
+      "gate": "UNKNOWN",
+      "reason": "invalid_query",
+      "scope": "exact_linear_family",
+      "hidden_enclosure": null,
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "linear_cancellation",
+      "gate": "UNKNOWN",
+      "reason": "invalid_query",
+      "scope": "exact_linear_family",
+      "hidden_enclosure": null,
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "linear_arithmetic_bound",
+      "gate": "UNKNOWN",
+      "reason": "arithmetic_domain_exceeded",
+      "scope": "exact_linear_family",
+      "hidden_enclosure": null,
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "linear_grid_endpoint_oracle",
+      "gate": "GREEN",
+      "reason": "enclosed",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": [
+        "5",
+        "15"
+      ],
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [
+        {
+          "id": "grid_0",
+          "equilibrium": [
+            "10",
+            "5"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_1",
+          "equilibrium": [
+            "10",
+            "11/2"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_2",
+          "equilibrium": [
+            "10",
+            "6"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_3",
+          "equilibrium": [
+            "10",
+            "13/2"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_4",
+          "equilibrium": [
+            "10",
+            "7"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_5",
+          "equilibrium": [
+            "10",
+            "15/2"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_6",
+          "equilibrium": [
+            "10",
+            "8"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_7",
+          "equilibrium": [
+            "10",
+            "17/2"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_8",
+          "equilibrium": [
+            "10",
+            "9"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_9",
+          "equilibrium": [
+            "10",
+            "19/2"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_10",
+          "equilibrium": [
+            "10",
+            "10"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_11",
+          "equilibrium": [
+            "10",
+            "21/2"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_12",
+          "equilibrium": [
+            "10",
+            "11"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_13",
+          "equilibrium": [
+            "10",
+            "23/2"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_14",
+          "equilibrium": [
+            "10",
+            "12"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_15",
+          "equilibrium": [
+            "10",
+            "25/2"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_16",
+          "equilibrium": [
+            "10",
+            "13"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_17",
+          "equilibrium": [
+            "10",
+            "27/2"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_18",
+          "equilibrium": [
+            "10",
+            "14"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_19",
+          "equilibrium": [
+            "10",
+            "29/2"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "grid_20",
+          "equilibrium": [
+            "10",
+            "15"
+          ],
+          "target_satisfied": true
+        }
+      ],
+      "witness_ids": []
+    },
+    {
+      "id": "catalog_plasma_identical_twins",
+      "gate": "RED",
+      "reason": "equivalent_pair_disagreement",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": [
+        "25",
+        "75"
+      ],
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [
+        {
+          "id": "A",
+          "equilibrium": [
+            "50",
+            "25"
+          ],
+          "target_satisfied": false
+        },
+        {
+          "id": "M",
+          "equilibrium": [
+            "50",
+            "50"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "B",
+          "equilibrium": [
+            "50",
+            "75"
+          ],
+          "target_satisfied": false
+        }
+      ],
+      "witness_ids": [
+        "M",
+        "A"
+      ]
+    },
+    {
+      "id": "catalog_orthogonal_separation",
+      "gate": "AMBER",
+      "reason": "supplied_observation_separates_outcomes",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": [
+        "25",
+        "75"
+      ],
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [
+        {
+          "id": "A",
+          "equilibrium": [
+            "50",
+            "25"
+          ],
+          "target_satisfied": false
+        },
+        {
+          "id": "M",
+          "equilibrium": [
+            "50",
+            "50"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "B",
+          "equilibrium": [
+            "50",
+            "75"
+          ],
+          "target_satisfied": false
+        }
+      ],
+      "witness_ids": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "id": "catalog_touching_error_intervals",
+      "gate": "RED",
+      "reason": "equivalent_pair_disagreement",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": [
+        "25",
+        "75"
+      ],
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [
+        {
+          "id": "A",
+          "equilibrium": [
+            "50",
+            "25"
+          ],
+          "target_satisfied": false
+        },
+        {
+          "id": "M",
+          "equilibrium": [
+            "50",
+            "50"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "B",
+          "equilibrium": [
+            "50",
+            "75"
+          ],
+          "target_satisfied": false
+        }
+      ],
+      "witness_ids": [
+        "M",
+        "A"
+      ]
+    },
+    {
+      "id": "catalog_all_enclosed",
+      "gate": "GREEN",
+      "reason": "enclosed",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": [
+        "25",
+        "75"
+      ],
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [
+        {
+          "id": "A",
+          "equilibrium": [
+            "50",
+            "25"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "M",
+          "equilibrium": [
+            "50",
+            "50"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "B",
+          "equilibrium": [
+            "50",
+            "75"
+          ],
+          "target_satisfied": true
+        }
+      ],
+      "witness_ids": []
+    },
+    {
+      "id": "catalog_practical_ambiguity",
+      "gate": "AMBER",
+      "reason": "supplied_observation_separates_outcomes",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": [
+        "25",
+        "6500/119"
+      ],
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [
+        {
+          "id": "A",
+          "equilibrium": [
+            "50",
+            "25"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "C",
+          "equilibrium": [
+            "1000/17",
+            "6500/119"
+          ],
+          "target_satisfied": false
+        }
+      ],
+      "witness_ids": [
+        "C"
+      ]
+    },
+    {
+      "id": "catalog_foil_filtered",
+      "gate": "GREEN",
+      "reason": "enclosed",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": [
+        "25",
+        "25"
+      ],
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [
+        {
+          "id": "A",
+          "equilibrium": [
+            "50",
+            "25"
+          ],
+          "target_satisfied": true
+        }
+      ],
+      "witness_ids": []
+    },
+    {
+      "id": "catalog_empty_model_set",
+      "gate": "UNKNOWN",
+      "reason": "empty_model_set",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": null,
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "catalog_nonlinear_discrimination",
+      "gate": "AMBER",
+      "reason": "supplied_observation_separates_outcomes",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": [
+        "25",
+        "300"
+      ],
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [
+        {
+          "id": "A",
+          "equilibrium": [
+            "50",
+            "25"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "S",
+          "equilibrium": [
+            "100",
+            "300"
+          ],
+          "target_satisfied": false
+        }
+      ],
+      "witness_ids": [
+        "S"
+      ]
+    },
+    {
+      "id": "catalog_nonlinear_overlap",
+      "gate": "RED",
+      "reason": "candidate_counterexample",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": [
+        "25",
+        "300"
+      ],
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [
+        {
+          "id": "A",
+          "equilibrium": [
+            "50",
+            "25"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "S",
+          "equilibrium": [
+            "100",
+            "300"
+          ],
+          "target_satisfied": false
+        }
+      ],
+      "witness_ids": [
+        "S"
+      ]
+    },
+    {
+      "id": "catalog_structural_and_nonlinear",
+      "gate": "RED",
+      "reason": "equivalent_pair_disagreement",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": [
+        "25",
+        "300"
+      ],
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [
+        {
+          "id": "A",
+          "equilibrium": [
+            "50",
+            "25"
+          ],
+          "target_satisfied": false
+        },
+        {
+          "id": "M",
+          "equilibrium": [
+            "50",
+            "50"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "B",
+          "equilibrium": [
+            "50",
+            "75"
+          ],
+          "target_satisfied": false
+        },
+        {
+          "id": "S",
+          "equilibrium": [
+            "100",
+            "300"
+          ],
+          "target_satisfied": false
+        }
+      ],
+      "witness_ids": [
+        "M",
+        "A"
+      ]
+    },
+    {
+      "id": "catalog_at_capacity",
+      "gate": "RED",
+      "reason": "no_finite_equilibrium_witness",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": null,
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [
+        {
+          "id": "A",
+          "equilibrium": [
+            "200/3",
+            "100/3"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "S",
+          "equilibrium": null,
+          "target_satisfied": false
+        }
+      ],
+      "witness_ids": [
+        "S"
+      ]
+    },
+    {
+      "id": "catalog_above_capacity",
+      "gate": "RED",
+      "reason": "no_finite_equilibrium_witness",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": null,
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [
+        {
+          "id": "A",
+          "equilibrium": [
+            "70",
+            "35"
+          ],
+          "target_satisfied": true
+        },
+        {
+          "id": "S",
+          "equilibrium": null,
+          "target_satisfied": false
+        }
+      ],
+      "witness_ids": [
+        "S"
+      ]
+    },
+    {
+      "id": "catalog_finite_equilibrium_filter",
+      "gate": "GREEN",
+      "reason": "enclosed",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": [
+        "35",
+        "35"
+      ],
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [
+        {
+          "id": "A",
+          "equilibrium": [
+            "70",
+            "35"
+          ],
+          "target_satisfied": true
+        }
+      ],
+      "witness_ids": []
+    },
+    {
+      "id": "catalog_incomplete",
+      "gate": "UNKNOWN",
+      "reason": "incomplete_catalog",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": null,
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "catalog_empty",
+      "gate": "UNKNOWN",
+      "reason": "empty_model_set",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": null,
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "catalog_duplicate_id",
+      "gate": "UNKNOWN",
+      "reason": "invalid_query",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": null,
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "catalog_invalid_member",
+      "gate": "UNKNOWN",
+      "reason": "invalid_query",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": null,
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "catalog_invalid_target",
+      "gate": "UNKNOWN",
+      "reason": "invalid_query",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": null,
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "catalog_invalid_channel",
+      "gate": "UNKNOWN",
+      "reason": "invalid_query",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": null,
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "catalog_size_bound",
+      "gate": "UNKNOWN",
+      "reason": "invalid_query",
+      "scope": "declared_finite_catalog",
+      "hidden_enclosure": null,
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "kernel_unqualified",
+      "gate": "UNKNOWN",
+      "reason": "unqualified_kernel",
+      "scope": "conditional_linear_kernel",
+      "hidden_enclosure": null,
+      "k21_interval": null,
+      "structural_gain_ratio": null,
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": false,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "kernel_conditional_enclosure",
+      "gate": "GREEN",
+      "reason": "conditional_kernel_enclosed",
+      "scope": "conditional_linear_kernel",
+      "hidden_enclosure": [
+        "15",
+        "60"
+      ],
+      "k21_interval": [
+        "1/2",
+        "3/2"
+      ],
+      "structural_gain_ratio": "3",
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": true,
+      "compatible_members": [],
+      "witness_ids": []
+    },
+    {
+      "id": "kernel_insufficient_bound",
+      "gate": "UNKNOWN",
+      "reason": "kernel_bound_not_enough",
+      "scope": "conditional_linear_kernel",
+      "hidden_enclosure": [
+        "10",
+        "75"
+      ],
+      "k21_interval": [
+        "1/2",
+        "3/2"
+      ],
+      "structural_gain_ratio": "3",
+      "proven_no_common_constant_drive": false,
+      "conditional_on_external_kernel": true,
+      "compatible_members": [],
+      "witness_ids": []
+    }
+  ]
+}
