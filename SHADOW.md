@@ -392,3 +392,98 @@ and sanitized worker campaigns must replay the complete observed evidence.
 Directory-fsync fault produces an explicit ambiguous-commit receipt, not
 a claim of durability. Physical mapping, provenance authentication, clinical
 claims and actual baseline trace equivalence remain unqualified.
+
+## Stage 4 — Phase 3D: bounded offline noninterference and fault injection
+
+**Design record, December 19, 2026.** Stage 3 qualified at
+`d013c386c3a709339615d7d3983b41db3d823c26`; hosted
+[research push 9](https://github.com/dfeen87/AI-IV-Therapy/actions/runs/50512910035),
+[research PR 10](https://github.com/dfeen87/AI-IV-Therapy/actions/runs/50512918201),
+[CI push 128](https://github.com/dfeen87/AI-IV-Therapy/actions/runs/50512909934)
+and [CI PR 129](https://github.com/dfeen87/AI-IV-Therapy/actions/runs/50512918233)
+all passed. Preserve the Stage 1–3 implementations and frozen evidence.
+
+### Actual system path and scope of the invariant
+
+Build a standalone synthetic trace harness against the unchanged repository
+`SimulationEngine`, `StateEstimator`, Precision Spine, `AdaptiveController`
+and `SafetyMonitor` implementations (rule-based build). Exercise the actual
+estimate -> route -> reject_noise -> fallback_floor -> decide -> update_volume
+sequence with a fixed initial profile, deterministic generated telemetry and
+declared logical timestamps/intervals. Include the ancillary simulated vault
+state transition in the same ordering as the baseline where raw telemetry is
+valid. Drive multiple finite scenarios (regular, malformed/irregular
+observations, synthetic accounting limits/reset). Nominal history must reach
+its bound, invalid observations must clear it and recover, duplicate/out-of-
+order time must prevent a forecast, and actual accounting-limit/invalid-input
+branches must be observed. No invented controller result.
+
+The baseline executable owns its state and emits a complete immutable trace
+only after computation; it never imports or invokes shadow code, accepts no
+observer data on stdin, no ledger path, and no feedback of shadow results.
+Use independently initialized actual baseline processes for OFF and ON trials.
+ON means independent offline observation of a completed trace copy (including
+observation running separately during another fresh core execution), not a
+hook inside the real-time main loop. The controller never receives comparison
+status, commands, exceptions, or resource/logging information from shadow.
+
+For fixed fixture and build, demand exact byte equality of the per-tick
+observable baseline trace: raw and routed state, full public estimator history,
+forecast presence/value from a copy, flow validation flags, complete command
+(rate, confidence, rationale, safety override and warning flags), logical time,
+and cumulative accounting before/after, including explicit resets and vault
+readbacks. Use round-trip exact floating text and explicit nonfinite tokens
+for malformed raw inputs; no padding/memcmp of structs. Compare the entire
+trace, not just totals or last command; independently inspect coverage and
+preserve actual hashes for each run. This does not expose private history,
+the internal SafetyCheck request or all private state; safety outcomes are
+the public command metadata/accounting. Do not claim qualification of the
+full wall-clock main, REST, logger, neural variant, private internal state,
+timing/deadline or clinical/physical safety. Test different exogenous input
+as positive control, plus deliberate trace corruption, to show the comparator
+detects real and synthetic differences.
+
+### One-way export, observation and fault injection
+
+Project actual completed tick bytes into Stage 1 VOLUME_SIMULATOR snapshots.
+Retain original command fields without rounding, model drive reinterpretation
+or action; bind the run id to the complete trace SHA-256 and source checkpoint.
+Use the actual observed validity; every valid volume record is NOT_COMPARABLE,
+every invalid observation UNKNOWN, and no worker launch occurs for volume.
+Capture and verify ledger records against their independent head, assert
+the archived command matches the original trace exactly, and verify that
+trace bytes remain untouched. Exercise real evaluated disagreements through
+separate matched synthetic amount fixtures only, not invented volume/amount
+mapping. Preserve Stage 3 classifications and evidence as applicable.
+
+Execute fault trials with the actual offline capture/ledger paths: missing/
+invalid identity or telemetry, genuine mathematical UNKNOWN, actual conflicting
+reference, worker nonzero/signal exit, deadline, malformed/stale reply, output
+cap, unavailable binary, ledger lock, bounded capacity, corrupted/stale head,
+pre-rename storage fault and ambiguous post-rename durability. Use test-only
+worker scripts and temporary local paths (no external or patient data). Keep
+observer errors explicit; never silently change a command or count a fault as a
+successful mathematical evaluation. For a separately started held-worker
+fixture, demonstrate another baseline process completes and returns the
+unchanged trace while the worker is still waiting on a test-only release marker;
+then terminate/finish it via its bounded supervisor. No hard real-time or OS
+hostile-process isolation claim. Compare a fresh actual baseline execution
+after each finite trial. The observer works on previously completed copies
+only; no live integration or active experiment.
+
+### Qualification and replay
+
+Record actual per-scenario execution/trace tick denominators and branch
+coverage, paired trace digests/equality checks, verified volume export/ledger
+counts and independent observed fault classifications/storage dispositions.
+Freeze deterministic evidence with normalized platform-dependent binary/trace
+hashes only after comparing actual same-build bytes/hashes. Emit actual
+platform-specific trace hashes separately as hosted evidence; never claim
+bitwise cross-toolchain floating reproducibility. Run the actual worker and
+baseline harness with ASan/UBSan in the finite campaign; compare portable
+observed summaries and preserve Stage 1–3 strict replay. Dedicated hosted
+research qualification and unchanged repository-wide CI must pass.
+Distinguish bounded offline observational noninterference from a proof of
+concurrent control-loop resource/time independence or a hostile sandbox.
+No changes to production controller, simulator, engine, or previous evidence,
+no new dependencies, merge, tag, release, patient data or deployment.
