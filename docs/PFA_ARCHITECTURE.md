@@ -17,7 +17,9 @@ The core tenets adapted from CuraFrame include:
 The PFA consists of three primary conceptual layers:
 
 1. **Install-Bridge (Sensory Ingestion):**
-   Acquires raw telemetry and generates the initial `PatientState`.
+   Validates raw telemetry before clamping or deriving scores. Invalid source
+   observations yield an unqualified `PatientState`; fallback transforms cannot
+   promote that validity or restore an invalid prediction window.
 2. **Precision Spine (The Spine):**
    A deterministic routing layer with selected range and uncertainty checks. No physiological viability or structural identifiability guarantee is established.
 3. **Adaptive Controller (The Circulatory System):**

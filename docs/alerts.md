@@ -32,7 +32,7 @@ ALERT {"timestamp":1731283025601,"severity":"CRITICAL","source":"SafetyMonitor",
 | `RATE_CHANGE_LIMITED` | Demand is outside the feasible symmetric slew interval. |
 | `RATE_CHANGE_PREEMPTED` | The lower slew bound conflicts with a hard ceiling and is preempted. |
 | `NOMINAL_MIN_RATE_UNAVAILABLE` | A ceiling lies below the nominal synthetic target. |
-| `INVALID_SIMULATION_INPUT` | A malformed input or invalid accounting state withholds a positive output. |
+| `INVALID_SIMULATION_INPUT` | A malformed source observation, unchecked/invalid derived state or invalid accounting withholds a positive simulated output; clamping does not clear this qualification failure. |
 
 The historical `EMERGENCY_MIN_RATE` code is retained in old logs but no longer
 emitted by the corrected core: nominal targets cannot raise hard ceilings.

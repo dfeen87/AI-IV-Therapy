@@ -1,6 +1,6 @@
 # Identifiability research: Phases 1–2
 
-Standalone, amount-based mathematical fixtures and verification software. **Research only:** no patient data, clinical targets, dosage recommendations, actual pumps, control commands, or device integration. This directory has no build or runtime dependency on the existing fluid-volume controller. The synthetic variables must not be relabeled as clinical measurements. The controller is unchanged.
+Standalone, amount-based mathematical fixtures and verification software. **Research only:** no patient data, clinical targets, dosage recommendations, actual pumps, control commands, or device integration. This directory has no build or runtime dependency on the existing fluid-volume controller. The synthetic variables must not be relabeled as clinical measurements. This research PR introduces no controller changes; the corrective baseline is inherited separately from PR #26.
 
 ## Phase 1 — independent reference
 
@@ -29,6 +29,6 @@ The evidence target executes both independent implementations and compares their
 
 ## Qualification and integration boundary
 
-This source was recovered after the local development executor disconnected; it is not claimed byte-identical to the earlier locally exercised implementation. The recovered source passed the first hosted research replay (run 2); its observed evidence is now committed and strict replay is mandatory. See [QUALIFICATION.md](QUALIFICATION.md). Preserve the parent corrective PR's unrelated optional neural-estimator failure and do not infer complete repository qualification from the dedicated research workflow.
+This source was recovered after the local development executor disconnected; it is not claimed byte-identical to the earlier locally exercised implementation. The recovered source passed the first hosted research replay (run 2); its observed evidence is now committed and strict replay is mandatory. See [QUALIFICATION.md](QUALIFICATION.md). The original repository-wide neural-estimator failure is preserved historically; the corrected parent checkpoint passed both hosted jobs under its pinned compatibility environment. The research source and committed evidence are preserved during baseline synchronization, and the combined repository and research jobs must qualify the synchronized head.
 
-Phase 3 is intentionally out of scope. Any future shadow adapter must receive immutable copies, record disagreements and uncertainty, and prove that existing commands are unchanged whether the observer succeeds, fails, times out, or is unavailable. No shadow-to-command authority path or automatic probing. No merge, tag, version bump, release, or deployment is requested by these research phases.
+Phase 3 is intentionally out of scope. First establish an explicit simulation-domain comparison contract; if the volume and amount representations cannot be qualified as comparable, record UNKNOWN/not comparable. Any future shadow adapter must receive immutable copies, record disagreements and uncertainty, and demonstrate that existing commands and baseline state/history are unchanged whether the observer succeeds, fails, times out, or is unavailable. No shadow-to-command authority path or automatic probing. No merge, tag, version bump, release, or deployment is requested by these research phases.

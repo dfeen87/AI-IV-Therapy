@@ -199,59 +199,30 @@ signal-quality input.
 **Requires:** `-DENABLE_NEURAL_ESTIMATOR`, `libfdeep-dev`, `libeigen3-dev`,  
 `models/sensor_fusion_fdeep.json`
 
-The optional neural estimator is a 241-parameter feedforward network
-(Dense-16-ReLU → Dense-8-ReLU → Dense-1-Sigmoid) trained via knowledge distillation from the
-hand-crafted rule-based formula.
+The optional 241-parameter feedforward neural model is a surrogate of the
+synthetic rule restricted to blood-loss index zero and the sampled support.
+It is not an estimator of the full reference on all possible inputs.
 
-#### Test: `test_load_and_healthy_patient`
+- Verified importer loading and the existing high/low synthetic-score checks.
+- Three legacy spot-check inputs compared to an independently evaluated exact
+  formula; MAE must be below 0.08 (no approximate hardcoded reference values).
+- Independent 900-point reference grid: observed mean absolute error below
+  0.05 required; maximum error reported separately, not described as bounded
+  by the mean threshold.
+- Runtime qualification: restricted-domain inference, full-rule fallback for
+  omitted-index and support violations, exact omitted-term contrast,
+  mixed-source prediction rejection, fresh-history recovery and malformed input.
+- Python training validation and independent seed-17071 held-out evaluation
+  (2,000 points each) both must achieve MAE below 0.05 before model export.
 
-Loads the `frugally-deep` JSON model and runs inference for a healthy patient.
+The manual exporter targets fdeep 0.15.21; the neural CI selects Ubuntu 24.04
+and that package version rather than the incompatible latest environment.
+Its initial old and failed new results are preserved separately. See
+[follow-up qualification](docs/PR26_FOLLOWUP_QUALIFICATION.md).
 
-| Input (normalised) | Value |
-|---|---|
-| `hydration_norm` | 0.80 (80%) |
-| `hr_norm` | 0.375 (75 bpm / 200) |
-| `spo2_norm` | 0.98 |
-| `lactate_norm` | 0.10 (2 mmol/L / 20) |
-| `fatigue` | 0.30 |
-
-**Expected:** `E_T` > 0.6 and ≤ 1.0
-
----
-
-#### Test: `test_stressed_patient`
-
-Runs inference for a severely stressed patient.
-
-| Input (normalised) | Value |
-|---|---|
-| `hydration_norm` | 0.40 (40%) |
-| `hr_norm` | 0.65 (130 bpm / 200) |
-| `spo2_norm` | 0.84 |
-| `lactate_norm` | 0.40 (8 mmol/L / 20) |
-| `fatigue` | 0.90 |
-
-**Expected:** `E_T` < 0.5 and ≥ 0.0
-
----
-
-#### Test: `test_rule_formula_agreement`
-
-Verifies that the neural model agrees with the reference rule-based formula to within a
-mean absolute error (MAE) of 0.08 across three representative spot-check samples. This
-threshold matches the training target in `tools/train_sensor_fusion_model.py`.
-
-| Sample | hydration | HR | SpO₂ | lactate | fatigue | Reference E_T |
-|---|---|---|---|---|---|---|
-| 0 | 70% | 70 bpm | 98% | 2 mmol/L | 0.20 | ~0.85 |
-| 1 | 50% | 100 bpm | 92% | 5 mmol/L | 0.60 | ~0.55 |
-| 2 | 90% | 80 bpm | 99% | 1 mmol/L | 0.10 | ~0.88 |
-
-**Expected:** MAE across all three samples < 0.08
-
-> These tests require the optional `frugally-deep` runtime and are run via `make test_all`.
-> The standard `make test` target covers only the deterministic (non-neural) tests. The CI workflow configures a separate neural-estimator job; the optional tests were not rerun locally for this corrective PR.
-
+The standard `make test` target covers deterministic non-neural tests;
+`make test_all` additionally compiles all neural test translation units with
+the neural flag and requires the compatible runtime/model.
 ---
 
 ## 5. Test Results Summary
@@ -268,15 +239,16 @@ Local verification of the corrective changes using `make -j4 test all`:
 | `test_invalid_input_and_profile_bounds` | Invalid time, request/state/accounting and global/profile ceiling edge cases |
 | `test_controller_uses_approved_interval` | Controller uses the selected command and reports override/abstention |
 | `test_estimate_basic` | Synthetic state pass-through and heuristic uncertainty |
-| `test_invalid_weight_remains_finite` | Existing finite energy-proxy behavior under invalid weight fixture |
+| `test_invalid_weight_remains_finite` | Invalid numerical inputs remain explicitly unqualified |
 | `test_prediction_uses_elapsed_minutes` | Synthetic 5 Hz observation window, zero/negative horizon |
 | `test_irregular_timestamps` | Independent elapsed-minute hydration/energy prediction reference |
 | `test_unordered_timestamps_are_rejected` | Duplicate/reversed observations and later recovery |
 
-All 12 deterministic test cases passed locally. The three optional neural-estimator
-cases described above have historical results; they were not rerun locally in this
-corrective PR. CI must be checked independently. Passing cases do not establish
-a universal proof or medical safety.
+The original 12 deterministic test groups passed locally. The follow-up adds
+two groups: source-invalidity and recovery checks (40 malformed raw cases),
+and neural-domain/omitted-term checks. All 14 deterministic groups passed
+locally. The optional neural path must pass current hosted CI independently.
+Passing cases do not establish a universal proof or medical safety.
 
 ---
 

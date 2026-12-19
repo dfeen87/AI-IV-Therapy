@@ -28,6 +28,7 @@ void test_volume_limit() {
     monitor.update_volume(100.0, 23.0); // 2300 ml > 2205
 
     PatientState state;
+    state.input_valid = true; // Explicitly constructed synthetic test state.
     state.cardiac_reserve = 1.0;
     state.risk_score = 0.0;
     state.heart_rate_bpm = 70.0;
@@ -58,6 +59,7 @@ void test_cardiac_reserve() {
     SafetyMonitor monitor(profile);
 
     PatientState state;
+    state.input_valid = true; // Explicitly constructed synthetic test state.
     state.cardiac_reserve = 0.1; // Very low
     state.risk_score = 0.0;
     state.heart_rate_bpm = 70.0;
@@ -101,6 +103,7 @@ PatientProfile profile_for_test(double weight = 70.0) {
 
 PatientState nominal_state() {
     PatientState state;
+    state.input_valid = true; // Explicitly constructed synthetic test state.
     state.cardiac_reserve = 1.0;
     state.heart_rate_bpm = 70.0;
     state.hydration_pct = 90.0;
@@ -187,6 +190,14 @@ void test_invalid_input_and_profile_bounds() {
                 has_flag(result, "INVALID_SIMULATION_INPUT"), "invalid time interval accepted");
     }
     require(!monitor.evaluate(nan, state, 1.0).input_valid, "nonfinite demand accepted");
+    auto unchecked = state;
+    unchecked.input_valid = false;
+    require(!monitor.evaluate(1.0, unchecked, 1.0).input_valid,
+            "unchecked finite state admitted");
+    auto bad_range = state;
+    bad_range.risk_score = -0.1;
+    require(!monitor.evaluate(1.0, bad_range, 1.0).input_valid,
+            "invalid derived range admitted");
     auto invalid = state;
     invalid.risk_score = nan;
     require(!monitor.evaluate(1.0, invalid, 1.0).input_valid, "nonfinite state accepted");

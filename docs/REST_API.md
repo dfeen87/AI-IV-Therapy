@@ -136,11 +136,19 @@ Returns current control output and decision rationale.
 ### Patient State
 **GET** `/api/state`
 
-Returns estimated patient physiological state.
+Returns estimated synthetic state and the source of its proxy score.
+`input_valid` is false before the first qualified observation or when the
+estimation input is invalid; numeric state fields are then JSON null.
+`energy_proxy_source` is `unavailable`, `rule_based`, or `neural_restricted`.
+The latter denotes the restricted five-feature synthetic model, not clinical
+validation. Raw telemetry and history endpoints also expose `input_valid`
+and null numeric fields for unqualified observations.
 
 **Example Response:**
 ```json
 {
+  "input_valid": true,
+  "energy_proxy_source": "rule_based",
   "hydration_pct": 72.50,
   "energy_T": 0.650,
   "metabolic_load": 0.320,

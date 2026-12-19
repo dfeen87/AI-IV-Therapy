@@ -54,6 +54,7 @@ std::string AdaptiveController::generate_rationale(const PatientState& state, do
     oss << "σ=" << state.coherence_sigma << " ";
     oss << "v=" << state.estimated_flow_velocity_cm_s << "cm/s ";
     oss << "G(v)=" << state.flow_efficiency << " ";
+    oss << "E_src=" << energy_proxy_source_name(state.energy_proxy_source) << " ";
     oss << "u=" << rate << "ml/min";
     if (safety_limited) oss << " [SAFETY_LIM]";
     if (predictive_boost) oss << " [PRED_BOOST]";
@@ -67,6 +68,14 @@ ControlOutput AdaptiveController::decide(const PatientState& state, SafetyMonito
                     StateEstimator& estimator, double dt_minutes) {
     ControlOutput output;
     bool predictive_boost = false;
+    if (!state.input_valid) {
+        const auto check = safety.evaluate(0.0, state, dt_minutes);
+        output.safety_override = true;
+        output.warning_flags = check.warnings;
+        output.rationale = "Unqualified simulation input; estimate unavailable";
+        last_command = output.infusion_ml_per_min;
+        return output;
+    }
 
     // Step 1: Calculate desired rate
     double desired_rate = calculate_base_rate(state);

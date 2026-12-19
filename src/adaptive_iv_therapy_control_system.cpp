@@ -110,28 +110,32 @@ public:
             // 1. Acquire telemetry
             Telemetry measurement = acquire_telemetry();
             
-            // MetaboJointDomain integration
-            double dt_seconds = control_period.count() / 1000.0;
-            // Drive vault state estimation from current telemetry before elution tick.
-            // Lower pH and higher fatigue/lactate imply a more proteolytic niche.
-            double ambient_ph = std::clamp(7.4 - (measurement.lactate_mmol - 1.0) * 0.18, 6.2, 7.6);
-            double cathepsin_k_activity = std::clamp(
-                0.15 + (measurement.fatigue_idx * 0.6) + (measurement.blood_loss_idx * 0.4), 0.0, 1.0);
-            vault.update_telemetry(ambient_ph, cathepsin_k_activity);
-            vault.tick_elution(dt_seconds);
+            // Check source validity before any derived simulation subsystem.
+            const bool telemetry_valid = valid_simulation_telemetry(measurement);
+            if (telemetry_valid) {
+                // MetaboJointDomain integration
+                double dt_seconds = control_period.count() / 1000.0;
+                // Drive vault state estimation from current telemetry before elution tick.
+                // Lower pH and higher fatigue/lactate imply a more proteolytic niche.
+                double ambient_ph = std::clamp(7.4 - (measurement.lactate_mmol - 1.0) * 0.18, 6.2, 7.6);
+                double cathepsin_k_activity = std::clamp(
+                    0.15 + (measurement.fatigue_idx * 0.6) + (measurement.blood_loss_idx * 0.4), 0.0, 1.0);
+                vault.update_telemetry(ambient_ph, cathepsin_k_activity);
+                vault.tick_elution(dt_seconds);
 
-            measurement.vault_mesh_size_nm = vault.get_mesh_size();
-            measurement.vault_payload_pct = vault.get_payload_remaining();
-            measurement.vault_cage_breached = vault.is_steric_cage_breached();
+                measurement.vault_mesh_size_nm = vault.get_mesh_size();
+                measurement.vault_payload_pct = vault.get_payload_remaining();
+                measurement.vault_cage_breached = vault.is_steric_cage_breached();
 
-            if (!steric_cage_was_breached && vault.is_steric_cage_breached()) {
-                logger.log_alert(
-                    AlertSeverity::Info,
-                    "MetaboJointDomain",
-                    "PAYLOAD_ELUTION_STARTED",
-                    "Steric cage breached, CRISPR payload elution initiated.",
-                    std::string("{\"mesh_size_nm\":") + std::to_string(vault.get_mesh_size()) + "}");
-                steric_cage_was_breached = true;
+                if (!steric_cage_was_breached && vault.is_steric_cage_breached()) {
+                    logger.log_alert(
+                        AlertSeverity::Info,
+                        "MetaboJointDomain",
+                        "PAYLOAD_ELUTION_STARTED",
+                        "Steric cage breached, CRISPR payload elution initiated.",
+                        std::string("{\"mesh_size_nm\":") + std::to_string(vault.get_mesh_size()) + "}");
+                    steric_cage_was_breached = true;
+                }
             }
 
             // 2. State estimation with energy transfer model
@@ -164,7 +168,7 @@ public:
             }
 #endif
 
-            if (measurement.signal_quality < 0.6) {
+            if (telemetry_valid && measurement.signal_quality < 0.6) {
                 logger.log_alert(
                     AlertSeverity::Warn,
                     "Telemetry",
@@ -245,6 +249,11 @@ public:
                 if (has_warning_flag(command.warning_flags, "INVALID_SIMULATION_INPUT")) {
                     logger.log_alert(AlertSeverity::Critical, "SafetyMonitor",
                         "INVALID_SIMULATION_INPUT", "Simulation output withheld due to invalid input or accounting");
+#ifdef ENABLE_REST_API
+                    if (rest_api) {
+                        rest_api->add_alert("critical", "Unqualified simulation input or accounting");
+                    }
+#endif
                 }
             }
             

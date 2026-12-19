@@ -130,8 +130,12 @@ The controller is:
 - Explicitly bounded
 
 The default build uses a deterministic rule-based control law.  When compiled
-with `-DENABLE_NEURAL_ESTIMATOR`, the energy-proxy term (`E_T`) is computed by
-a neural network loaded via `NeuralStateEstimator` (frugally-deep runtime).
+with `-DENABLE_NEURAL_ESTIMATOR`, the optional network is eligible only inside
+the declared five-feature training support with omitted blood-loss index
+exactly zero. The full deterministic reference remains the source for other
+valid observations. The score source is recorded and mixed-source forecast
+windows are rejected. Raw validity is established before transformations, is
+not restored by clamping, and clears the forecast window on rejection.
 End-to-end ML policy optimisation is not yet implemented.
 
 ---

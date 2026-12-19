@@ -26,6 +26,12 @@ clinical claim, or identifiability-aware controller implementation.
   Invalid accounting remains unqualified until an explicit epoch reset.
 - Add deterministic regression cases for the above, profile limits,
   invalid input, and controller integration.
+- Retain source validity across estimation, routing and simulation output;
+  clear the prediction window on invalid input and reject mixed score sources.
+  Expose qualification and nullable estimates through read-only REST endpoints.
+- Restrict five-feature neural inference to its declared training domain
+  with the omitted index zero. Enforce independent reference checks and
+  validation/held-out MAE gates; pin the compatible fdeep importer environment.
 - Reconcile current validation/architecture, CI test scope, local REST binding,
   build commands, and MIT licensing references without claiming clinical
   safety, timing, comprehensive formal validation, or rolling 24-hour accounting.

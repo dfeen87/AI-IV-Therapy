@@ -1,82 +1,121 @@
 // Copyright (c) Don Michael Feeney Jr.
 // Licensed under the MIT License.
-
+// Synthetic model qualification only.
 #include "../src/NeuralStateEstimator.hpp"
-#include <iostream>
-#include <cassert>
+#include "../src/StateEstimator.hpp"
+#include <algorithm>
 #include <cmath>
+#include <cstdlib>
+#include <iostream>
+#include <limits>
 
 #ifndef NEURAL_MODEL_PATH
-#error "Define NEURAL_MODEL_PATH at compile time, e.g. -DNEURAL_MODEL_PATH='\"models/sensor_fusion_fdeep.json\"'"
+#error "Define NEURAL_MODEL_PATH"
 #endif
 
 using namespace ivsys;
-
-void test_load_and_healthy_patient() {
-    NeuralStateEstimator est;
-    est.load(NEURAL_MODEL_PATH);
-    assert(est.is_loaded());
-
-    // Healthy patient: hydration=80%, hr=75bpm, spo2=98%, lactate=2mmol, fatigue=0.3
-    float et = est.predict(0.80f, 0.375f, 0.98f, 0.10f, 0.30f);
-    std::cout << "  E_T (healthy):  " << et << " (expect > 0.6)\n";
-    assert(et > 0.6f && et <= 1.0f);
-
-    std::cout << "test_load_and_healthy_patient passed\n";
+namespace {
+void require(bool valid,const char* message){
+    if(!valid){std::cerr<<"FAIL: "<<message<<"\n";std::exit(1);}
 }
-
-void test_stressed_patient() {
-    NeuralStateEstimator est;
-    est.load(NEURAL_MODEL_PATH);
-
-    // Severely stressed: hydration=40%, hr=130bpm, spo2=84%, lactate=8mmol, fatigue=0.9
-    float et = est.predict(0.40f, 0.65f, 0.84f, 0.40f, 0.90f);
-    std::cout << "  E_T (stressed): " << et << " (expect < 0.5)\n";
-    assert(et < 0.5f && et >= 0.0f);
-
-    std::cout << "test_stressed_patient passed\n";
+struct Sample{double h,hr,s,l,f;};
+// Independent evaluation of the published synthetic reference function.
+// The five-feature model is restricted to blood_loss_idx == 0.
+double reference(const Sample& a,double b=0){
+    auto logistic=[](double z){return 1.0/(1.0+std::exp(-z));};
+    return 0.30*logistic((a.h-60)*0.1)+0.25*std::exp(-3*b)
+        +0.20*(a.f<0.7?1-a.f:0.3*(1-a.f))
+        +0.15*logistic((a.s-92)*0.3)
+        +0.10*std::exp(-0.5*std::max(0.0,a.l-2.0));
 }
-
-void test_rule_formula_agreement() {
-    // The neural model should agree with the rule-based formula to within 0.08 MAE
-    // across a range of inputs (spot-check — not exhaustive).
-    // Threshold matches the CI training target (tools/train_sensor_fusion_model.py).
-    NeuralStateEstimator est;
-    est.load(NEURAL_MODEL_PATH);
-
-    struct Sample { float h, hr, s, l, f; };
-    const Sample cases[] = {
-        {0.70f, 0.35f, 0.98f, 0.10f, 0.20f},
-        {0.50f, 0.50f, 0.92f, 0.25f, 0.60f},
-        {0.90f, 0.40f, 0.99f, 0.05f, 0.10f},
-    };
-
-    // Reference values from the Python formula (pre-computed)
-    // hydration=70,hr=70,spo2=98,lac=2,fat=0.20 -> ~0.85
-    // hydration=50,hr=100,spo2=92,lac=5,fat=0.60 -> ~0.55
-    // hydration=90,hr=80,spo2=99,lac=1,fat=0.10 -> ~0.88
-    const float refs[] = {0.85f, 0.55f, 0.88f};
-
-    float total_err = 0.0f;
-    for (int i = 0; i < 3; ++i) {
-        float pred = est.predict(cases[i].h, cases[i].hr, cases[i].s, cases[i].l, cases[i].f);
-        float err  = std::fabs(pred - refs[i]);
-        total_err += err;
-        std::cout << "  sample " << i << ": pred=" << pred
-                  << " ref=" << refs[i] << " err=" << err << "\n";
+double infer(const NeuralStateEstimator& model,const Sample& a){
+    const double v=model.predict(static_cast<float>(a.h/100),static_cast<float>(a.hr/200),
+        static_cast<float>(a.s/100),static_cast<float>(a.l/20),static_cast<float>(a.f));
+    require(std::isfinite(v)&&v>=0&&v<=1,"prediction outside synthetic score range");
+    return v;
+}
+Telemetry telemetry(const Sample& a){
+    Telemetry m;
+    m.hydration_pct=a.h;m.heart_rate_bpm=a.hr;m.spo2_pct=a.s;
+    m.lactate_mmol=a.l;m.fatigue_idx=a.f;m.temp_celsius=37;m.signal_quality=1;
+    return m;
+}
+void test_import_and_reference(){
+    NeuralStateEstimator model;
+    require(!model.is_loaded(),"unexpected initialized state");
+    model.load(NEURAL_MODEL_PATH);
+    require(model.is_loaded(),"exported model unavailable");
+    const Sample cases[]={{80,75,98,2,0.3},{40,130,84,8,0.9},
+        {70,70,98,2,0.2},{50,100,92,5,0.6},{90,80,99,1,0.1}};
+    double total=0;unsigned count=0;
+    for(const auto&a:cases){const auto y=infer(model,a),r=reference(a);
+        ++count;
+        if(count==1)require(y>0.6,"legacy high-score fixture failed");
+        if(count==2)require(y<0.5,"legacy low-score fixture failed");
+        if(count>2)total+=std::abs(y-r);
+        std::cout<<"reference_case_"<<count<<" predicted="<<y<<" reference="<<r<<"\n";
     }
-    float mae = total_err / 3.0f;
-    std::cout << "  MAE across spot-check samples: " << mae << " (expect < 0.08)\n";
-    assert(mae < 0.08f);
-
-    std::cout << "test_rule_formula_agreement passed\n";
+    require(count==5,"reference set mismatch");
+    const double spot_mae=total/(count-2);
+    std::cout<<"Exact-formula spot-check MAE="<<spot_mae<<" n="<<count-2<<"\n";
+    require(spot_mae<0.08,"existing exact-reference spot-check MAE threshold exceeded");
+    // An explicitly independent deterministic grid, not training samples.
+    total=0;count=0;double worst=0;
+    for(double h:{30.,47.,69.,91.,100.})for(double hr:{40.,89.,160.})
+    for(double spo:{80.,93.,100.})for(double l:{0.,2.5,7.,12.})
+    for(double f:{0.,0.35,0.69,0.7,1.}){
+        Sample a{h,hr,spo,l,f};
+        const double error=std::abs(infer(model,a)-reference(a));
+        total+=error;worst=std::max(worst,error);++count;
+    }
+    require(count==900,"grid denominator mismatch");
+    const double grid_mae=total/count;
+    std::cout<<"Independent reference grid MAE="<<grid_mae<<" max_error="<<worst<<" n="<<count<<"\n";
+    require(grid_mae<0.05,"independent grid MAE threshold exceeded");
 }
-
-int main() {
-    std::cout << "=== NeuralStateEstimator tests ===\n";
-    test_load_and_healthy_patient();
-    test_stressed_patient();
-    test_rule_formula_agreement();
-    std::cout << "All neural estimator tests passed\n";
+void test_runtime_scope(){
+    PatientProfile p;p.weight_kg=70;p.max_safe_infusion_rate=1.5;p.baseline_hr_bpm=70;
+    const Sample a{75,75,98,2,0.3};
+    auto m=telemetry(a); StateEstimator estimator;
+    auto first=estimator.estimate(m,p,0);
+    require(first.input_valid&&first.energy_proxy_source==EnergyProxySource::NeuralRestricted,
+            "qualified domain did not use verified neural model");
+    auto changed=m;changed.blood_loss_idx=1.0;
+    changed.timestamp=m.timestamp+std::chrono::seconds(1);
+    auto other=estimator.estimate(changed,p,0);
+    require(other.input_valid&&other.energy_proxy_source==EnergyProxySource::RuleBased,
+            "omitted-feature case entered neural estimator");
+    require(std::abs(other.energy_T-reference(a,1.0))<1e-12,"full reference mismatch on omitted-feature case");
+    const double delta=reference(a,0)-reference(a,1);
+    require(std::abs(delta-0.25*(1-std::exp(-3)))<1e-12,"omitted-feature contrast mismatch");
+    std::cout<<"Omitted-feature reference contrast="<<delta<<" minimax lower bound="<<delta/2<<"\n";
+    // Forecasting may not mix scores sourced from different estimators.
+    for(int i=0;i<3;++i){
+        m.timestamp=changed.timestamp+std::chrono::seconds(i+1);
+        require(estimator.estimate(m,p,0).energy_proxy_source==EnergyProxySource::NeuralRestricted,"eligible source changed");
+    }
+    require(!estimator.predict_forward(1),"mixed-source forecast accepted");
+    for(int i=0;i<2;++i){
+        m.timestamp+=std::chrono::seconds(1);
+        require(estimator.estimate(m,p,0).energy_proxy_source==EnergyProxySource::NeuralRestricted,"eligible source changed");
+    }
+    require(estimator.predict_forward(1).has_value(),"homogeneous five-sample source window did not recover");
+    // All raw feature values valid, but outside the sampled training support.
+    auto outside=m;outside.hydration_pct=29;
+    auto fallback=estimator.estimate(outside,p,0);
+    require(fallback.input_valid&&fallback.energy_proxy_source==EnergyProxySource::RuleBased,"outside-support input entered neural predictor");
+    auto malformed=m;malformed.hydration_pct=std::numeric_limits<double>::quiet_NaN();
+    auto invalid=estimator.estimate(malformed,p,0);
+    require(!invalid.input_valid&&invalid.energy_proxy_source==EnergyProxySource::Unavailable&&
+        estimator.get_history().empty()&&!estimator.predict_forward(1),
+        "invalid source reached neural predictor or history");
+    std::cout<<"Runtime source selection and invalidity tests passed\n";
+}
+}
+int main(){
+    test_import_and_reference();
+    test_runtime_scope();
+    std::cout<<"All neural estimator tests passed\n";
     return 0;
 }
+
