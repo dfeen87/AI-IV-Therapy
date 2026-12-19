@@ -1,0 +1,39 @@
+name: Identifiability research qualification
+on:
+  push:
+    paths:
+      - 'research/identifiability/**'
+      - '.github/workflows/identifiability-research.yml'
+  pull_request:
+    paths:
+      - 'research/identifiability/**'
+      - '.github/workflows/identifiability-research.yml'
+permissions:
+  contents: read
+jobs:
+  exact-and-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run independent reference and exact engine
+        run: make -C research/identifiability evidence CXX=g++
+      - name: Sanitizer replay
+        run: make -C research/identifiability sanitize CXX=g++
+      - name: Check committed evidence if present (initial recovery bootstrap)
+        working-directory: research/identifiability
+        run: |
+          if [ -f reference_evidence.json ] && [ -f engine_evidence.json ]; then
+            make test CXX=g++
+          else
+            echo 'Bootstrap only: committed evidence still required before qualification.'
+          fi
+      - name: Emit observed evidence for review
+        working-directory: research/identifiability
+        run: |
+          python3 -c 'import json; print("REFERENCE_EVIDENCE_JSON="+json.dumps(json.load(open("reference_evidence.generated.json")),separators=(",",":")))'
+          python3 -c 'import json; print("ENGINE_EVIDENCE_JSON="+json.dumps(json.load(open("engine_evidence.generated.json")),separators=(",",":")))'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: identifiability-evidence
+          path: research/identifiability/*.generated.json
