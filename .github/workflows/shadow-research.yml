@@ -111,7 +111,8 @@ jobs:
               python3 -B "$frozen/research/shadow/qualify.py" --git-scope > "$scope_record"
             else
               python3 -B research/shadow/qualify.py --git-scope > "$scope_record"
-            fi > stage5_scope.generated.json
+            fi
+          fi
       - name: Compile actual worker and baseline harness; strictly replay Stages 1–4
         run: make -C research/shadow test CXX=g++
       - name: Repeat actual worker and baseline campaigns with ASan and UBSan
