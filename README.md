@@ -3,11 +3,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 ![Language: C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)
 ![Status: Simulation research](https://img.shields.io/badge/Status-Simulation%20Research-orange.svg)
-![Version](https://img.shields.io/badge/version-v5.1.0-blueviolet)
+![Version](https://img.shields.io/badge/version-v5.2.0-blueviolet)
 
 **Primary Language:** C++17  
 **Supplementary Reference:** HTML / JavaScript (conceptual parity)  
-**Release baseline:** v5.1.0 — Simulation-only research reference (unreleased correctness changes are tracked in the changelog).
+**Release version:** v5.2.0 — Simulation-only research. See the [changelog](docs/CHANGELOG.md) for the simulation corrections and isolated identifiability and shadow research scope.
 
 ---
 

@@ -1,7 +1,8 @@
 # Validation Scope and Limitations
 
-AI-Optimized Intravenous Therapy Control System — v5.1.0 release baseline
-(with unreleased simulation-correctness changes).
+AI-Optimized Intravenous Therapy Control System — v5.2.0 release scope.
+
+Historical results remain scoped to the v5.1.0 baseline where indicated. Separate offline evidence is documented in the [identifiability qualification](../research/identifiability/QUALIFICATION.md) and [shadow qualification](../research/shadow/STAGE5.md).
 
 ## Purpose
 
