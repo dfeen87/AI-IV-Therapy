@@ -355,3 +355,40 @@ denominators; replay with ordinary and sanitized actual workers, preserve
 all qualified Stage 1/2 evidence, and require hosted research and baseline CI.
 No new dependencies, architecture changes to controller, merge, tag, release
 or deployment without author approval.
+
+### Stage 3 implementation checkpoint
+
+[`ledger.py`](research/shadow/ledger.py) implements actual offline replay
+capture, anchored synthetic reference assertion comparison, immutable
+canonical evidence and the bounded cooperating-writer append/verify API.
+See the [Stage 3 wire, storage and replay guide](research/shadow/STAGE3.md).
+Stage 1/2 parser, worker and engine are unchanged.
+
+Observed local qualification (macOS, Python 3.14.6, Apple Clang 21 ordinary
+and C++ ASan/UBSan replay):
+
+| Evidence | Observed |
+| --- | ---: |
+| Actual captured attempts | 39 |
+| Independent truth table cases | 9 |
+| AGREEMENT / DISAGREEMENT | 3 / 3 |
+| INCONCLUSIVE / NOT_COMPARABLE / REPLAY_FAILED | 29 / 2 / 2 |
+| Immutable capture checks | 4 |
+| Independently hashed entries appended and reopened | 39 |
+| Storage checks (including injected failures) | 45 |
+| Exact record cap verified | 256 |
+
+These are synthetic fixture classifications, not a survey of baseline
+controller disagreements. Full [Stage 3 observed evidence](research/shadow/stage3_evidence.json)
+SHA-256: `c96a05eab62a93ff4d3bc5cd4a7490b2c5e9f720f6d3d5fb725b692ffac05008`.
+The stable no-launch two-entry subchain has actual file SHA-256
+`d301b8293fd1fb701e925a688371fe8f1273c8ab6a8d060e0886b29416443f77`
+and tail SHA-256
+`f34821e4679a5c77bdd21e48d2a1f73c23b59a77d9dade0f7c7d9d3abe07a3f2`.
+Full live chain hashes (which bind local binary identity) are checked
+against an independent oracle in each run; frozen normalized event hashes
+exclude toolchain-dependent binary identity after verifying it. Both regular
+and sanitized worker campaigns must replay the complete observed evidence.
+Directory-fsync fault produces an explicit ambiguous-commit receipt, not
+a claim of durability. Physical mapping, provenance authentication, clinical
+claims and actual baseline trace equivalence remain unqualified.

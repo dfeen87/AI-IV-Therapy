@@ -1,0 +1,803 @@
+{
+  "capture": {
+    "cases": [
+      {
+        "case": "green / satisfied",
+        "classification": {
+          "outcome": "AGREEMENT",
+          "reason": "MATCHED_TRUTH_VALUES",
+          "reference_context_matched": true,
+          "reference_state": "REFERENCE_VALID",
+          "reference_truth": "SATISFIED",
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "754c84f7603dd5febc6a051fecd9e5ff0a4a9b5cbbd11f01d889792f7182f596"
+      },
+      {
+        "case": "green / violated",
+        "classification": {
+          "outcome": "DISAGREEMENT",
+          "reason": "CONFLICTING_TRUTH_VALUES",
+          "reference_context_matched": true,
+          "reference_state": "REFERENCE_VALID",
+          "reference_truth": "VIOLATED",
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "028835205d529e3e227675bb82650a3a70da3c44ea9817fe765053307d7afb37"
+      },
+      {
+        "case": "green / unknown",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "REFERENCE_UNKNOWN",
+          "reference_context_matched": true,
+          "reference_state": "REFERENCE_VALID",
+          "reference_truth": "UNKNOWN",
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "6f961bca1bb3f24124577b29cce5f9cb1e3a1a54a6f5d3b17959aa2e9118bd6d"
+      },
+      {
+        "case": "red / satisfied",
+        "classification": {
+          "outcome": "DISAGREEMENT",
+          "reason": "CONFLICTING_TRUTH_VALUES",
+          "reference_context_matched": true,
+          "reference_state": "REFERENCE_VALID",
+          "reference_truth": "SATISFIED",
+          "shadow_truth": "VIOLATED"
+        },
+        "engine_reason": "structural_no_common_constant_drive",
+        "failure": null,
+        "gate": "RED",
+        "normalized_event_sha256": "e49885aeb092acc8b544c91a1184a4063f80f594b7fd9043b7b27ef1ca64168a"
+      },
+      {
+        "case": "red / violated",
+        "classification": {
+          "outcome": "AGREEMENT",
+          "reason": "MATCHED_TRUTH_VALUES",
+          "reference_context_matched": true,
+          "reference_state": "REFERENCE_VALID",
+          "reference_truth": "VIOLATED",
+          "shadow_truth": "VIOLATED"
+        },
+        "engine_reason": "structural_no_common_constant_drive",
+        "failure": null,
+        "gate": "RED",
+        "normalized_event_sha256": "1466cc99ae973c784f485d0b438cc189ed91bfaa5d33cd2afccd45ceb0caa5c8"
+      },
+      {
+        "case": "red / unknown",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "REFERENCE_UNKNOWN",
+          "reference_context_matched": true,
+          "reference_state": "REFERENCE_VALID",
+          "reference_truth": "UNKNOWN",
+          "shadow_truth": "VIOLATED"
+        },
+        "engine_reason": "structural_no_common_constant_drive",
+        "failure": null,
+        "gate": "RED",
+        "normalized_event_sha256": "2a4c867a378dfe9c8ea469f809f7435a5f0fe37c883fc899704cc0cbe14cc866"
+      },
+      {
+        "case": "unknown / satisfied",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "SHADOW_UNKNOWN",
+          "reference_context_matched": true,
+          "reference_state": "REFERENCE_VALID",
+          "reference_truth": "SATISFIED",
+          "shadow_truth": null
+        },
+        "engine_reason": "arithmetic_domain_exceeded",
+        "failure": null,
+        "gate": "UNKNOWN",
+        "normalized_event_sha256": "6e69c8ff89c8a547bbe91f99c25b9c248faf66bf2f1bb7047185b2315c9e5a51"
+      },
+      {
+        "case": "unknown / violated",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "SHADOW_UNKNOWN",
+          "reference_context_matched": true,
+          "reference_state": "REFERENCE_VALID",
+          "reference_truth": "VIOLATED",
+          "shadow_truth": null
+        },
+        "engine_reason": "arithmetic_domain_exceeded",
+        "failure": null,
+        "gate": "UNKNOWN",
+        "normalized_event_sha256": "222c17478c153b7c5e3216dd1ddfd9952b73f0f204e57b9190cd82b605da3098"
+      },
+      {
+        "case": "unknown / unknown",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "SHADOW_UNKNOWN",
+          "reference_context_matched": true,
+          "reference_state": "REFERENCE_VALID",
+          "reference_truth": "UNKNOWN",
+          "shadow_truth": null
+        },
+        "engine_reason": "arithmetic_domain_exceeded",
+        "failure": null,
+        "gate": "UNKNOWN",
+        "normalized_event_sha256": "19af23e2aff680c7260af12e53789aba943d01b6e52fe8bed2c4cb1b5c2883c4"
+      },
+      {
+        "case": "candidate / satisfied",
+        "classification": {
+          "outcome": "DISAGREEMENT",
+          "reason": "CONFLICTING_TRUTH_VALUES",
+          "reference_context_matched": true,
+          "reference_state": "REFERENCE_VALID",
+          "reference_truth": "SATISFIED",
+          "shadow_truth": "VIOLATED"
+        },
+        "engine_reason": "candidate_counterexample",
+        "failure": null,
+        "gate": "RED",
+        "normalized_event_sha256": "967e95237eeb24c27d1989fa05a3ee6af81ac54dbd4de3ed9ec4837a820687f7"
+      },
+      {
+        "case": "candidate / violated",
+        "classification": {
+          "outcome": "AGREEMENT",
+          "reason": "MATCHED_TRUTH_VALUES",
+          "reference_context_matched": true,
+          "reference_state": "REFERENCE_VALID",
+          "reference_truth": "VIOLATED",
+          "shadow_truth": "VIOLATED"
+        },
+        "engine_reason": "candidate_counterexample",
+        "failure": null,
+        "gate": "RED",
+        "normalized_event_sha256": "fd7544bf65fea576b7b6d0d8827debb49d5cc6541e3c52e581f1c24874557162"
+      },
+      {
+        "case": "reference missing",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "REFERENCE_MISSING",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_MISSING",
+          "reference_truth": null,
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "adcc2c28412b040c0a78740f1071479ae53f9c5b798e2daefda0803c3f74c9a1"
+      },
+      {
+        "case": "reference unanchored",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "REFERENCE_UNANCHORED",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_UNANCHORED",
+          "reference_truth": null,
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "6e254e990d46f2dedefa8b579b903a25e2a0425b5973ccaf35550718ff87b400"
+      },
+      {
+        "case": "reference anchor malformed",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "REFERENCE_UNANCHORED",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_UNANCHORED",
+          "reference_truth": null,
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "e81e26117c198e2d83fb7ae159f7ca90b2aeea42de59e5a7b679533bed71fddb"
+      },
+      {
+        "case": "reference digest mismatch",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "REFERENCE_DIGEST_MISMATCH",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_DIGEST_MISMATCH",
+          "reference_truth": null,
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "0198a484d32b720c812225392f3724cfc33813065b91200397db4c5d8b367819"
+      },
+      {
+        "case": "reference malformed",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "REFERENCE_INVALID",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_INVALID",
+          "reference_truth": null,
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "330c8a6d46867b3359104644abd2897f929697dbbcadeb697ca077a92c5e68d9"
+      },
+      {
+        "case": "reference duplicate",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "REFERENCE_INVALID",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_INVALID",
+          "reference_truth": null,
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "6291aeab2c5f218855060829737fa4474a98be86bee3c1e6e3f0f131646cd3a8"
+      },
+      {
+        "case": "reference noncanonical",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "REFERENCE_INVALID",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_INVALID",
+          "reference_truth": null,
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "0b202f6f0e24bc40407f47c97d53721b048d257f24962ee0e5a8b1bdee2821c3"
+      },
+      {
+        "case": "reference unknown source kind",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "REFERENCE_INVALID",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_INVALID",
+          "reference_truth": null,
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "df5861c7c5949260644a5e622e12315333e4ab696f60a90954dd3845f72679de"
+      },
+      {
+        "case": "reference invalid truth",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "REFERENCE_INVALID",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_INVALID",
+          "reference_truth": null,
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "d32a16e48c5377a02ce2c4b08194e8d1c6048ec67620e52eb7a7fd2036c57572"
+      },
+      {
+        "case": "reference unknown field",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "REFERENCE_INVALID",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_INVALID",
+          "reference_truth": null,
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "4400f380426dd678830c3e7acdd42166bcbb5cd73f68159b2ea234e41090a330"
+      },
+      {
+        "case": "reference oversized",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "REFERENCE_INVALID",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_INVALID",
+          "reference_truth": null,
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "888b7b5659aa6b0ff30dd433605a755b608e5452b5a3f5edfafe65a7034d283f"
+      },
+      {
+        "case": "reference empty",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "REFERENCE_INVALID",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_INVALID",
+          "reference_truth": null,
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "8be15015ca5f3583c626f33f2adb5718e96800a2009f30570185879c0c451bb5"
+      },
+      {
+        "case": "reference stale snapshot_sha256",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "REFERENCE_CONTEXT_MISMATCH",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_VALID",
+          "reference_truth": null,
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "3bf1f425ce8fe101c53a6481b5be5ee8b6afbfafbf057bd17d1c8675779e0b3f"
+      },
+      {
+        "case": "reference stale request_sha256",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "REFERENCE_CONTEXT_MISMATCH",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_VALID",
+          "reference_truth": null,
+          "shadow_truth": "SATISFIED"
+        },
+        "engine_reason": "enclosed",
+        "failure": null,
+        "gate": "GREEN",
+        "normalized_event_sha256": "a7f53194389017a923aeb8166e3cbe37f04980a64f28ee193ff7808c584ecca5"
+      },
+      {
+        "case": "volume deliberately not comparable",
+        "classification": {
+          "outcome": "NOT_COMPARABLE",
+          "reason": "SHADOW_NOT_COMPARABLE",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_VALID",
+          "reference_truth": null,
+          "shadow_truth": null
+        },
+        "engine_reason": null,
+        "failure": null,
+        "gate": null,
+        "normalized_event_sha256": "353db7361b4e1a4edfc1e9833519ff142f91d8b0fe07365a889bd797de072986"
+      },
+      {
+        "case": "malformed snapshot",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "SHADOW_INELIGIBLE",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_MISSING",
+          "reference_truth": null,
+          "shadow_truth": null
+        },
+        "engine_reason": null,
+        "failure": null,
+        "gate": null,
+        "normalized_event_sha256": "e078e084282b277306ca47c89cdf0a80ef0f3f7f7e1b629fad277ee2b33bcaed"
+      },
+      {
+        "case": "oversized snapshot",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "SHADOW_INELIGIBLE",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_MISSING",
+          "reference_truth": null,
+          "shadow_truth": null
+        },
+        "engine_reason": null,
+        "failure": null,
+        "gate": null,
+        "normalized_event_sha256": "a80c67294b2c26583d6f4da412e4d2f9999a81328abef1af66dd8b9ae7f47d01"
+      },
+      {
+        "case": "unanchored snapshot",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "SHADOW_INELIGIBLE",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_MISSING",
+          "reference_truth": null,
+          "shadow_truth": null
+        },
+        "engine_reason": null,
+        "failure": null,
+        "gate": null,
+        "normalized_event_sha256": "50ded9d8017cbd46f623ffb042a3079ece183f0a078dae617975a099c60152e0"
+      },
+      {
+        "case": "wrong snapshot anchor",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "SHADOW_INELIGIBLE",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_MISSING",
+          "reference_truth": null,
+          "shadow_truth": null
+        },
+        "engine_reason": null,
+        "failure": null,
+        "gate": null,
+        "normalized_event_sha256": "cc476e9b627bd62b53d1076ca2c9bc61dd43758b6c24d039eddec6b6c9604084"
+      },
+      {
+        "case": "malformed request",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "SHADOW_INELIGIBLE",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_MISSING",
+          "reference_truth": null,
+          "shadow_truth": null
+        },
+        "engine_reason": null,
+        "failure": null,
+        "gate": null,
+        "normalized_event_sha256": "89a13af7c5646e629ac0c038bd1571ae61f819b5000462e9287c55a8cd767377"
+      },
+      {
+        "case": "oversized request",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "SHADOW_INELIGIBLE",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_MISSING",
+          "reference_truth": null,
+          "shadow_truth": null
+        },
+        "engine_reason": null,
+        "failure": null,
+        "gate": null,
+        "normalized_event_sha256": "b3c53aca07c5a173162efb29bb94c34f3e1b2c1d7bde3ac9eea098293297537b"
+      },
+      {
+        "case": "missing request",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "SHADOW_INELIGIBLE",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_MISSING",
+          "reference_truth": null,
+          "shadow_truth": null
+        },
+        "engine_reason": null,
+        "failure": null,
+        "gate": null,
+        "normalized_event_sha256": "c6fe2376083ba973deb8d31a8e7939f4a735b118e6a21a0c26b0e253538fefd3"
+      },
+      {
+        "case": "different valid context",
+        "classification": {
+          "outcome": "NOT_COMPARABLE",
+          "reason": "SHADOW_NOT_COMPARABLE",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_MISSING",
+          "reference_truth": null,
+          "shadow_truth": null
+        },
+        "engine_reason": null,
+        "failure": null,
+        "gate": null,
+        "normalized_event_sha256": "642ae74a8f9560c123f5f2e67fea7a268e38ac1ae174aacbc8d5ff78eb6a3bbd"
+      },
+      {
+        "case": "invalid observation",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "SHADOW_INELIGIBLE",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_MISSING",
+          "reference_truth": null,
+          "shadow_truth": null
+        },
+        "engine_reason": null,
+        "failure": null,
+        "gate": null,
+        "normalized_event_sha256": "29cb8391e047e2e65e2b3bd27953fe0043aab0dc31f4d34e5ec62df64f2813a9"
+      },
+      {
+        "case": "unsupported catalogue",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "SHADOW_INELIGIBLE",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_MISSING",
+          "reference_truth": null,
+          "shadow_truth": null
+        },
+        "engine_reason": null,
+        "failure": null,
+        "gate": null,
+        "normalized_event_sha256": "704ef0f83ad3ddd67968f86f7e5ba01cc370696f5f70a37975aae6b99080cccb"
+      },
+      {
+        "case": "unsupported kernel",
+        "classification": {
+          "outcome": "INCONCLUSIVE",
+          "reason": "SHADOW_INELIGIBLE",
+          "reference_context_matched": false,
+          "reference_state": "REFERENCE_MISSING",
+          "reference_truth": null,
+          "shadow_truth": null
+        },
+        "engine_reason": null,
+        "failure": null,
+        "gate": null,
+        "normalized_event_sha256": "b34aab35a80978b5ecbb4318f03423e35b1ad01c4589bb762a8e93ade8a1edda"
+      },
+      {
+        "case": "worker nonzero exit",
+        "classification": {
+          "outcome": "REPLAY_FAILED",
+          "reason": "SHADOW_EXECUTION_FAILED",
+          "reference_context_matched": true,
+          "reference_state": "REFERENCE_VALID",
+          "reference_truth": "SATISFIED",
+          "shadow_truth": null
+        },
+        "engine_reason": null,
+        "failure": "NONZERO_EXIT",
+        "gate": null,
+        "normalized_event_sha256": "4daf3513aa1cc0b4be4088bfca8ba3c971fbb45b3582bd0d86b3b7dc3548eb68"
+      },
+      {
+        "case": "worker identity mismatch",
+        "classification": {
+          "outcome": "REPLAY_FAILED",
+          "reason": "SHADOW_EXECUTION_FAILED",
+          "reference_context_matched": true,
+          "reference_state": "REFERENCE_VALID",
+          "reference_truth": "VIOLATED",
+          "shadow_truth": null
+        },
+        "engine_reason": null,
+        "failure": "WORKER_DIGEST_MISMATCH",
+        "gate": null,
+        "normalized_event_sha256": "316ffe9b3766b3cbb67d38285db29b7e2e748584b546d9c3cc0c6fe4b4486a16"
+      }
+    ],
+    "immutability_checks": 4,
+    "named_count": 39,
+    "outcome_counts": {
+      "AGREEMENT": 3,
+      "DISAGREEMENT": 3,
+      "INCONCLUSIVE": 29,
+      "NOT_COMPARABLE": 2,
+      "REPLAY_FAILED": 2
+    },
+    "truth_table_count": 9
+  },
+  "schema": "ai-iv.shadow.stage3.observed.v1",
+  "source_sha256": {
+    "contract.py": "8f34f7118a17563a00755670b4346834f24469b21419f9cca2c0ae4c51adc858",
+    "ledger.py": "b480d0a5731a38a216c16f30d3de4f3e80a28bfbe50622aba555ea6c52178d86",
+    "replay.py": "47d1e86df82493d67f7e48b9f878abdb0c55896c485afa4f0ab4acb5a394da8c",
+    "replay_worker.cpp": "045e0011c407833576e1ffefd8ab4e40d29612fa1dbf5716e054aab42840efe1",
+    "stage1_evidence.json": "2be931e8c44a094c66a864ac7fbc312d42ca57ad82cc81110ee5715c7dcbabad",
+    "stage2_evidence.json": "437fc92f4b450461562757af1960590085d20906d7b6a09dabd57102b4f43832",
+    "test_contract.py": "cb0467657145cd6cf88ce0fe221bd553b8d3102c5101b62d6b32a1a67c4a73f5",
+    "test_ledger.py": "8a5a4467c96297d448a0de439dd2fb64234187d9f723ea59383b0bdc6172e266",
+    "test_replay.py": "02d62185784811c7f3ce0cccf015b3c323f1cf06f9669ad18619a9141dd3c914"
+  },
+  "storage": {
+    "cases": [
+      {
+        "case": "empty anchored genesis",
+        "observed": "PASS"
+      },
+      {
+        "case": "reopen all independently hashed records",
+        "observed": "PASS"
+      },
+      {
+        "case": "stale genesis append",
+        "observed": "HEAD_MISMATCH"
+      },
+      {
+        "case": "missing trusted head",
+        "observed": "INVALID_HEAD"
+      },
+      {
+        "case": "missing file with nonempty expected head",
+        "observed": "HEAD_MISMATCH"
+      },
+      {
+        "case": "stale append preserves bytes",
+        "observed": "PASS"
+      },
+      {
+        "case": "partial record truncation",
+        "observed": "CORRUPT_LEDGER"
+      },
+      {
+        "case": "whole-record rollback",
+        "observed": "HEAD_MISMATCH"
+      },
+      {
+        "case": "record reorder",
+        "observed": "CORRUPT_LEDGER"
+      },
+      {
+        "case": "record duplication",
+        "observed": "CORRUPT_LEDGER"
+      },
+      {
+        "case": "extra blank line",
+        "observed": "CORRUPT_LEDGER"
+      },
+      {
+        "case": "noncanonical spacing",
+        "observed": "CORRUPT_LEDGER"
+      },
+      {
+        "case": "duplicate JSON key",
+        "observed": "CORRUPT_LEDGER"
+      },
+      {
+        "case": "tampered predecessor",
+        "observed": "CORRUPT_LEDGER"
+      },
+      {
+        "case": "oversized line",
+        "observed": "LIMIT_EXCEEDED"
+      },
+      {
+        "case": "oversized file",
+        "observed": "LIMIT_EXCEEDED"
+      },
+      {
+        "case": "fully recomputed history under old anchor",
+        "observed": "HEAD_MISMATCH"
+      },
+      {
+        "case": "rewritten chain structurally valid under different head",
+        "observed": "PASS"
+      },
+      {
+        "case": "forged classification",
+        "observed": "CORRUPT_LEDGER"
+      },
+      {
+        "case": "boolean as integer",
+        "observed": "CORRUPT_LEDGER"
+      },
+      {
+        "case": "forged reference truth",
+        "observed": "CORRUPT_LEDGER"
+      },
+      {
+        "case": "forged actual enclosure",
+        "observed": "CORRUPT_LEDGER"
+      },
+      {
+        "case": "forged request digest",
+        "observed": "CORRUPT_LEDGER"
+      },
+      {
+        "case": "forged worker identity",
+        "observed": "CORRUPT_LEDGER"
+      },
+      {
+        "case": "modified retained volume command",
+        "observed": "CORRUPT_LEDGER"
+      },
+      {
+        "case": "record count exact cap verifies",
+        "observed": "PASS"
+      },
+      {
+        "case": "append beyond record cap",
+        "observed": "LIMIT_EXCEEDED"
+      },
+      {
+        "case": "record cap leaves prior bytes intact",
+        "observed": "PASS"
+      },
+      {
+        "case": "competing lock",
+        "observed": "LOCK_BUSY"
+      },
+      {
+        "case": "locked append preserves old ledger",
+        "observed": "PASS"
+      },
+      {
+        "case": "refuse symlink ledger",
+        "observed": "STORAGE_FAILURE"
+      },
+      {
+        "case": "refuse nonregular ledger",
+        "observed": "STORAGE_FAILURE"
+      },
+      {
+        "case": "temp creation failure",
+        "observed": "STORAGE_FAILURE"
+      },
+      {
+        "case": "temp creation failure preserves prefix",
+        "observed": "PASS"
+      },
+      {
+        "case": "file fsync failure",
+        "observed": "STORAGE_FAILURE"
+      },
+      {
+        "case": "file fsync failure preserves prefix",
+        "observed": "PASS"
+      },
+      {
+        "case": "rename failure",
+        "observed": "STORAGE_FAILURE"
+      },
+      {
+        "case": "rename failure preserves prefix",
+        "observed": "PASS"
+      },
+      {
+        "case": "no orphan temp after injected pre-replace failure",
+        "observed": "PASS"
+      },
+      {
+        "case": "directory sync after replacement",
+        "observed": "COMMIT_UNCERTAIN"
+      },
+      {
+        "case": "candidate receipt matches independent hash",
+        "observed": "PASS"
+      },
+      {
+        "case": "uncertain commit content observed",
+        "observed": "PASS"
+      },
+      {
+        "case": "old anchor cannot silently retry uncertain append",
+        "observed": "HEAD_MISMATCH"
+      },
+      {
+        "case": "caller can retain original captured evidence",
+        "observed": "PASS"
+      },
+      {
+        "case": "stable actual byte chain matches independent oracle",
+        "observed": "PASS"
+      }
+    ],
+    "independent_chain_hash_matches": 39,
+    "observed_checks": 45,
+    "record_limit_verified": 256,
+    "records_appended_and_reopened": 39,
+    "stable_no_launch_file_sha256": "d301b8293fd1fb701e925a688371fe8f1273c8ab6a8d060e0886b29416443f77",
+    "stable_no_launch_head": "f34821e4679a5c77bdd21e48d2a1f73c23b59a77d9dade0f7c7d9d3abe07a3f2"
+  }
+}

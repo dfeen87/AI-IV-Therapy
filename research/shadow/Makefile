@@ -20,8 +20,12 @@ test: replay_worker
 	cmp stage1_evidence.json stage1_evidence.generated.json
 	$(PYTHON) -B test_replay.py --worker ./replay_worker > stage2_evidence.generated.json
 	cmp stage2_evidence.json stage2_evidence.generated.json
+	$(PYTHON) -B test_ledger.py --worker ./replay_worker > stage3_evidence.generated.json
+	cmp stage3_evidence.json stage3_evidence.generated.json
 sanitize: replay_worker_sanitized
 	$(PYTHON) -B test_replay.py --worker ./replay_worker_sanitized > stage2_evidence.sanitized.json
 	cmp stage2_evidence.json stage2_evidence.sanitized.json
+	$(PYTHON) -B test_ledger.py --worker ./replay_worker_sanitized > stage3_evidence.sanitized.json
+	cmp stage3_evidence.json stage3_evidence.sanitized.json
 clean:
-	rm -f replay_worker replay_worker_sanitized *.generated.json stage2_evidence.sanitized.json
+	rm -f replay_worker replay_worker_sanitized *.generated.json stage2_evidence.sanitized.json stage3_evidence.sanitized.json

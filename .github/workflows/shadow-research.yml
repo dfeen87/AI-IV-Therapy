@@ -49,7 +49,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Compile real worker and strictly replay Stage 1 and Stage 2
+      - name: Compile real worker and strictly replay Stages 1–3
         run: make -C research/shadow test CXX=g++
       - name: Repeat actual replay campaign with ASan and UBSan
         run: make -C research/shadow sanitize CXX=g++
@@ -82,3 +82,28 @@ jobs:
           path: |
             research/shadow/stage2_evidence.generated.json
             research/shadow/stage2_evidence.sanitized.json
+
+      - name: Emit observed Stage 3 summary
+        working-directory: research/shadow
+        run: |
+          python3 - <<'PY'
+          import json
+          from hashlib import sha256
+          with open("stage3_evidence.generated.json","rb") as f:
+              raw=f.read()
+          e=json.loads(raw)
+          capture=e["capture"]
+          storage=e["storage"]
+          print("STAGE3_SUMMARY="+json.dumps({
+              "stage3_evidence_sha256":sha256(raw).hexdigest(),
+              "source_sha256":e["source_sha256"],
+              "capture":{k:v for k,v in capture.items() if k!="cases"},
+              "storage":{k:v for k,v in storage.items() if k!="cases"},
+          },sort_keys=True))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-stage3-evidence
+          path: |
+            research/shadow/stage3_evidence.generated.json
+            research/shadow/stage3_evidence.sanitized.json
