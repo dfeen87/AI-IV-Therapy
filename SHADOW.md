@@ -135,3 +135,96 @@ JSON with the committed record. Hosted qualification must be observed
 separately. This is bounded software-contract evidence only; it does not
 establish full parser correctness, physical consistency, model evaluation,
 or runtime noninterference.
+
+## Stage 2 — Phase 3B: independent shadow replay engine
+
+**Design record, December 19, 2026.** Stage 1 is qualified at
+`e24c8d9aee3ccc54373194b837034f43f43ba053`; its hosted
+[push replay](https://github.com/dfeen87/AI-IV-Therapy/actions/runs/50509666317),
+[PR replay](https://github.com/dfeen87/AI-IV-Therapy/actions/runs/50509672319),
+[push repository CI](https://github.com/dfeen87/AI-IV-Therapy/actions/runs/50509666283)
+and [PR repository CI](https://github.com/dfeen87/AI-IV-Therapy/actions/runs/50509672338)
+all passed. Preserve its source, tests, evidence and acceptance criteria.
+
+### Authority and replay protocol
+
+Build a standalone C++17 exact-linear worker under `research/shadow/`,
+linking only the previously qualified identifiability verification engine.
+A Python standard-library replay adapter receives immutable Stage 1 snapshot
+and request bytes, an independently supplied snapshot anchor, and an
+operator-selected **local trusted research executable** plus its expected
+SHA-256. The executable is not chosen by a snapshot. Never spawn a worker
+before the existing Stage 1 gate returns `COMPARABLE`. A volume record,
+invalid/unsupported observation, wrong identity or different proposition
+remains not evaluated; do not map volume commands to mathematical drive.
+
+Derive the worker query from the verified snapshot (not untrusted request
+fields): exact signature, independent prior or none, abstract constant drive,
+and target interval. Use one bounded, versioned, newline-delimited ASCII
+request per separate process, with canonical rational strings and exact
+snapshot and request SHA-256 identifiers. The worker independently parses
+and bounds all fields and invokes only `audit_exact_linear`. No model
+selection, controller linkage, active probe, clinical interpretation, or
+command authority. The parent has no feedback channel to the baseline.
+
+The versioned bounded reply echoes both identities and carries the engine's
+actual gate, cause, scope, exact hidden enclosure, k21 interval, structural
+gain ratio, no-common-constant-drive flag, conditional-kernel flag and
+witness IDs. Never synthesize a GREEN/RED from process status. Validate reply
+shape, canonical nonnegative rationals, identity, supported gate/cause
+combinations, scope and internal evidence consistency; e.g. interval order,
+gain ratio, candidate enclosure, target relation, structural obstruction and
+endpoint witnesses. Reject unexpected fields/scopes (no AMBER in this
+exact-linear route). Preserve engine UNKNOWN as an evaluated mathematical
+outcome, distinct from failure to evaluate. Finite-catalogue and conditional
+kernel replay remain unsupported until separate contracts qualify them.
+
+### Isolation and failure semantics
+
+- Explicit eligibility, independent of mathematical outcome:
+  `NOT_EVALUATED` (contract not comparable or unknown), `EVALUATED`
+  (validated actual worker result, including engine UNKNOWN), or `FAILED`
+  (execution/protocol/identity error). Failure has no mathematical gate or
+  witness. No decision is sent to the baseline. Retain Stage 1 status/cause,
+  snapshot and matched request digest, verified worker digest if available,
+  and a stable replay failure reason. Return an immutable value record;
+  Stage 3 will implement a durable independent ledger.
+- Bound executable hashing, request bytes, stdout/stderr capture and
+  configured process deadline. Direct argv invocation, no shell,
+  nonblocking pipe supervision, kill/reap on deadline or output violation.
+  Missing/wrong binary anchor, launch errors, timeout, nonzero or signal
+  exit, unexpected diagnostics, malformed or stale reply, oversized output,
+  and I/O failures fail closed for research eligibility. The trusted binary
+  digest is integrity relative to its independently supplied anchor; it does
+  not attest build provenance, prevent filesystem replacement, or sandbox
+  a hostile executable. This POSIX offline supervisor is not a real-time
+  scheduling guarantee, hostile-code sandbox or full resource isolation proof.
+- No controller, runtime/API, existing engine, Stage 1 parser, or baseline
+  workflow changes. No patient inputs, real device/pump, actual treatment,
+  automatic probe, live observer or release.
+
+### Qualification plan
+
+Re-run Stage 1 strict evidence unchanged. Compile the production worker with
+strict warning flags and exercise the independent C++ entry boundary directly
+(malformed, overlong, noncanonical or out-of-range rationals, framing,
+identity, prior). Use independent exact Python Fraction calculations for
+the linear family endpoint oracle across a deterministic bounded grid;
+compare observed gates, causes, intervals, ratios and witnesses rather than
+merely testing case counts. Include zero drive, equality, restricted prior,
+both sorts of RED, and actual engine arithmetic-domain UNKNOWN.
+
+Exercise the adapter with invalid/incompatible Stage 1 records and prove the
+worker was not launched (a marker-writing test double), verify identity
+binding and immutable inputs/results, and inject launch/exit/signal/timeout,
+bounded stdout/stderr violations, unexpected diagnostics, malformed/stale
+responses and inconsistent evidence via test-only workers. Separate these
+fault fixtures from actual engine executions. Verify strict observed
+machine-readable evidence replay and build/run the actual worker with
+ASan/UBSan on the finite engine/protocol campaign. Retain source digests and
+explicit denominators; binary digest is environment-specific and must not
+be represented as a cross-toolchain reproducibility claim. Run dedicated
+hosted Stage 1/Stage 2 checks and unchanged repository CI; distinguish
+finite qualified replay from Stage 4 trace equivalence and failure
+isolation experiments. No merge, tag, release or deployment without author
+approval.
