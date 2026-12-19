@@ -15,6 +15,15 @@
 
 namespace ivsys {
 
+namespace {
+std::string qualified_number(double value, bool qualified, int precision) {
+    if (!qualified || !std::isfinite(value)) return "null";
+    std::ostringstream out;
+    out << std::fixed << std::setprecision(precision) << value;
+    return out.str();
+}
+}
+
 RestApiServer::RestApiServer(int port, const std::string& bind_address)
     : port_(port), bind_address_(bind_address), server_socket_(-1), running_(false) {
     
@@ -231,12 +240,13 @@ std::string RestApiServer::handle_telemetry() {
     json << std::fixed << std::setprecision(2);
     json << "{"
          << "\"timestamp\":\"" << current_telemetry_.timestamp << "\","
-         << "\"hydration_pct\":" << current_telemetry_.hydration_pct << ","
-         << "\"heart_rate_bpm\":" << current_telemetry_.heart_rate_bpm << ","
-         << "\"temp_celsius\":" << current_telemetry_.temp_celsius << ","
-         << "\"spo2_pct\":" << current_telemetry_.spo2_pct << ","
-         << "\"lactate_mmol\":" << current_telemetry_.lactate_mmol << ","
-         << "\"cardiac_output_L_min\":" << current_telemetry_.cardiac_output_L_min
+         << "\"input_valid\":" << (current_telemetry_.input_valid ? "true" : "false") << ","
+         << "\"hydration_pct\":" << qualified_number(current_telemetry_.hydration_pct, current_telemetry_.input_valid, 2) << ","
+         << "\"heart_rate_bpm\":" << qualified_number(current_telemetry_.heart_rate_bpm, current_telemetry_.input_valid, 2) << ","
+         << "\"temp_celsius\":" << qualified_number(current_telemetry_.temp_celsius, current_telemetry_.input_valid, 2) << ","
+         << "\"spo2_pct\":" << qualified_number(current_telemetry_.spo2_pct, current_telemetry_.input_valid, 2) << ","
+         << "\"lactate_mmol\":" << qualified_number(current_telemetry_.lactate_mmol, current_telemetry_.input_valid, 2) << ","
+         << "\"cardiac_output_L_min\":" << qualified_number(current_telemetry_.cardiac_output_L_min, current_telemetry_.input_valid, 2)
          << "}";
     
     return json.str();
@@ -254,12 +264,13 @@ std::string RestApiServer::handle_telemetry_history() {
         const auto& t = telemetry_history_[i];
         json << "{"
              << "\"timestamp\":\"" << t.timestamp << "\","
-             << "\"hydration_pct\":" << t.hydration_pct << ","
-             << "\"heart_rate_bpm\":" << t.heart_rate_bpm << ","
-             << "\"temp_celsius\":" << t.temp_celsius << ","
-             << "\"spo2_pct\":" << t.spo2_pct << ","
-             << "\"lactate_mmol\":" << t.lactate_mmol << ","
-             << "\"cardiac_output_L_min\":" << t.cardiac_output_L_min
+             << "\"input_valid\":" << (t.input_valid ? "true" : "false") << ","
+             << "\"hydration_pct\":" << qualified_number(t.hydration_pct, t.input_valid, 2) << ","
+             << "\"heart_rate_bpm\":" << qualified_number(t.heart_rate_bpm, t.input_valid, 2) << ","
+             << "\"temp_celsius\":" << qualified_number(t.temp_celsius, t.input_valid, 2) << ","
+             << "\"spo2_pct\":" << qualified_number(t.spo2_pct, t.input_valid, 2) << ","
+             << "\"lactate_mmol\":" << qualified_number(t.lactate_mmol, t.input_valid, 2) << ","
+             << "\"cardiac_output_L_min\":" << qualified_number(t.cardiac_output_L_min, t.input_valid, 2)
              << "}";
     }
     
@@ -287,11 +298,13 @@ std::string RestApiServer::handle_state() {
     std::ostringstream json;
     json << std::fixed << std::setprecision(3);
     json << "{"
-         << "\"hydration_pct\":" << current_state_.hydration_pct << ","
-         << "\"energy_T\":" << current_state_.energy_T << ","
-         << "\"metabolic_load\":" << current_state_.metabolic_load << ","
-         << "\"cardiac_reserve\":" << current_state_.cardiac_reserve << ","
-         << "\"risk_score\":" << current_state_.risk_score
+         << "\"input_valid\":" << (current_state_.input_valid ? "true" : "false") << ","
+         << "\"energy_proxy_source\":\"" << energy_proxy_source_name(current_state_.energy_proxy_source) << "\","
+         << "\"hydration_pct\":" << qualified_number(current_state_.hydration_pct, current_state_.input_valid, 3) << ","
+         << "\"energy_T\":" << qualified_number(current_state_.energy_T, current_state_.input_valid, 3) << ","
+         << "\"metabolic_load\":" << qualified_number(current_state_.metabolic_load, current_state_.input_valid, 3) << ","
+         << "\"cardiac_reserve\":" << qualified_number(current_state_.cardiac_reserve, current_state_.input_valid, 3) << ","
+         << "\"risk_score\":" << qualified_number(current_state_.risk_score, current_state_.input_valid, 3)
          << "}";
     
     return json.str();
@@ -346,6 +359,7 @@ void RestApiServer::update_telemetry(const ivsys::Telemetry& telemetry) {
     snapshot.lactate_mmol = telemetry.lactate_mmol;
     snapshot.cardiac_output_L_min = telemetry.cardiac_output_L_min;
     snapshot.timestamp = get_current_timestamp();
+    snapshot.input_valid = valid_simulation_telemetry(telemetry);
     
     current_telemetry_ = snapshot;
     
@@ -364,6 +378,8 @@ void RestApiServer::update_patient_state(const ivsys::PatientState& state) {
     current_state_.metabolic_load = state.metabolic_load;
     current_state_.cardiac_reserve = state.cardiac_reserve;
     current_state_.risk_score = state.risk_score;
+    current_state_.input_valid = state.input_valid;
+    current_state_.energy_proxy_source = state.energy_proxy_source;
 }
 
 void RestApiServer::update_control_output(double infusion_rate, const std::string& rationale) {

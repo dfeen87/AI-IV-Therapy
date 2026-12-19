@@ -13,9 +13,10 @@ TreatmentFlow dose_route(const PatientState& raw_state) {
     TreatmentFlow flow(raw_state);
 
     // Baseline validation routing
-    if (flow.state.hydration_pct < 0.0 || flow.state.hydration_pct > 100.0) {
+    if (!std::isfinite(flow.state.hydration_pct) ||
+        flow.state.hydration_pct < 0.0 || flow.state.hydration_pct > 100.0) {
         flow.is_valid = false;
-        flow.state.hydration_pct = Utils::clamp(flow.state.hydration_pct, 0.0, 100.0);
+        flow.state.input_valid = false;
     }
 
     return flow;
@@ -23,6 +24,7 @@ TreatmentFlow dose_route(const PatientState& raw_state) {
 
 TreatmentFlow reject_noise(const TreatmentFlow& flow) {
     TreatmentFlow clean_flow = flow;
+    if (!clean_flow.state.input_valid) return clean_flow;
 
     // If uncertainty is too high (confidence too low), suppress the state
     if (clean_flow.state.uncertainty > 0.8) {
@@ -42,6 +44,9 @@ TreatmentFlow reject_noise(const TreatmentFlow& flow) {
 
 PatientState fallback_floor(const TreatmentFlow& flow) {
     PatientState safe_state = flow.state;
+    // Source invalidity is distinct from heuristic noise/fallback routing.
+    // Never promote an invalid source merely by manipulating numeric values.
+    if (!safe_state.input_valid) return safe_state;
 
     // Enforce the fallback floor: if the flow is invalid or highly unstable,
     // force physiological variables to a conservative baseline

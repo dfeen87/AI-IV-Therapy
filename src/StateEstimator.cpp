@@ -3,6 +3,7 @@
 
 #include "StateEstimator.hpp"
 #include "Utils.hpp"
+#include "config_defaults.hpp"
 #include <cmath>
 #include <algorithm>
 
@@ -25,6 +26,31 @@ static void init_neural_estimator() {
 #endif
 
 namespace ivsys {
+
+namespace {
+bool valid_estimator_inputs(const Telemetry& m, const PatientProfile& p, double prior_rate) {
+    const auto& e = p.energy_params;
+    const auto nonnegative = [](double x) { return std::isfinite(x) && x >= 0; };
+    const auto unit = [&](double x) { return nonnegative(x) && x <= 1; };
+    return valid_simulation_telemetry(m) && nonnegative(prior_rate) &&
+           std::isfinite(p.weight_kg) && p.weight_kg > 0 &&
+           nonnegative(p.age_years) && nonnegative(p.baseline_hr_bpm) &&
+           nonnegative(p.max_safe_infusion_rate) && unit(p.current_tissue_perfusion) &&
+           nonnegative(e.P_baseline) && nonnegative(e.P_iv_supplement) &&
+           nonnegative(e.P_energy_cells) && nonnegative(e.I_sp_standard) &&
+           unit(e.eta_ischemic) && unit(e.eta_muscle) && unit(e.eta_brain_heart) &&
+           e.eta_ischemic <= e.eta_brain_heart &&
+           nonnegative(e.v_optimal_cm_s) && std::isfinite(e.sigma_velocity) && e.sigma_velocity > 0;
+}
+bool finite_derived_state(const PatientState& s) {
+    return std::isfinite(s.hydration_pct) && std::isfinite(s.heart_rate_bpm) &&
+           std::isfinite(s.coherence_sigma) && std::isfinite(s.energy_T) &&
+           std::isfinite(s.energy_T_absolute) && std::isfinite(s.metabolic_load) &&
+           std::isfinite(s.cardiac_reserve) && std::isfinite(s.risk_score) &&
+           std::isfinite(s.estimated_flow_velocity_cm_s) && std::isfinite(s.flow_efficiency) &&
+           std::isfinite(s.uncertainty);
+}
+}
 
 double StateEstimator::calculate_coherence(const Telemetry& m) {
     double base_coherence = m.signal_quality;
@@ -166,25 +192,47 @@ double StateEstimator::calculate_risk_score(const Telemetry& m, double energy_T)
 PatientState StateEstimator::estimate(const Telemetry& m, const PatientProfile& profile,
                      double current_infusion_rate) {
     PatientState state;
+    const auto reject = [&]() {
+        // Invalid observations must not enter history or leave an apparently
+        // fresh forecast based on measurements before a missing sample.
+        history.clear();
+        telemetry_history.clear();
+        PatientState invalid;
+        invalid.uncertainty = 1.0;
+        return invalid;
+    };
+    if (!valid_estimator_inputs(m, profile, current_infusion_rate)) {
+        return reject();
+    }
 
     state.hydration_pct = Utils::clamp(m.hydration_pct, 0.0, 100.0);
     state.heart_rate_bpm = std::max(0.0, m.heart_rate_bpm);
     state.coherence_sigma = calculate_coherence(m);
 
-#ifdef ENABLE_NEURAL_ESTIMATOR
-    init_neural_estimator();
-    if (g_neural_estimator.is_loaded()) {
-        state.energy_T = static_cast<double>(g_neural_estimator.predict(
-            static_cast<float>(m.hydration_pct  / 100.0),
-            static_cast<float>(m.heart_rate_bpm / 200.0),
-            static_cast<float>(m.spo2_pct       / 100.0),
-            static_cast<float>(m.lactate_mmol   /  20.0),
-            static_cast<float>(m.fatigue_idx)));
-    } else {
-        state.energy_T = calculate_energy_proxy(m);
-    }
-#else
+    // The full rule is the reference throughout the declared input domain.
+    // A five-feature surrogate is eligible only in its restricted scope.
     state.energy_T = calculate_energy_proxy(m);
+    state.energy_proxy_source = EnergyProxySource::RuleBased;
+#ifdef ENABLE_NEURAL_ESTIMATOR
+    if (neural_proxy_in_domain(m)) {
+        init_neural_estimator();
+        if (g_neural_estimator.is_loaded()) {
+            try {
+                const double candidate = g_neural_estimator.predict(
+                    static_cast<float>(m.hydration_pct  / 100.0),
+                    static_cast<float>(m.heart_rate_bpm / 200.0),
+                    static_cast<float>(m.spo2_pct       / 100.0),
+                    static_cast<float>(m.lactate_mmol   /  20.0),
+                    static_cast<float>(m.fatigue_idx));
+                if (std::isfinite(candidate) && candidate >= 0.0 && candidate <= 1.0) {
+                    state.energy_T = candidate;
+                    state.energy_proxy_source = EnergyProxySource::NeuralRestricted;
+                }
+            } catch (const std::exception&) {
+                // No neural prediction is qualified on failure.
+            }
+        }
+    }
 #endif
 
     state.energy_T_absolute = calculate_energy_transfer_absolute(
@@ -204,6 +252,10 @@ PatientState StateEstimator::estimate(const Telemetry& m, const PatientProfile& 
 
     state.uncertainty = 1.0 - (state.coherence_sigma * (1.0 - 0.3*state.metabolic_load));
 
+    if (!finite_derived_state(state)) {
+        return reject();
+    }
+    state.input_valid = true;
     history.push_back(state);
     telemetry_history.push_back(m);
     if (history.size() > MAX_HISTORY) {
@@ -220,18 +272,38 @@ std::optional<PatientState> StateEstimator::predict_forward(int minutes_ahead) {
     PatientState predicted = history.back();
 
     size_t history_idx = history.size() - 5;
-    constexpr double intervals = 4.0; // Five samples contain four intervals.
-    double hydration_trend = (history.back().hydration_pct -
-                             history[history_idx].hydration_pct) / intervals;
-    double energy_trend = (history.back().energy_T -
-                          history[history_idx].energy_T) / intervals;
+    // Use the actual monotonic observation interval, in minutes. Reject
+    // duplicate, out-of-order, or unrepresentable timestamps rather than
+    // manufacturing a forecast from an undefined time base.
+    for (size_t i = history_idx + 1; i < telemetry_history.size(); ++i) {
+        if (telemetry_history[i].timestamp <= telemetry_history[i - 1].timestamp ||
+            history[i].energy_proxy_source != history[i - 1].energy_proxy_source) {
+            return std::nullopt;
+        }
+    }
+    // Convert epochs before subtracting to avoid overflowing a signed clock
+    // duration for extreme input timestamps.
+    using Minutes = std::chrono::duration<long double, std::ratio<60>>;
+    const double elapsed_minutes = static_cast<double>(
+        Minutes(telemetry_history.back().timestamp.time_since_epoch()).count() -
+        Minutes(telemetry_history[history_idx].timestamp.time_since_epoch()).count());
+    if (!std::isfinite(elapsed_minutes) || elapsed_minutes <= 0.0) {
+        return std::nullopt;
+    }
+    const double hydration_trend = (history.back().hydration_pct -
+                                    history[history_idx].hydration_pct) / elapsed_minutes;
+    const double energy_trend = (history.back().energy_T -
+                                 history[history_idx].energy_T) / elapsed_minutes;
+    if (!std::isfinite(hydration_trend) || !std::isfinite(energy_trend)) {
+        return std::nullopt;
+    }
 
     predicted.hydration_pct += hydration_trend * minutes_ahead;
     predicted.energy_T += energy_trend * minutes_ahead;
     predicted.hydration_pct = Utils::clamp(predicted.hydration_pct, 0.0, 100.0);
     predicted.energy_T = Utils::clamp(predicted.energy_T, 0.0, 1.0);
 
-    predicted.uncertainty = std::min(1.0, predicted.uncertainty + 0.05 * minutes_ahead);
+    predicted.uncertainty = std::min(1.0, predicted.uncertainty + config::UNCERTAINTY_GROWTH_PER_MIN * minutes_ahead);
 
     return predicted;
 }

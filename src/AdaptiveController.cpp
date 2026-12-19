@@ -6,6 +6,8 @@
 #include "config_defaults.hpp"
 #include <sstream>
 #include <iomanip>
+#include <algorithm>
+#include <cmath>
 
 namespace ivsys {
 
@@ -52,6 +54,7 @@ std::string AdaptiveController::generate_rationale(const PatientState& state, do
     oss << "σ=" << state.coherence_sigma << " ";
     oss << "v=" << state.estimated_flow_velocity_cm_s << "cm/s ";
     oss << "G(v)=" << state.flow_efficiency << " ";
+    oss << "E_src=" << energy_proxy_source_name(state.energy_proxy_source) << " ";
     oss << "u=" << rate << "ml/min";
     if (safety_limited) oss << " [SAFETY_LIM]";
     if (predictive_boost) oss << " [PRED_BOOST]";
@@ -65,12 +68,20 @@ ControlOutput AdaptiveController::decide(const PatientState& state, SafetyMonito
                     StateEstimator& estimator, double dt_minutes) {
     ControlOutput output;
     bool predictive_boost = false;
+    if (!state.input_valid) {
+        const auto check = safety.evaluate(0.0, state, dt_minutes);
+        output.safety_override = true;
+        output.warning_flags = check.warnings;
+        output.rationale = "Unqualified simulation input; estimate unavailable";
+        last_command = output.infusion_ml_per_min;
+        return output;
+    }
 
     // Step 1: Calculate desired rate
     double desired_rate = calculate_base_rate(state);
 
     // Step 2: Predictive control
-    auto predicted = estimator.predict_forward(10);
+    auto predicted = estimator.predict_forward(config::PREDICTION_HORIZON_MIN);
     if (predicted.has_value() && predicted->hydration_pct < config::PREDICTIVE_HYDRATION_THRESHOLD) {
         desired_rate *= config::PREDICTIVE_BOOST_MULTIPLIER;
         predictive_boost = true;
@@ -80,21 +91,21 @@ ControlOutput AdaptiveController::decide(const PatientState& state, SafetyMonito
     desired_rate = apply_coherence_modulation(desired_rate, state);
     desired_rate = apply_cardiac_limiting(desired_rate, state);
 
-    // Step 4: Clamp to physiological bounds
-    desired_rate = Utils::clamp(desired_rate, 0.1, profile.max_safe_infusion_rate);
-
-    // Step 5: Safety evaluation
-    auto safety_check = safety.evaluate(desired_rate, state, dt_minutes);
-
-    bool safety_limited = false;
-    if (desired_rate > safety_check.max_allowed_rate) {
-        desired_rate = safety_check.max_allowed_rate;
-        safety_limited = true;
+    // Step 4: A nominal simulation target, not a mandatory minimum.
+    // The independent monitor enforces the actual interval and hard caps.
+    if (std::isfinite(desired_rate)) {
+        desired_rate = std::max(config::MIN_INFUSION_RATE_ML_MIN, desired_rate);
     }
 
-    // Step 6: Final output
+    // Step 5: Use the approved result (both lower and upper limits).
+    const auto safety_check = safety.evaluate(desired_rate, state, dt_minutes);
+    const bool safety_limited = !safety_check.passed;
+    desired_rate = safety_check.approved_rate;
+
+    // Step 6: Final simulation output. Confidence is a heuristic only.
     output.infusion_ml_per_min = desired_rate;
-    output.confidence = 1.0 - state.uncertainty;
+    output.confidence = safety_check.input_valid && std::isfinite(state.uncertainty)
+        ? std::clamp(1.0 - state.uncertainty, 0.0, 1.0) : 0.0;
     output.rationale = generate_rationale(state, desired_rate, safety_limited, predictive_boost);
     output.safety_override = !safety_check.passed;
     output.warning_flags = safety_check.warnings;

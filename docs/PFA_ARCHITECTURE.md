@@ -1,31 +1,33 @@
 # Precision-Flow Architecture (PFA)
 
 ## Conceptual Overview
-The Precision-Flow Architecture (PFA) marries deterministic, constraint-based validation with adaptive, biological-inspired dosing logic. It establishes a "machine-grade spine" that rigorously filters physiological signals before they reach the higher-level "circulatory system" of AI-IV-Therapy.
+The Precision-Flow Architecture (PFA) marries deterministic, constraint-based validation with adaptive, biological-inspired dosing logic. It establishes a "machine-grade spine" that applies specified heuristics to synthetic signals before they reach the higher-level "circulatory system" of AI-IV-Therapy.
 
 ### Inspiration: CuraFrame
 PFA draws direct conceptual inspiration from **CuraFrame**, a scientific reasoning framework designed for safety-first therapeutic candidate evaluation. Where CuraFrame acts as a falsification engine to enforce pharmacokinetic (PK) and pharmacodynamic (PD) constraints off-line, PFA operates in real-time, enforcing constraints dynamically against incoming telemetry data.
 
 The core tenets adapted from CuraFrame include:
-1. **Safety before speed**: Hard constraints prevent unsafe conditions regardless of adaptive intent.
-2. **Deterministic reasoning**: Every state transformation is entirely reproducible and auditable.
-3. **Explicit constraints**: Noise and out-of-bounds telemetry are surgically rejected.
-4. **No "surprise" behavior**: The adaptive controller operates solely on validated, clean data.
+1. **Safety before speed**: Configured software constraints are distinct from adaptive demand; this does not establish physiological safety.
+2. **Deterministic reasoning**: The transformations are deterministic given identical inputs and configuration.
+3. **Explicit constraints**: Selected out-of-range and high-uncertainty states are flagged or transformed.
+4. **No "surprise" behavior**: The controller receives the transformed single-state estimate; the transformation is not a model-identifiability test.
 
 ## Architecture
 
 The PFA consists of three primary conceptual layers:
 
 1. **Install-Bridge (Sensory Ingestion):**
-   Acquires raw telemetry and generates the initial `PatientState`.
+   Validates raw telemetry before clamping or deriving scores. Invalid source
+   observations yield an unqualified `PatientState`; fallback transforms cannot
+   promote that validity or restore an invalid prediction window.
 2. **Precision Spine (The Spine):**
-   A strict, deterministic routing and validation layer. It guarantees that all states passed up the chain are physiologically viable and structurally sound.
+   A deterministic routing layer with selected range and uncertainty checks. No physiological viability or structural identifiability guarantee is established.
 3. **Adaptive Controller (The Circulatory System):**
-   The flow-based treatment engine that modulates dosing based on the validated, clean state.
+   The simulated demand calculation based on a transformed estimate; modeled command caps are applied separately.
 
 ### The Precision Spine Module
 
-The `precision_spine` module acts as the gatekeeper. All incoming `PatientState` flows must pass through this module before reaching the `AdaptiveController`.
+The `precision_spine` module acts as the gatekeeper. The default demo routes its estimated state through this module before calling the controller; direct unit-test/extension calls may not do so.
 
 #### Key Primitives
 
@@ -34,9 +36,9 @@ The `precision_spine` module acts as the gatekeeper. All incoming `PatientState`
 * **`dose_route()`**:
   Deterministically routes treatment signals, performing baseline validation on constraints like hydration bounds.
 * **`reject_noise()`**:
-  Suppresses low-confidence fluctuations and filters out impossible physiological states (noise artifacts).
+  Flags high uncertainty or selected out-of-range values and adjusts selected scores. This is not comprehensive sensor validation.
 * **`fallback_floor()`**:
-  Enforces stability under noisy conditions. If a flow is invalid or highly unstable, it forces physiological variables to a conservative baseline, preventing panic cascades.
+  Applies configured score floors/caps for flagged or low-coherence states. It returns a single transformed estimate, without certifying the true hidden state or closed-loop stability.
 * **`align_buffer()`**:
   Guarantees 64-byte alignment for buffers of `TreatmentFlow` objects, ensuring memory predictability and strict alignment for all deterministic flows.
 
@@ -55,18 +57,20 @@ The `precision_spine` module acts as the gatekeeper. All incoming `PatientState`
                                 precision_spine::fallback_floor()
                                               |
                                               v
-                                 [ Validated PatientState ]
+                                 [ Transformed PatientState ]
                                               |
                                               v
                                   AdaptiveController::decide()
                                               |
                                               v
-                                      [ ControlOutput ]
+                                      [ ControlOutput via SafetyMonitor ]
 ```
 
-## Benefits
-* **No brittle edges**: Explicit bounds checking prevents edge-case crashes.
-* **No panic cascades**: The `fallback_floor` ensures the adaptive controller never receives wild, unstable input that could lead to drastic over-corrections.
-* **No allocator surprises**: Memory allocation relies on predictable, stack-friendly or pre-allocated aligned arrays.
-* **Predictable fallback behavior**: When signals degrade, the system naturally degrades to a safe, conservative state.
-* **Surgical routing**: Constraints are applied precisely, allowing the adaptive layer to focus purely on therapeutic optimization.
+## Design boundary
+
+The 64-byte alignment is a memory-layout property, not evidence of numerical
+correctness or clinical safety. Range checks, coherence modifiers, and fallback
+scores are heuristic and can change estimates without resolving the actual
+underlying state. A fallback flag is not a physiological certificate. The
+SafetyMonitor separately evaluates the simulated command under configured
+interval and accounting constraints; see [validation scope](VALIDATION.md).

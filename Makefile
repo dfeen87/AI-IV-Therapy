@@ -42,11 +42,11 @@ test_safety_monitor: tests/test_safety_monitor.cpp $(TEST_OBJS)
 test_state_estimator: tests/test_state_estimator.cpp $(TEST_OBJS)
 	$(CXX) $(CXXFLAGS) $(INCLUDES) -o test_state_estimator tests/test_state_estimator.cpp $(TEST_OBJS)
 
-test_neural_estimator: tests/test_neural_estimator.cpp $(TEST_OBJS)
+test_neural_estimator: tests/test_neural_estimator.cpp $(TEST_SRCS)
 	$(CXX) $(CXXFLAGS) $(INCLUDES) $(NEURAL_INCLUDES) \
 	    -DENABLE_NEURAL_ESTIMATOR \
 	    -DNEURAL_MODEL_PATH='"$(NEURAL_MODEL_PATH)"' \
-	    -o test_neural_estimator tests/test_neural_estimator.cpp $(TEST_OBJS)
+	    -o test_neural_estimator tests/test_neural_estimator.cpp $(TEST_SRCS)
 
 test: test_safety_monitor test_state_estimator
 	./test_safety_monitor

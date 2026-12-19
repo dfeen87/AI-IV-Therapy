@@ -2,26 +2,26 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 ![Language: C++17](https://img.shields.io/badge/C%2B%2B-17-blue.svg)
-![Status: Pre-Clinical](https://img.shields.io/badge/Status-Pre--Clinical-orange.svg)
+![Status: Simulation research](https://img.shields.io/badge/Status-Simulation%20Research-orange.svg)
 ![Version](https://img.shields.io/badge/version-v5.1.0-blueviolet)
 
 **Primary Language:** C++17  
 **Supplementary Reference:** HTML / JavaScript (conceptual parity)  
-**Current Status:** v5.1.0 — Stable Pre-Clinical Research System
+**Release baseline:** v5.1.0 — Simulation-only research reference (unreleased correctness changes are tracked in the changelog).
 
 ---
 
 ## Precision-Flow Architecture (PFA)
 
-The system is built on the **Precision-Flow Architecture (PFA)**, which uses a strict, deterministic, 64-byte aligned "spine" to validate all incoming signals before they reach the adaptive dosing logic. Inspired by the safety-first constraint-driven philosophy of CuraFrame, this ensures safe, predictable fallback behavior and the rejection of chaotic noise.
+The system uses the **Precision-Flow Architecture (PFA)**, a 64-byte aligned routing structure with selected range checks, confidence heuristics, and fallback transformations before the simulated controller. Inspired by CuraFrame, this is an experimental signal-handling design, not a certificate of physiological viability or hidden-state observability.
 
 For full details, see [docs/PFA_ARCHITECTURE.md](docs/PFA_ARCHITECTURE.md).
 
 ## Overview
 
-This repository contains a **production-grade, pre-clinical reference implementation** of an **AI-optimized, closed-loop intravenous (IV) therapy control system**.
+This repository contains a **simulation-only research prototype** of an **AI-optimized, closed-loop intravenous (IV) therapy control system**.
 
-AI-IV demonstrates how **real-time physiological telemetry**, **predictive state modeling**, **deterministic control**, and **layered safety constraints** can be composed into a **fully auditable, safety-first control architecture** suitable for:
+AI-IV demonstrates how **synthetic telemetry**, **predictive state modeling**, **deterministic control**, and **configured constraints** may be composed into an inspectable software research architecture for:
 
 - Critical care research
 - Space and extreme-environment medicine
@@ -29,7 +29,7 @@ AI-IV demonstrates how **real-time physiological telemetry**, **predictive state
 - Future regulated medical device development
 
 > **Important:**  
-> This software is **not a clinical device**. It is intended for **research, simulation, and pre-clinical development**, and is released under the **MIT License**.
+> This software is **not a clinical device**, is not clinically validated, and has no implemented pump actuation interface. Its parameters and commands are illustrative simulation quantities, not treatment recommendations. Do not use it to guide or automate patient care. It is released under the **MIT License**.
 
 ---
 
@@ -38,7 +38,7 @@ AI-IV demonstrates how **real-time physiological telemetry**, **predictive state
 AI-IV is built around four non-negotiable principles:
 
 1. **Determinism First**  
-   Control logic must remain predictable, bounded, and timing-safe.
+   Control logic is designed for reproducibility from the same complete history; real-time deadlines have not been qualified.
 
 2. **Safety Is Structural**  
    Safety constraints are embedded into the control architecture—not bolted on.
@@ -47,20 +47,17 @@ AI-IV is built around four non-negotiable principles:
    Monitoring, alerts, and instrumentation must never influence control decisions.
 
 4. **Auditability by Construction**  
-   Every decision, constraint, and fallback is explainable and logged.
+   The design records simulated decisions and selected constraints; the logs are not a formal safety certificate.
 
 ---
 
 ## Problem Statement
 
-Traditional IV therapy relies on **static infusion protocols** that fail to adapt to rapidly changing patient physiology.
-
-In high-risk or resource-limited environments, this can lead to:
-
-- Fluid overload or under-resuscitation  
-- Delayed recognition of physiological deterioration  
-- Inefficient cellular energy (ATP) recovery  
-- Increased risk of preventable complications  
+The research question is how an adaptive control architecture might represent evolving
+synthetic physiological measurements, make model-dependent predictions, and apply
+explicit software constraints. It does not establish that conventional therapy is
+inadequate, that these proxy variables describe a particular patient, or that the
+simulated controller improves clinical outcomes.
 
 ---
 
@@ -68,10 +65,10 @@ In high-risk or resource-limited environments, this can lead to:
 
 AI-IV implements an **adaptive, closed-loop IV control framework** that:
 
-- Continuously estimates patient state from multimodal telemetry
+- Estimates a single synthetic state from simulated multimodal telemetry
 - Predicts near-term physiological trajectories
-- Dynamically adjusts infusion rates within strict safety envelopes
-- Optimizes metabolic recovery and cellular energy transfer
+- Evaluates simulated fluid-volume commands against configured rate, slew and accounting constraints
+- Evaluates heuristic metabolic and energy-transfer proxies (not validated clinical endpoints)
 - Separates control logic from visualization, logging, and alerting
 
 ---
@@ -90,18 +87,20 @@ AI-IV implements an **adaptive, closed-loop IV control framework** that:
 
 ### 2. Predictive Control
 
-- Forward state prediction with bounded extrapolation
-- Rolling-window trend analysis
-- Early intervention before threshold violations occur
+- Forward state prediction from a five-observation window using elapsed monotonic minutes
+- Rejection of duplicate or non-increasing timestamps and mixed proxy-source forecast windows; no predictive boost when a forecast is unavailable
+- Raw synthetic telemetry is validated before any numerical clamping; invalid inputs remain unqualified, clear prediction history and cannot authorize a positive simulation output
+- Clamped extrapolation of selected proxy variables, not certified physiological trajectories
 
 ---
 
 ### 3. Multi-Layer Safety System
 
-- Hard infusion bounds (e.g. 0.1–1.5 ml/min)
-- Cardiac reserve-based throttling
-- Rate-of-change limiting to prevent oscillation
-- Emergency fallback logic with minimum safe infusion guarantees
+- Configured nonnegative simulation output and an upper rate ceiling; nominal minimum is a demand preference only
+- Cardiac reserve and risk-based caps on the simulated output
+- Two-sided per-cycle rate-change limiting when feasible; hard ceilings take precedence over conflicting lower slew bounds
+- Remaining cumulative-volume budget over the proposed interval, with explicit exhaustion and invalid-accounting abstention
+- Accounting is per explicitly managed epoch, not a verified rolling 24-hour window
 
 ---
 
@@ -110,36 +109,36 @@ AI-IV implements an **adaptive, closed-loop IV control framework** that:
 - Risk-amplified demand modeling for acute conditions
 - Coherence-modulated control gain under noisy telemetry
 - Cardiovascular protection via reserve-aware feedback
-- Smooth, monotonic infusion trajectories
+- Per-cycle slew constraints, with explicitly reported hard-ceiling conflicts (no general stability or monotonicity claim)
 - **Neural energy estimator** — 241-parameter feedforward network trained with TensorFlow/Keras,
-  loaded at runtime via `frugally-deep` (enabled with `-DENABLE_NEURAL_ESTIMATOR`)
+  loaded at runtime via `frugally-deep` (enabled with `-DENABLE_NEURAL_ESTIMATOR`), restricted to the declared five-feature training support and blood-loss index zero
 
 > **About the "AI" in this project:** the default build uses a deterministic rule-based
 > nonlinear controller. Building with `-DENABLE_NEURAL_ESTIMATOR` swaps in a real trained
-> neural network for the energy-proxy calculation. Larger ML enhancements (deep RL
+> neural network distilled from a restricted synthetic rule-based energy proxy, not trained or validated on patient outcomes. Valid inputs outside that support use the full reference rule; malformed inputs are unqualified. The selected proxy source is recorded. Larger ML enhancements (deep RL
 > controller, CNN sensor fusion) are planned future work — see white paper Section 10.2.
 
 ---
 
-### 5. Production-Safe Observability & Alarm Sync (v2.2.0)
+### 5. Observability & Alarm Sync (v2.2.0)
 
 - Structured, machine-ingestable **ALERT NDJSON events**
 - Emitted into existing `*_system.log` streams (log-based ingestion)
 - Stable alert schema (severity, code, source, message, timestamp)
-- No network I/O, no timing impact, no control coupling
+- File-based alert emission; alerts are not controller inputs. File I/O timing is not qualified.
 - Compatible with PagerDuty, Opsgenie, ELK, Datadog, etc.
 
 > Alerts are **observational only** — they never influence control behavior.
 
 ---
 
-### 6. REST API for Global Network Access (Optional)
+### 6. Local REST API (Optional)
 
-- Real-time HTTP API for remote monitoring and telemetry access
+- HTTP API for local research monitoring and telemetry access
 - JSON endpoints for status, telemetry, control state, and alerts
-- Thread-safe, non-blocking operation (zero impact on control loop)
+- Separate server thread and mutex-protected data; no zero-latency or timing guarantee
 - Read-only design (GET endpoints only for safety)
-- Global network binding (0.0.0.0:8080) for remote access
+- Loopback binding (127.0.0.1:8080) in the current executable; no authentication or TLS
 - Historical data buffering (last 1000 telemetry samples)
 - CORS-enabled for web dashboard integration
 
@@ -150,7 +149,7 @@ AI-IV implements an **adaptive, closed-loop IV control framework** that:
 ## System Architecture
 
 ```
-Wearable / Simulated Sensors
+Simulated Sensors
 (Hydration, HR, SpO₂, Temp, Lactate, Fatigue)
 ↓
 State Estimator
@@ -159,7 +158,7 @@ State Estimator
   * Cardiac reserve estimation
   * Risk scoring & prediction
 ↓
-Adaptive AI Controller
+Precision Spine → Adaptive Controller
   * Risk-amplified demand modeling
   * Coherence-aware control gain
   * Predictive rate adjustment
@@ -168,10 +167,10 @@ Safety Monitor
   * Volume limits
   * Cardiac load protection
   * Rate-of-change constraints
-  * Emergency overrides
+  * Explicit hard-ceiling conflicts / abstention
 ↓
-Infusion Pump Interface
-  (Deterministic, bounded output)
+Simulation Output & Accounting
+  (No physical actuation)
 ```
 
 ---
@@ -192,37 +191,43 @@ Infusion Pump Interface
 ```bash
 git clone https://github.com/dfeen87/ai-iv-therapy.git
 cd ai-iv-therapy
-g++ -std=c++17 -O2 -pthread src/adaptive_iv_therapy_control_system.cpp -o ai_iv
+make all
 ./ai_iv
 ```
 
-**Build with REST API (Global Network Access):**
+**Build with local REST API:**
 ```bash
 g++ -std=c++17 -O2 -pthread -DENABLE_REST_API \
     src/adaptive_iv_therapy_control_system.cpp \
-    src/rest_api_server.cpp \
+    src/rest_api_server.cpp src/SystemLogger.cpp src/SafetyMonitor.cpp \
+    src/StateEstimator.cpp src/AdaptiveController.cpp src/precision_spine/PrecisionSpine.cpp \
     -o ai_iv
 ./ai_iv
 ```
 
-When built with REST API support, the system exposes real-time telemetry, state, and control data via HTTP on port 8080. See [REST API Documentation](docs/REST_API.md) for details.
+When built with REST API support, the system exposes simulated telemetry, state, and control data locally via HTTP on port 8080. See [REST API Documentation](docs/REST_API.md) for details.
 
 ---
 
 ## Continuous Integration
 
-AI-IV uses a minimal, safety-aligned CI gate that focuses on deterministic compilation and an alerting smoke test. The workflow:
+The [CI workflow](.github/workflows/ci.yml) is configured to:
 
-* Builds the core system with strict warnings (`-Wall -Wextra -Wpedantic`) under C++17.
-* Builds and runs the alert/logging smoke-test variant (`-DAI_IV_ALERT_LOG_TEST`) to verify alert emission paths compile and execute.
+* Compile the core C++17 executable with warning flags and build the optional REST API.
+* Build and run the alert/logging smoke-test variant.
+* Build and run the deterministic SafetyMonitor and StateEstimator test binaries, including the timestamp, bidirectional slew, hard-cap precedence, and cumulative budget regressions.
+* In a separate neural-estimator job, train/export the synthetic-rule model, compile its optional variant, and run its unit tests.
 
-CI intentionally does **not** perform performance benchmarks, hardware-in-the-loop checks, network-based validation, or timing-dependent assertions. This scope is appropriate for a safety-critical, pre-clinical system because it verifies build integrity and observability paths without introducing nondeterminism or environmental coupling that could mask control-loop determinism and safety invariants.
+Run the standard tests with `make test`. These are source-level and bounded regression
+checks, not comprehensive formal proofs, clinical evidence, or qualification of timing,
+network security, hardware, or unknown internal physiological dynamics.
+See [validation scope](docs/VALIDATION.md) and [test inventory](VALIDATION_AND_TESTING.md).
 
 ---
 
 ## Runtime Artifacts
 
-AI-IV produces deterministic, append-only artifacts:
+AI-IV produces session logs and CSV artifacts. Complete histories, configuration and model inputs are required for replay; wall-clock log metadata and scheduling are not deterministic:
 
 * `ai_iv_[timestamp]_system.log`
   System events, warnings, and structured ALERT lines
@@ -237,7 +242,7 @@ AI-IV produces deterministic, append-only artifacts:
 
 ## Simulation & Testing
 
-Default simulation models a **75 kg, 35-year-old subject** undergoing progressive dehydration and metabolic stress.
+The default demo uses a synthetic subject profile and sinusoidal telemetry; it is not a physiological closed-loop patient simulator.
 
 Scenarios can be modified to emulate:
 
@@ -247,23 +252,18 @@ Scenarios can be modified to emulate:
 * Tachycardia or bradycardia
 * Sensor degradation or dropout
 
-A deterministic harness validates:
-
-* Safety bounds
-* Rate-limiting behavior
-* Emergency fallback engagement
-* Alert emission paths
+The unit tests exercise selected configured bounds, rate-limiting behavior, cumulative budget boundaries, prediction timing, and invalid-input paths. The separate alert smoke test checks the NDJSON emission format. Listed scenarios are research directions, not evidence that the demo has tested them all.
 
 ---
 
 ## Research & Regulatory Status
 
 **Current Status:**
-Stable, pre-clinical research and simulation system.
+Simulation-only research prototype. No medical-device authorization, safety or efficacy claim is made.
 
 Clinical deployment would require:
 
-* FDA Class II / III clearance or CE marking
+* Appropriate regulatory assessment and authorization, as applicable
 * Controlled clinical trials
 * Integration with certified infusion pumps and sensors
 * Medical-grade cybersecurity hardening
